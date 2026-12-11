@@ -169,3 +169,9 @@ html[data-theme="classic"], html[data-theme="dark"] {
     }
   }
 }
+
+// Pages d'article : plus large que l'accueil (1400px) pour les listings
+// et hexdumps. Specificite renforcee pour passer devant les themes Classic/Dark.
+html body:has(article.post) {
+  .site-wrapper, .container { max-width: 1680px; }
+}
