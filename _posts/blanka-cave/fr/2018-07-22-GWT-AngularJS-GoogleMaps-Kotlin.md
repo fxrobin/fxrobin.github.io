@@ -4,6 +4,7 @@ title: GWT, AngularJS, GoogleMaps, Kotlin
 logo: blanka.png
 category: blanka
 lang: fr
+ref: blanka-gwt-angularjs-googlemaps-kotlin
 sitemap: false
 ---
 

@@ -1,6 +1,6 @@
 {% assign posts = site.categories.blanka | where:"lang", page.lang %}
 
-{% for post in site.categories.blanka %}	
+{% for post in posts %}	
 <h2 id="{{ post.url }}" class="blanka-item">{{ post.title }}</h2>
 {% if page.lang == 'en' %}
 <div class="front-date">Sent by Blanka on {{post.date | date: "%Y-%m-%d" }}</div>

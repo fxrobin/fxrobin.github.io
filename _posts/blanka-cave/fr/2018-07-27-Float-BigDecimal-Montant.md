@@ -4,6 +4,7 @@ title: Float pour un Montant
 logo: blanka.png
 category: blanka
 lang: fr
+ref: blanka-float-bigdecimal-montant
 sitemap: false
 ---
 

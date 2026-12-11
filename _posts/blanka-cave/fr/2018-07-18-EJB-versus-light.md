@@ -4,6 +4,7 @@ title: EJB versus light
 logo: blanka.png
 category: blanka
 lang: fr
+ref: blanka-ejb-versus-light
 sitemap: false
 ---
 

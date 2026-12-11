@@ -4,6 +4,7 @@ title: Angular 2 et + / AngularJS
 logo: blanka.png
 category: blanka
 lang: fr
+ref: blanka-angular2-angularjs
 sitemap: false
 ---
 

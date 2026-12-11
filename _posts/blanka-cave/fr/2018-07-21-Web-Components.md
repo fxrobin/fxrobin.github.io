@@ -4,6 +4,7 @@ title: Web Components
 logo: blanka.png
 category: blanka
 lang: fr
+ref: blanka-web-components
 sitemap: false
 ---
 
