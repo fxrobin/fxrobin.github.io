@@ -9,6 +9,7 @@ description: "Blog technique de F.X. Robin : Java, APIs, Linux et retro-programm
 author: F.X. Robin
 twitter:
   username: fxrobin75
+  card: summary
 
 index:
     fr: "/fr/"
@@ -202,6 +203,8 @@ exclude:
 
 # Pages hors sitemap (outils, brouillons, applis autonomes)
 defaults:
+  - scope: { path: "" }
+    values: { image: /android-chrome-512x512.png }
   - scope: { path: "quizz" }
     values: { sitemap: false }
   - scope: { path: "live" }
