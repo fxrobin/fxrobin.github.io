@@ -563,7 +563,7 @@ Ma cible :
 - 10 méthodes par classes (hormis getters/setters),
 - 10 lignes de code par méthode.
 
-Il m'arrive d'y déroger, comme toute règle, mais je vous suggère d'aller regarder le [code source](https://github.com/fxrobin/Xenon_Reborn/tree/master/RBN_XenonReborn/core/src/net/entetrs/xenon) du jeu [Xenon Reborn](/Xenon-Reborn) pour vous convaincre de la faisabilité sans pour autant sacrifier la lisibilité.
+Il m'arrive d'y déroger, comme toute règle, mais je vous suggère d'aller regarder le [code source](https://github.com/fxrobin/Xenon_Reborn/tree/master/RBN_XenonReborn/core/src/net/entetrs/xenon) du jeu [Xenon Reborn](/Xenon-Reborn/) pour vous convaincre de la faisabilité sans pour autant sacrifier la lisibilité.
 
 ## Conclusion
 

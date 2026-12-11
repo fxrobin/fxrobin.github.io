@@ -60,13 +60,13 @@ Parmis les divers petits programmes réalisés :
 
 Malheureusement, je n'ai plus aucun code source de cette époque.
 
-Vous pouvez aussi aller jeter un oeil sur [comment assembler un programme pour MO5 à partir de Linux](/6809-thomson-mo5-assembly-linux).
+Vous pouvez aussi aller jeter un oeil sur [comment assembler un programme pour MO5 à partir de Linux](/6809-thomson-mo5-assembly-linux/).
 
 A 12 ans, je monte en gamme, toujours chez THOMSON avec un TO8 : toujours 1 MHz de fréquence d'horloge, mais 256 Ko de RAM, 80Ko de ROM et surtout un lecteur de disquettes double faces. 360 Ko par face ! C'est la profusion d'octets ! Pendant toute cette période mes langages sont donc le BASIC 1.0 puis le BASIC 512 (les deux codés par Microsoft) ainsi que l'assembleur 6809 ! Les fameuses "Routines" ...
 
 ![TO8](/images/to8.png)
 
-Un extrait de mon [article sur le bootsector du TO8](/6809-thomson-to8-bootsector) :
+Un extrait de mon [article sur le bootsector du TO8](/6809-thomson-to8-bootsector/) :
 
 ```
 ** EQUATES PARAMETRES
@@ -151,7 +151,7 @@ En 2017, j'ai d'ailleurs réalisé un petit hommage à ces deux jeux : [Xenon Re
 
 Le projet hébergé sur GitHub est ici : [https://github.com/fxrobin/Xenon_Reborn](https://github.com/fxrobin/Xenon_Reborn)
 
-Un article y est consacré : [Développer en s'amusant et réciproquement : Xenon-Reborn](/Xenon-Reborn)
+Un article y est consacré : [Développer en s'amusant et réciproquement : Xenon-Reborn](/Xenon-Reborn/)
 
 ## 1993-1996 : Le permis, une voiture, mais surtout un 486 DX2 66 Mhz Turbo
 

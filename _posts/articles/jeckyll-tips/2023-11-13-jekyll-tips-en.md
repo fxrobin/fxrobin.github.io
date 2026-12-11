@@ -108,7 +108,7 @@ This tag can be called like this:
 {% include asciinema.html cast-file="asciinema/my-session.cast" %}
 ```
 
-[Here is an example of a page](/Xenon-Reborn) with an asciinema player.
+[Here is an example of a page](/Xenon-Reborn/) with an asciinema player.
 
 {%include asciinema.html cast-file="/casts/xenonreborn.cast" %}
 

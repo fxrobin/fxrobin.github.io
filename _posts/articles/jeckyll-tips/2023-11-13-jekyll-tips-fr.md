@@ -8,6 +8,8 @@ tags: [Jekyll, GitHub Pages]
 lang: fr
 ref: my-jekyll-tips-with-github-pages
 permalink: /mes-astuces-jekyll-github-pages/
+redirect_from:
+  - /my-jekyll-tips-with-github-pages-fr/
 mermaid: true
 ---
 
@@ -107,7 +109,7 @@ Cette balise peut être appelée comme ceci :
 {% include asciinema.html cast-file="asciinema/ma-session.cast" %}
 ```
 
-[Voici un exemple de page](/Xenon-Reborn) avec un lecteur asciinema.
+[Voici un exemple de page](/Xenon-Reborn/) avec un lecteur asciinema.
 
 {%include asciinema.html cast-file="/casts/xenonreborn.cast" %}
 

@@ -64,7 +64,7 @@ De plus, mes stagiaires découvraient Eclipse, ayant fait des cours d'Algo pur e
 
 ## Hommage
 
-Si vous ne l'aviez pas encore [compris ou lu](/about), je suis nostalgique des jeux vidéo des années 90 et principalement de deux jeux : **Xenon** et **Xenon 2** des [Bitmap Brothers](https://fr.wikipedia.org/wiki/Bitmap_Brothers) sur Atari-ST et Amiga.
+Si vous ne l'aviez pas encore [compris ou lu](/about/), je suis nostalgique des jeux vidéo des années 90 et principalement de deux jeux : **Xenon** et **Xenon 2** des [Bitmap Brothers](https://fr.wikipedia.org/wiki/Bitmap_Brothers) sur Atari-ST et Amiga.
 
 ![Xenon 1](/images/xenon-1.jpg)
 ![Xenon 2](/images/xenon-2.jpg)

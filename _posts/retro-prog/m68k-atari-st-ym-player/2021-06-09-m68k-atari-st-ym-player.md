@@ -11,7 +11,7 @@ ref: m68k-atari-st-ym-player
 
 <div class="intro" markdown='1'>
 
-Je vous avais mis l'eau à la bouche, dans mon précédent article relatif aux [interactions entre C et Assembleur](/m68k-atari-st-assembly-and-c), en annonçant que cela servirait à jouer de la musique sur le processeur audio de l'Atari ST, le YAMAHA-2149 (YM-2149) : *nous y voilà* !
+Je vous avais mis l'eau à la bouche, dans mon précédent article relatif aux [interactions entre C et Assembleur](/m68k-atari-st-assembly-and-c/), en annonçant que cela servirait à jouer de la musique sur le processeur audio de l'Atari ST, le YAMAHA-2149 (YM-2149) : *nous y voilà* !
 
 Dans ce tutoriel, nous verrons :
 
@@ -48,7 +48,7 @@ Pour ce tutoriel, vous aurez besoin :
 
 Je vous renvoie à mes articles concernant :
 - les [interactions entre C et Assembleurs](/m68k-atari-st-assembly-and-c/)
-- la [configuration de `vasm`](/m68k-atari-st-assembly-linux)
+- la [configuration de `vasm`](/m68k-atari-st-assembly-linux/)
 - la [configuration de `m68k-atari-mint-gcc`](/programmation-c-pour-atari-st-sous-linux/)
 
 Les outils sont prêts.

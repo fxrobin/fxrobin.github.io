@@ -10,7 +10,7 @@ ref: atari-st-4-bitplanes-simulator
 ---
 
 <div class="intro" markdown='1'>
-Suite à mon article sur la structure ["4 bitplanes" de l'Atari ST](/atari-st-4-bitplanes), je vous propose ce petit simulateur
+Suite à mon article sur la structure ["4 bitplanes" de l'Atari ST](/atari-st-4-bitplanes/), je vous propose ce petit simulateur
 qui vous permet de définir vos propres couleurs de palette ainsi que l'ensemble des bits des 4 mots (*words*) qui constituent un
 bloc de 16 pixels à l'écran.
 </div>
@@ -22,4 +22,4 @@ bloc de 16 pixels à l'écran.
 
 ## Lire ou relire
 
--  L'article "[4 bitplanes de l'Atari ST : structure de la mémoire vidéo en 320x200 de l'Atari ST](/atari-st-4-bitplanes)".
+-  L'article "[4 bitplanes de l'Atari ST : structure de la mémoire vidéo en 320x200 de l'Atari ST](/atari-st-4-bitplanes/)".

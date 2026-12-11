@@ -7,10 +7,11 @@ category: articles
 tags: [Java, Lambda, Functional, Patterns]
 lang: fr
 ref: functional-switch
-permalink: /functional-switch
+permalink: /functional-switch/
 redirect_from:
   - /functional-switch-FR
   - /functional-switch-FR/
+  - /functional-switch
 ---
 
 <div class="intro" markdown='1'>

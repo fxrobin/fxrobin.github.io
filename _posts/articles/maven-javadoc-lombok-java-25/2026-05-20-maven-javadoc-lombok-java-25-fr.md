@@ -592,7 +592,7 @@ Tout semblait enfin fonctionner. Pourtant, en ouvrant la Javadoc générée... *
 
 Pas de description. Pas d'exemple. Rien. Pourtant, c'est bien cette classe que les développeurs (et les IA) doivent utiliser pour instancier `Vehicule`. **Un builder sans Javadoc, c'est comme une voiture sans volant.**
 
-L'idée est venue naturellement : **utiliser Groovy pour post-traiter les fichiers delombokés** et injecter la Javadoc manquante sur les classes et méthodes générées par Lombok. D'ailleurs, j'avais déjà utilisé Groovy avec succès pour [créer un bootsector sur Thomson TO8](/6809-thomson-to8-bootsector), ce qui prouve la polyvalence de ce langage.
+L'idée est venue naturellement : **utiliser Groovy pour post-traiter les fichiers delombokés** et injecter la Javadoc manquante sur les classes et méthodes générées par Lombok. D'ailleurs, j'avais déjà utilisé Groovy avec succès pour [créer un bootsector sur Thomson TO8](/6809-thomson-to8-bootsector/), ce qui prouve la polyvalence de ce langage.
 
 > Pourquoi cette approche ? Parce que Lombok fait du bytecode, pas du source. Delombok génère du source, mais sans Javadoc. **Groovy, lui, peut modifier ce source.** C'est la pièce manquante du puzzle.
 

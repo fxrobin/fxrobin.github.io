@@ -12,6 +12,8 @@ redirect_from:
   - /Lombok-Oui-Mais-FR
   - /Lombok-Oui-Mais-FR/
   - /Lombok-Oui-Mais
+  - /articles/lombok-oui-mais
+  - /articles/lombok-oui-mais/
 ---
 
 <div class="intro" markdown='1'>

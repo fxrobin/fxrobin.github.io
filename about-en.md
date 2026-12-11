@@ -60,13 +60,13 @@ Among the small programs I wrote:
 
 Unfortunately I no longer have any source code from that era.
 
-You can also read about [how to assemble a program for the MO5 from Linux](/6809-thomson-mo5-assembly-linux).
+You can also read about [how to assemble a program for the MO5 from Linux](/6809-thomson-mo5-assembly-linux/).
 
 At age 12, I upgraded — still Thomson — to a TO8: same 1 MHz clock, but 256 KB RAM, 80 KB ROM and a double-sided floppy drive. 360 KB per side! A flood of bytes. During this whole period my languages were BASIC 1.0, then BASIC 512 (both written by Microsoft), and 6809 assembly. The famous "Routines" ...
 
 ![TO8](/images/to8.png)
 
-An excerpt from my [article on the TO8 bootsector](/6809-thomson-to8-bootsector):
+An excerpt from my [article on the TO8 bootsector](/6809-thomson-to8-bootsector/):
 
 ```
 ** PARAMETER EQUATES
@@ -151,7 +151,7 @@ In 2017 I made a small tribute to those two games: [Xenon Reborn](https://www.yo
 
 The GitHub project: [https://github.com/fxrobin/Xenon_Reborn](https://github.com/fxrobin/Xenon_Reborn)
 
-An article about it: [Developing while having fun and vice versa: Xenon-Reborn](/Xenon-Reborn)
+An article about it: [Developing while having fun and vice versa: Xenon-Reborn](/Xenon-Reborn/)
 
 ## 1993-1996: A driving licence, a car, but mostly a 486 DX2 66 MHz Turbo
 

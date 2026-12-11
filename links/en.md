@@ -8,6 +8,8 @@ date: 2020-02-17
 lang: en
 ref: links
 permalink: /links/
+redirect_from:
+  - /links/en/
 ---
 
 <div class="intro" markdown='1'>

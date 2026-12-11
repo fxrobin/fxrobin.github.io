@@ -64,7 +64,7 @@ Et c'est tout ... mais surtout plein de secrets cachés et aujourd'hui je vais d
 
 Etrangement, le fonctionnement interne des ordinateurs n'est plus vraiment enseigné en écoles supérieures aujourd'hui. Pas besoin de préciser que je trouve cela dommage. Oui il y aura des écoles avec des exceptions, où cela sera vu, mais c'est assez anecdotique. Le langage de plus bas niveau souvent enseigné est le C, ce qui masque énormément de concepts n'en déplaisent à ceux qui pensent dejà faire des choses de très bas niveau en C.
 
-En ce sens, je pense qu'il est ainsi important de reprendre les fondamentaux. Nostalgiquement, [parce que j'ai pu en profiter dans mon jeune age](/about), je pense que les ordinateurs THOMSON (et ceux de leur génération, 8 bits, voire 16 bits) sont de formidables outils de compréhension : il n'existe pas de barrière entre le code programmé et la machine (processeur et composants) qui l'exécute.
+En ce sens, je pense qu'il est ainsi important de reprendre les fondamentaux. Nostalgiquement, [parce que j'ai pu en profiter dans mon jeune age](/about/), je pense que les ordinateurs THOMSON (et ceux de leur génération, 8 bits, voire 16 bits) sont de formidables outils de compréhension : il n'existe pas de barrière entre le code programmé et la machine (processeur et composants) qui l'exécute.
 
 L'avantage des THOMSON, c'est que l'on en trouve encore à des prix abordables, d'occasion évidemment (80 € pour un MO5, 150 € pour un TO8, grosso-modo) et que graĉe à leur sortie PERITEL, ils peuvent encore se brancher sur des écrans et TV actuelles.
 
