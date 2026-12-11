@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang }}">
+<html lang="{{ page.lang | default: 'fr' }}">
   <head>
     {% include analytics.html %}
     {% include meta.html %}
@@ -25,11 +25,12 @@
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead clearfix">
+{% if page.url == '/' or page.url == '/fr/' or page.url == '/en/' %}{% assign site_name_tag = 'h1' %}{% else %}{% assign site_name_tag = 'div' %}{% endif %}
 <div class="site-info">
           {% if page.lang == 'en' %}
-          <a href="{{ site.baseurl }}/en/"><h1 id="site-name" class="site-name">{{ site.name }}</h1></a>
+          <a href="{{ site.baseurl }}/en/"><{{ site_name_tag }} id="site-name" class="site-name">{{ site.name }}</{{ site_name_tag }}></a>
           {% else %}
-          <a href="{{ site.baseurl }}/fr/"><h1 id="site-name" class="site-name">{{ site.name }}</h1></a>
+          <a href="{{ site.baseurl }}/fr/"><{{ site_name_tag }} id="site-name" class="site-name">{{ site.name }}</{{ site_name_tag }}></a>
           {% endif %}
           <span id="site-tagline" class="site-tagline" aria-hidden="true"></span>
           </div>

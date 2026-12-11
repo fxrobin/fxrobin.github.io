@@ -1,6 +1,7 @@
 ---
 layout: default
 lang: fr
+ref: home
 permalink: /fr/
 ---
 

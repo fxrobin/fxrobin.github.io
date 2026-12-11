@@ -5,6 +5,7 @@ subtitle: because there is a human writing all this ...
 logo: xenon-reborn.png
 permalink: /about/en/
 lang: en
+description: "Technical blog by F.X. Robin: Java, APIs, Linux and retro-programming (Atari ST, Thomson)."
 ref: about
 ---
 

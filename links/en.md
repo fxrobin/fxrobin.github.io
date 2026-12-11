@@ -6,6 +6,7 @@ logo: links.png
 category: links
 date: 2020-02-17
 lang: en
+description: "Technical blog by F.X. Robin: Java, APIs, Linux and retro-programming (Atari ST, Thomson)."
 ref: links
 permalink: /links/
 redirect_from:

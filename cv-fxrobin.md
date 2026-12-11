@@ -4,6 +4,7 @@ title: François-Xavier ROBIN
 subtitle: Architecte SI, Expert Java EE, API Manager
 logo: xenon-reborn.png
 permalink: /cv-old
+sitemap: false
 lang: fr
 ---
 

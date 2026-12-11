@@ -5,6 +5,10 @@
 # Name of your site (displayed in the header)
 name: FX JavaDevBlog
 title: FX JavaDevBlog
+description: "Blog technique de F.X. Robin : Java, APIs, Linux et retro-programmation (Atari ST, Thomson)."
+author: F.X. Robin
+twitter:
+  username: fxrobin75
 
 index:
     fr: "/fr/"
@@ -145,7 +149,6 @@ url: https://www.fxjavadevblog.fr
 # then add in the baseurl here, like this: "/repository-name"
 baseurl: ""
 
-paginate: 3
 
 #
 # !! You don't need to change any of the configuration flags below !!
@@ -186,5 +189,26 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - AGENTS.md
+  - ARCHITECTURE.md
+  - analyse-repo.md
+  - opencode.json
+  - docs
+  - adoc
+  - index-backup.html
+  - article-screenshot*.png
+  - node_modules
+  - vendor
+
+# Pages hors sitemap (outils, brouillons, applis autonomes)
+defaults:
+  - scope: { path: "quizz" }
+    values: { sitemap: false }
+  - scope: { path: "live" }
+    values: { sitemap: false }
+  - scope: { path: "toje" }
+    values: { sitemap: false }
+  - scope: { path: "googleb3f4e2521de300ce.html" }
+    values: { sitemap: false }
 
 

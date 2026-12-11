@@ -4,6 +4,7 @@ title: Tips & Craft
 subtitle: Jekyll, coding style and developer tooling
 logo: toolbox.png
 lang: en
+description: "Technical blog by F.X. Robin: Java, APIs, Linux and retro-programming (Atari ST, Thomson)."
 ref: tips
 permalink: /tips/en/
 ---

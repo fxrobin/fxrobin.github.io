@@ -5,6 +5,7 @@ subtitle:  When blanka angry, Blanka writes here
 logo: blanka.png
 category: blanka
 lang: en
+description: "Technical blog by F.X. Robin: Java, APIs, Linux and retro-programming (Atari ST, Thomson)."
 ref: blanka
 ---
 

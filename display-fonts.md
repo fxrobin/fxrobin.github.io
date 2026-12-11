@@ -7,6 +7,7 @@ category: articles
 lang: en
 ref: displaying-fonts
 permalink: /display-fonts
+sitemap: false
 fonts: volter,amstrad,pixeled
 ---
 
