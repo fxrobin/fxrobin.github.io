@@ -9,6 +9,7 @@
 // Reprendre, c'est remonter les médias sans redémarrer puis restaurer l'état.
 
 import { pack, unpack } from './save-store.js';
+import { t, locale } from './i18n.js';
 
 const SLOTS = ['slot1', 'slot2', 'slot3'];
 const AUTO = 'auto';
@@ -20,7 +21,7 @@ function bytesOf(view) {
 }
 
 function when(ms) {
-  return new Date(ms).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit',
+  return new Date(ms).toLocaleString(locale, { day: '2-digit', month: '2-digit',
     hour: '2-digit', minute: '2-digit' });
 }
 
@@ -80,16 +81,16 @@ export function createGameSaves({ toje, store, media, canvas, ui, onDone, onFail
       const info = document.createElement('span');
       info.className = 'save-info';
       info.innerHTML = '<b></b><small></small>';
-      info.querySelector('b').textContent = save ? save.title : `Partie ${i + 1}`;
-      info.querySelector('small').textContent = save ? when(save.when) : 'vide';
-      const saveBtn = button('Sauver', async () => {
-        if (media.list().length === 0) { onDone('aucun média : pas de partie à sauver'); return; }
+      info.querySelector('b').textContent = save ? save.title : t('Partie {n}', { n: i + 1 });
+      info.querySelector('small').textContent = save ? when(save.when) : t('vide');
+      const saveBtn = button(t('Sauver'), async () => {
+        if (media.list().length === 0) { onDone(t('aucun média : pas de partie à sauver')); return; }
         await saveTo(key);
-        onDone(`partie sauvée (emplacement ${i + 1})`);
+        onDone(t('partie sauvée (emplacement {n})', { n: i + 1 }));
         renderSlots();
       }, false);
-      const loadBtn = button('Charger', async () => {
-        if (await restore(save)) onDone(`partie reprise : ${save.title}`);
+      const loadBtn = button(t('Charger'), async () => {
+        if (await restore(save)) onDone(t('partie reprise : {title}', { title: save.title }));
       }, !save);
       row.append(thumb, info, saveBtn, loadBtn);
       return row;
@@ -124,12 +125,12 @@ export function createGameSaves({ toje, store, media, canvas, ui, onDone, onFail
     const save = await store.get(AUTO);
     if (!save) return false;
     ui.resumeTitle.textContent = save.title;
-    ui.resumeWhen.textContent = `sauvée le ${when(save.when)}`;
+    ui.resumeWhen.textContent = t('sauvée le {when}', { when: when(save.when) });
     ui.resumeThumb.src = save.thumb;
     ui.resume.hidden = false;
     ui.resumeYes.onclick = async () => {
       ui.resume.hidden = true;
-      if (await restore(save)) onDone(`partie reprise : ${save.title}`);
+      if (await restore(save)) onDone(t('partie reprise : {title}', { title: save.title }));
     };
     ui.resumeNo.onclick = () => {
       ui.resume.hidden = true;

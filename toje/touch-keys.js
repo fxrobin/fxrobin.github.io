@@ -6,6 +6,8 @@
 // Une touche peut porter SHIFT forcé (code | 0x80, cf. docs/agents/clavier-to8.md) :
 // les chiffres de la rangée du haut sont shiftés sur le TO8.
 
+import { t } from './i18n.js';
+
 const SLOTS = 4;
 const MIN_HOLD = 80;                             // ms : un tap plus bref, le 6804 ne le lirait pas
 const SHIFT_FORCED = 0x80;
@@ -15,6 +17,11 @@ const PAD_X = 563;                               // pavé numérique (ThomsonKey
 const ARROWS = new Set(['↑', '↓', '←', '→', 'INS', 'EFF', 'DEL', 'ACC']);
 const GROUPS = ['Courantes', 'Flèches et édition', 'Chiffres', 'Lettres', 'Pavé numérique', 'Fonctions', 'Signes'];
 const COMMON = new Set(['Espace', 'ENT', 'STOP', 'RAZ', 'CAPS LOCK']);
+
+/** Légende affichée : les données gardent le français (groupes, « Espace », « (pavé) »). */
+function shown(label) {
+  return label === 'Espace' ? t('Espace') : label.replace(' (pavé)', ` (${t('pavé')})`);
+}
 
 function groupOf(label, pad) {
   if (pad) return 'Pavé numérique';
@@ -56,8 +63,8 @@ export function keySelect(choices, code, label, onChange) {
   s.append(new Option('—', ''));
   for (const group of GROUPS) {
     const og = document.createElement('optgroup');
-    og.label = group;
-    for (const c of choices.filter(k => k.group === group)) og.append(new Option(c.label, String(c.code)));
+    og.label = t(group);
+    for (const c of choices.filter(k => k.group === group)) og.append(new Option(shown(c.label), String(c.code)));
     if (og.children.length) s.append(og);
   }
   s.value = code === null || code === undefined ? '' : String(code);
@@ -67,7 +74,7 @@ export function keySelect(choices, code, label, onChange) {
 
 function labelOf(choices, code) {
   const c = choices.find(k => k.code === code);
-  return c ? c.label.replace(' (pavé)', '') : '?';
+  return c ? shown(c.label.replace(' (pavé)', '')) : '?';
 }
 
 /**
@@ -107,7 +114,7 @@ export function createTouchKeys(container, settings, choices, press, store, onIn
   }
 
   function select(slot) {
-    return keySelect(choices, codes[slot], `Bouton ${slot + 1}`, code => {
+    return keySelect(choices, codes[slot], t('Bouton {n}', { n: slot + 1 }), code => {
       codes[slot] = code;
       store.set(`touchKeys.${game}`, codes);
       render();

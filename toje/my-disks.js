@@ -16,6 +16,7 @@
 // copies-là sont reprises ici au premier passage.
 
 import { titleOf } from './titles.js';
+import { t } from './i18n.js';
 
 const PREFIX = 'mydisk:';
 const OLD_PREFIX = 'disk:';
@@ -68,7 +69,7 @@ export function createMyDisks({ toje, store, drives, busy, onStatus, onChange })
       await store.put(PREFIX + disk.myDisk, { ...record, updated: Date.now(), bytes: asBytes(bytes) });
       kept++;
     }
-    if (kept) { onStatus('disquette rangée dans le navigateur'); onChange(); }
+    if (kept) { onStatus(t('disquette rangée dans le navigateur')); onChange(); }
   }
   setInterval(keep, IDLE_CHECK_MS);
   document.addEventListener('visibilitychange', () => { if (document.hidden) keep(true); });
@@ -105,7 +106,7 @@ export function createMyDisks({ toje, store, drives, busy, onStatus, onChange })
       if (!bytes) return null;
       const id = newId();
       const now = Date.now();
-      await put(id, { label: `${titleOf(disk.name)} (copie)`, source: disk.name, created: now, updated: now, bytes: asBytes(bytes) });
+      await put(id, { label: t('{title} (copie)', { title: titleOf(disk.name) }), source: disk.name, created: now, updated: now, bytes: asBytes(bytes) });
       return id;
     },
     async rename(id, label) {
@@ -129,7 +130,7 @@ export function createMyDisks({ toje, store, drives, busy, onStatus, onChange })
         bytes = disk && toje.diskBytes(drive);
         label = disk && (disk.label || disk.name.replace(/\.[^.]+$/, ''));
       }
-      if (!bytes) { onStatus('pas de disquette .fd à télécharger'); return; }
+      if (!bytes) { onStatus(t('pas de disquette .fd à télécharger')); return; }
       const link = document.createElement('a');
       link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
       link.download = `${label.replace(/[\\/:*?"<>|]/g, '_')}.fd`;

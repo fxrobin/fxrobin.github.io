@@ -7,6 +7,8 @@
 // DecompressionStream, présent dans les navigateurs Wasm GC et dans Node 22).
 // Zip64 et entrées chiffrées sont refusés : aucun média Thomson n'en a besoin.
 
+import { t } from './i18n.js';
+
 const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
 const LOCAL = 0x04034b50;
@@ -23,7 +25,7 @@ function findEnd(view) {
   for (let i = view.byteLength - 22; i >= last; i--) {
     if (view.getUint32(i, true) === EOCD) return i;
   }
-  throw new Error('archive zip illisible (fin du répertoire introuvable)');
+  throw new Error(t('archive zip illisible (fin du répertoire introuvable)'));
 }
 
 const decoder = new TextDecoder();
@@ -36,7 +38,7 @@ function centralEntries(view) {
   if (p === 0xffffffff || count === 0xffff) throw new Error('archive zip64 non prise en charge');
   const entries = [];
   for (let i = 0; i < count; i++) {
-    if (view.getUint32(p, true) !== CENTRAL) throw new Error('archive zip illisible (répertoire central)');
+    if (view.getUint32(p, true) !== CENTRAL) throw new Error(t('archive zip illisible (répertoire central)'));
     const nameLength = view.getUint16(p + 28, true);
     const extraLength = view.getUint16(p + 30, true);
     const commentLength = view.getUint16(p + 32, true);
@@ -61,18 +63,18 @@ async function inflateRaw(data) {
 
 /** Octets décompressés d'une entrée. */
 async function extract(view, entry) {
-  if (entry.flags & 1) throw new Error(`${entry.name} : entrée chiffrée`);
+  if (entry.flags & 1) throw new Error(t('{name} : entrée chiffrée', { name: entry.name }));
   const p = entry.offset;
-  if (view.getUint32(p, true) !== LOCAL) throw new Error(`${entry.name} : en-tête local introuvable`);
+  if (view.getUint32(p, true) !== LOCAL) throw new Error(t('{name} : en-tête local introuvable', { name: entry.name }));
   const start = p + 30 + view.getUint16(p + 26, true) + view.getUint16(p + 28, true);
   const data = new Uint8Array(view.buffer, view.byteOffset + start, entry.packed);
   if (entry.method === 0) return data.slice();
   if (entry.method === 8) {
     const out = await inflateRaw(data);
-    if (out.length !== entry.size) throw new Error(`${entry.name} : taille décompressée inattendue`);
+    if (out.length !== entry.size) throw new Error(t('{name} : taille décompressée inattendue', { name: entry.name }));
     return out;
   }
-  throw new Error(`${entry.name} : méthode de compression ${entry.method} non prise en charge`);
+  throw new Error(t('{name} : méthode de compression {method} non prise en charge', { name: entry.name, method: entry.method }));
 }
 
 /** Nom de fichier d'un chemin d'archive (dernier segment). */

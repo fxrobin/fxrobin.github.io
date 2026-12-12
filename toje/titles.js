@@ -2,6 +2,8 @@
 // Une règle générale (suffixe machine retiré, mots capitalisés, petits mots
 // en minuscules) et quelques exceptions qu'aucune règle ne devine.
 
+import { t } from './i18n.js';
+
 const EXCEPTIONS = {
   'battlesquadron': 'Battle Squadron',
   'hcl-mega-demo': 'HCL Mega Demo',
@@ -14,7 +16,7 @@ const EXCEPTIONS = {
   'sms-player': 'SMS Player',
   'spaceproject1&2': 'Space Project 1 & 2',
   'spaceproject3&4': 'Space Project 3 & 4',
-  'test-emul-sd': 'Test émulateur SD',
+  'test-emul-sd': t('Test émulateur SD'),
 };
 const SMALL = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'a', 'au']);
 

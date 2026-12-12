@@ -3,6 +3,7 @@
 // manette voulu. Échap annule, ⌫ efface.
 import { JOY_ACTIONS, MAX_REMAPS } from './input-bindings.js';
 import { keySelect } from './touch-keys.js';
+import { t } from './i18n.js';
 
 const el = (tag, className, text) => {
   const e = document.createElement(tag);
@@ -31,9 +32,9 @@ export function createBindingsPanel(root, bindings, choices) {
       capture = { kind, apply, button: b };
       b.classList.add('waiting');
       b.textContent = '…';
-      hint.textContent = kind === 'pad' ? 'Appuyez sur un bouton de la manette (Échap : annuler, ⌫ : effacer)'
-        : kind === 'key' ? 'Appuyez sur une touche du PC (Échap : annuler, ⌫ : effacer)'
-          : 'Appuyez sur une touche du PC ou un bouton de manette (Échap : annuler)';
+      hint.textContent = kind === 'pad' ? t('Appuyez sur un bouton de la manette (Échap : annuler, ⌫ : effacer)')
+        : kind === 'key' ? t('Appuyez sur une touche du PC (Échap : annuler, ⌫ : effacer)')
+          : t('Appuyez sur une touche du PC ou un bouton de manette (Échap : annuler)');
     });
     return b;
   }
@@ -47,7 +48,7 @@ export function createBindingsPanel(root, bindings, choices) {
   function joyTable() {
     const table = el('table', 'bind-table');
     const head = table.createTHead().insertRow();
-    for (const h of ['', 'Clavier', 'Manette']) head.append(el('th', null, h));
+    for (const h of ['', t('Clavier'), t('Manette')]) head.append(el('th', null, h));
     const body = table.createTBody();
     const joy = bindings.joy();
     for (const action of JOY_ACTIONS) {
@@ -58,7 +59,7 @@ export function createBindingsPanel(root, bindings, choices) {
           .map(s => bindings.label(s).replace(/^Manette /, '')).join(' / ');
         const cell = row.insertCell();
         cell.append(captureButton(text, kind, (source, keyText) => bindings.setJoy(action.id, kind, source, keyText),
-          `${action.label} de la manette du TO8 : ${kind === 'key' ? 'touche du PC' : 'bouton de manette'}`));
+          kind === 'key' ? t('{action} de la manette du TO8 : touche du PC', { action: action.label }) : t('{action} de la manette du TO8 : bouton de manette', { action: action.label })));
       }
     }
     return table;
@@ -70,37 +71,37 @@ export function createBindingsPanel(root, bindings, choices) {
       const row = el('div', 'remap-row');
       row.append(
         captureButton(bindings.label(r.source), null, (source, keyText) => bindings.setRemapSource(i, source, keyText),
-          'Touche du PC ou bouton de manette'),
+          t('Touche du PC ou bouton de manette')),
         el('span', 'remap-arrow', '→'),
-        keySelect(choices, r.code, `Touche du TO8 pour ${bindings.label(r.source)}`, code => bindings.setRemapCode(i, code)));
+        keySelect(choices, r.code, t('Touche du TO8 pour {source}', { source: bindings.label(r.source) }), code => bindings.setRemapCode(i, code)));
       const del = el('button', 'remap-del', '×');
       del.type = 'button';
-      del.setAttribute('aria-label', 'Retirer');
+      del.setAttribute('aria-label', t('Retirer'));
       del.addEventListener('click', () => { bindings.removeRemap(i); render(); });
       row.append(del);
       list.append(row);
     });
     if (bindings.remaps().length < MAX_REMAPS) {
       const add = captureButton('', null, (source, keyText) => bindings.setRemapSource(bindings.remaps().length, source, keyText),
-        'Ajouter : appuyez ensuite sur la touche du PC ou le bouton de manette');
+        t('Ajouter : appuyez ensuite sur la touche du PC ou le bouton de manette'));
       add.classList.add('remap-add');
-      add.textContent = '+ Ajouter une touche';
+      add.textContent = t('+ Ajouter une touche');
       list.append(add);
     }
     return list;
   }
 
   function render() {
-    const reset = el('button', 'keycap small', 'Rétablir les touches de jeu');
+    const reset = el('button', 'keycap small', t('Rétablir les touches de jeu'));
     reset.type = 'button';
     reset.addEventListener('click', () => { bindings.resetJoy(); render(); });
     hint.textContent = '';
     root.replaceChildren(
-      el('p', 'bind-title', 'Manette du TO8'),
+      el('p', 'bind-title', t('Manette du TO8')),
       joyTable(),
       reset,
-      el('p', 'bind-title', 'Touches du TO8, pour ce jeu'),
-      el('p', 'bind-note', 'Une touche du PC ou un bouton de manette frappe la touche du TO8 choisie.'),
+      el('p', 'bind-title', t('Touches du TO8, pour ce jeu')),
+      el('p', 'bind-note', t('Une touche du PC ou un bouton de manette frappe la touche du TO8 choisie.')),
       remapList(),
       hint);
   }

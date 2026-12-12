@@ -2,6 +2,8 @@
 // déplacement quand le clavier agrandi dépasse la largeur. Le pincement à deux
 // doigts reste possible en plus (zoom de la page, cf. to8-keyboard.js).
 
+import { t } from './i18n.js';
+
 const STEPS = [1, 1.25, 1.5, 2, 2.5];
 
 function button(label, title) {
@@ -21,17 +23,17 @@ function button(label, title) {
 export function createKeyboardZoom(section, initial, onChange) {
   const bar = document.createElement('div');
   bar.className = 'kb-zoom';
-  const minus = button('−', 'Réduire le clavier');
+  const minus = button('−', t('Réduire le clavier'));
   const level = document.createElement('span');
   level.className = 'kb-zoom-level';
-  const plus = button('+', 'Agrandir le clavier');
+  const plus = button('+', t('Agrandir le clavier'));
   const pan = document.createElement('input');
   pan.type = 'range';
   pan.min = '0';
   pan.max = '1000';
   pan.value = '500';
   pan.className = 'kb-pan';
-  pan.setAttribute('aria-label', 'Déplacer le clavier agrandi');
+  pan.setAttribute('aria-label', t('Déplacer le clavier agrandi'));
   bar.append(minus, level, plus, pan);
 
   const viewport = document.createElement('div');

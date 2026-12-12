@@ -401,6 +401,11 @@ button, label { touch-action: manipulation; }
 .opt:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .opt-text { display: flex; flex-direction: column; font-weight: 600; line-height: 1.2; }
 .opt-text small { margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--ink-dim); }
+/* État d'une extension (MT-32 : chargement des ROM, prêt, erreur) ; vide = rien. */
+.opt-text small.ext-state:empty { display: none; }
+.opt-text small.ext-state[data-state="loading"] { color: var(--amber); }
+.opt-text small.ext-state[data-state="ready"] { color: var(--green); font-family: monospace; }
+.opt-text small.ext-state[data-state="error"] { color: #B00020; }
 .opt-block { padding: 8px 0; border-bottom: 1px solid rgba(166, 160, 136, .45); }
 .opt-block .key-selects { margin: 8px 0 0; }
 
@@ -880,11 +885,14 @@ button, label { touch-action: manipulation; }
 }
 .mode-btn { width: auto; gap: 4px; padding: 0 8px; font: 600 13px Rajdhani, system-ui, sans-serif; color: var(--ink-dim); }
 .mode-btn svg { width: 16px; height: 16px; }
-.mode-btn .icon-mouse, .mode-btn[aria-pressed="true"] .icon-joy { display: none; }
 .mode-btn.kb-quick svg { display: block; }
-.mode-btn[aria-pressed="true"] .icon-mouse { display: block; }
 .mode-btn[aria-pressed="true"] { background: var(--yellow); color: #332A00; }
 .mode-btn[aria-pressed="true"] svg { fill: #332A00; }
+/* Port 1 button, as on a computer: the icon of the mode in use and its name,
+   lit for the mouse. Phones show both halves (below). */
+.port-switch .half { display: contents; }
+.port-switch .half:not(.on) { display: none; }
+#build-menu { display: none; }
 #screen.mouse-mode { cursor: none; touch-action: none; }
 .mouse-pad {
   grid-area: stick;
@@ -910,4 +918,116 @@ button, label { touch-action: manipulation; }
 body.kb .mouse-pad { display: none; }
 @media (max-height: 540px) and (orientation: landscape) {
   .mouse-pad { width: min(34vh, 170px); align-self: end; margin-bottom: max(6px, env(safe-area-inset-bottom)); }
+}
+
+/* ── Two players on one phone: a pad at each end, the screen between ──── */
+#stick2 { grid-area: stick2; }
+#fire2 { grid-area: fire2; }
+.upside-down { transform: rotate(180deg); }
+body.two {
+  padding: 0;
+  /* Room at both ends, on top of the system's safe area: the pads stay clear
+     of a camera island or notch, of the home bar, and of the phone's edge. */
+  --edge: 20px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* In landscape the island sits on a side, already left out by the safe area. */
+@media (orientation: landscape) { body.two { --edge: 6px; } }
+body.two .chassis {
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  border-radius: 0;
+  padding: calc(var(--safe-top) + var(--edge)) max(8px, env(safe-area-inset-right))
+           calc(var(--safe-bottom) + var(--edge)) max(8px, env(safe-area-inset-left));
+}
+body.two .brand, body.two .menu-toggle, body.two .menu-backdrop, body.two #menu, body.two .keyboard { display: none; }
+body.two .stage {
+  --pad: min(34vw, 26dvh, 140px);
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto 1fr;
+  /* Seen from the top end, the second pad is the right way round: stick on its left. */
+  grid-template-areas: "fire2 stick2" "screen screen" "stick fire";
+  gap: 6px;
+}
+body.two #stick2, body.two #fire2 { align-self: start; padding: 0; }
+body.two #stick, body.two #fire { align-self: end; padding: 0; }
+body.two .stick-base { width: var(--pad); }
+body.two .fire-btn { width: calc(var(--pad) * .5); }
+body.two .touch-fire { gap: 8px; }
+body.two .screen-frame { padding: 4px; justify-self: center; align-self: center; }
+body.two #screen {
+  width: min(calc(100vw - 26px), calc((100dvh - 2 * var(--pad) - 64px - 2 * var(--edge)
+                                       - var(--safe-top) - var(--safe-bottom)) * var(--screen-aspect, 1.4)));
+}
+/* Back to one player: alone, under the screen, clear of both players' thumbs. */
+body.two .one-player { grid-area: 3 / 1 / 4 / 3; align-self: start; justify-self: center; margin-top: 4px; width: 44px; height: 36px; padding: 0; }
+body.two .one-player .mode-label { display: none; }
+body.two .one-player svg { width: 20px; height: 20px; }
+
+/*
+ * ── Phone header (touch phones only; a computer's browser keeps the header
+ * above, whatever the window's size) ──────────────────────────────────────
+ * Icons only; the port 1 button becomes a joystick | mouse switch with the
+ * 2-player button beside it; the version goes to the foot of the options.
+ * The same media list is PHONE_HEADER in toje-web.js.
+ */
+@media (pointer: coarse) and (max-width: 560px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .brand .build { display: none; }
+  #build-menu { display: block; margin: 14px 0 0; font-size: 12px; }
+  .brand .mode-label { display: none; }
+  /* The phone keyboard says what it is in text: no icon reads as well as "Abc". */
+  .brand #phone-kb svg { display: none; }
+  .brand #phone-kb .mode-label { display: inline; font-size: 15px; }
+  .port-switch, .port-switch[aria-pressed="true"] {
+    padding: 0; gap: 0; overflow: hidden; background: linear-gradient(#F4F1E4, var(--cap));
+  }
+  .port-switch .half, .port-switch .half:not(.on) {
+    flex: 1; align-self: stretch; display: flex; align-items: center; justify-content: center;
+  }
+  .port-switch .half:first-child { border-right: 1px solid var(--rule); }
+  .port-switch .half.on { background: var(--yellow); }
+  .port-switch svg, .port-switch[aria-pressed="true"] svg { display: block; fill: var(--ink-dim); }
+  .port-switch .half.on svg { fill: #332A00; }
+  /* The gamepad light shows only once a gamepad is there. */
+  .pad-indicator:not(.on) { display: none; }
+  /* A page that plays one game names it right of "TO8". */
+  .brand .sub.game-name { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+@media (pointer: coarse) and (max-width: 560px) {
+  /* Two rows: logo and status, then the quick buttons and the lights. */
+  .brand { align-items: center; gap: 0 8px; }
+  .brand::after { content: ''; flex-basis: 100%; order: 2; }
+  .brand .logo { font-size: 17px; }
+  .brand .status { font-size: 13px; }
+  .brand .ff-btn { order: 3; width: 38px; height: 32px; margin-top: 8px; padding: 0; }
+  .brand .ff-btn svg { width: 18px; height: 18px; }
+  .brand .ff-btn:first-child svg { height: 13px; }
+  .brand .port-switch { width: 64px; }
+  .brand .sub.game-name { font-size: 13px; }
+  /* Lights only, their names in the tooltip: the row of buttons stays on one line. */
+  .brand .drive { order: 4; margin: 8px 0 0 4px; font-size: 0; gap: 0; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .brand #phone-kb .mode-label { font-size: 14px; }
+  .brand .port-switch { width: 52px; }
+  /* Two buttons a row, the port switch beside the 2-player button: the column
+     stays clear of the screen. */
+  .brand .quick-btns { flex-wrap: wrap; width: 84px; }
+  body.kb .brand .quick-btns { width: auto; }
+  /* The logo wraps after "THOMSON"; the game's name goes right of "TO8", on its
+     line. The header flows in rows, one item a row below that line. */
+  body:not(.kb) .brand {
+    flex-direction: row; flex-wrap: wrap; align-items: baseline;
+    width: 118px; padding-right: 0;   /* the menu button sits right of the screen, not here */
+  }
+  body:not(.kb) .brand .logo { display: contents; }
+  body:not(.kb) .brand::before { content: ''; flex-basis: 100%; order: 1; }
+  body:not(.kb) .brand .logo b, body:not(.kb) .brand .sub { order: 2; }
+  body:not(.kb) .brand > :not(.logo):not(.sub) { order: 3; }
+  body:not(.kb) .brand .status, body:not(.kb) .brand .drive { flex-basis: 100%; }
+  .brand .sub.game-name { margin-left: 6px; font-size: 12px; flex: 1; }
 }

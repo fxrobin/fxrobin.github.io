@@ -3,11 +3,12 @@
 // le fichier et le confie à mount(nom, octets), qui l'oriente selon l'extension.
 
 import { titleOf, searchKey } from './titles.js';
+import { t } from './i18n.js';
 
 const FORMATS = {
-  fd: { label: 'FD', title: 'Disquette' },
-  sd: { label: 'SD', title: 'Carte SDDrive' },
-  rom: { label: 'ROM', title: 'Cartouche' },
+  fd: { label: 'FD', title: t('Disquette') },
+  sd: { label: 'SD', title: t('Carte SDDrive') },
+  rom: { label: 'ROM', title: t('Cartouche') },
 };
 
 /** Format d'un nom de fichier (fd, sd, rom) ou null. */
@@ -29,7 +30,7 @@ export async function createLibrary(list, chips, search, version, mount, onStatu
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     files = (await response.text()).split('\n').map(s => s.trim()).filter(formatOf);
   } catch (e) {
-    list.textContent = 'Bibliothèque indisponible.';
+    list.textContent = t('Bibliothèque indisponible.');
     console.error(e);
     return { files: [], load: async () => false };
   }
@@ -57,18 +58,18 @@ export async function createLibrary(list, chips, search, version, mount, onStatu
       item.addEventListener('click', () => load(file));
       list.append(item);
     }
-    if (list.children.length === 0) list.textContent = wanted ? 'Aucun résultat.' : 'Aucun média.';
+    if (list.children.length === 0) list.textContent = wanted ? t('Aucun résultat.') : t('Aucun média.');
   }
 
   async function load(file) {
-    onStatus(`chargement de ${titleOf(file)}…`);
+    onStatus(t('chargement de {title}…', { title: titleOf(file) }));
     try {
       const response = await fetch(`fixtures/${encodeURIComponent(file)}?v=${version}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       await mount(file, new Int8Array(await response.arrayBuffer()), { fromLibrary: true });
       return true;
     } catch (e) {
-      onStatus(`échec : ${file}`);
+      onStatus(t('échec : {file}', { file }));
       console.error(e);
       return false;
     }

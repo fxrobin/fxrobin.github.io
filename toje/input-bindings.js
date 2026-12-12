@@ -12,13 +12,15 @@
 //    compris (code | $80, cf. docs/agents/clavier-to8.md). Une source ainsi
 //    redirigée ne joue plus à la manette : la règle propre au jeu l'emporte.
 
+import { t } from './i18n.js';
+
 export const JOY_ACTIONS = [
-  { id: 'up', label: 'Haut' },
-  { id: 'down', label: 'Bas' },
-  { id: 'left', label: 'Gauche' },
-  { id: 'right', label: 'Droite' },
-  { id: 'a', label: 'Bouton A' },
-  { id: 'b', label: 'Bouton B' },
+  { id: 'up', label: t('Haut') },
+  { id: 'down', label: t('Bas') },
+  { id: 'left', label: t('Gauche') },
+  { id: 'right', label: t('Droite') },
+  { id: 'a', label: t('Bouton A') },
+  { id: 'b', label: t('Bouton B') },
 ];
 
 // Disposition « standard » de la Gamepad API : 0-3 boutons de face, 12-15 croix.
@@ -36,21 +38,21 @@ export const MAX_REMAPS = 8;
 const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start', 'L3', 'R3',
   '↑', '↓', '←', '→', 'Home'];
 const KEY_NAMES = {
-  ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Espace', Enter: 'Entrée',
-  NumpadEnter: 'Entrée (pavé)', AltLeft: 'Alt', AltRight: 'Alt Gr', ShiftLeft: 'Maj', ShiftRight: 'Maj droite',
-  ControlLeft: 'Ctrl', ControlRight: 'Ctrl droite', Tab: 'Tab', Backspace: '⌫', Escape: 'Échap',
-  CapsLock: 'Verr. maj', Delete: 'Suppr', Insert: 'Inser', Home: 'Début', End: 'Fin',
-  PageUp: 'Page ↑', PageDown: 'Page ↓', MetaLeft: 'Méta', MetaRight: 'Méta droite',
+  ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: t('Espace'), Enter: t('Entrée'),
+  NumpadEnter: t('Entrée (pavé)'), AltLeft: 'Alt', AltRight: 'Alt Gr', ShiftLeft: t('Maj'), ShiftRight: t('Maj droite'),
+  ControlLeft: 'Ctrl', ControlRight: t('Ctrl droite'), Tab: 'Tab', Backspace: '⌫', Escape: t('Échap'),
+  CapsLock: t('Verr. maj'), Delete: t('Suppr'), Insert: t('Inser'), Home: t('Début'), End: t('Fin'),
+  PageUp: 'Page ↑', PageDown: 'Page ↓', MetaLeft: t('Méta'), MetaRight: t('Méta droite'),
 };
 
 /** Libellé lisible d'une source ; `keyText` = e.key relevé à la capture, s'il y en a un. */
 export function sourceLabel(source, keyText) {
   const [kind, id] = source.split(':');
-  if (kind === 'pad') return `Manette ${PAD_NAMES[Number(id)] || `bouton ${id}`}`;
+  if (kind === 'pad') return t('Manette {button}', { button: PAD_NAMES[Number(id)] || t('bouton {id}', { id }) });
   if (keyText && keyText.trim().length === 1) return keyText.toUpperCase();
   if (KEY_NAMES[id]) return KEY_NAMES[id];
   const m = /^(?:Key|Digit)(.)$/.exec(id) || /^Numpad(.+)$/.exec(id);
-  if (m) return id.startsWith('Numpad') ? `${m[1]} (pavé)` : m[1];
+  if (m) return id.startsWith('Numpad') ? t('{key} (pavé)', { key: m[1] }) : m[1];
   return id;
 }
 

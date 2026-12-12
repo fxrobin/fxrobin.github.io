@@ -22,6 +22,7 @@
 import { formatOf } from './library.js';
 import { titleOf, baseName } from './titles.js';
 import { isZip, unzip } from './zip-reader.js';
+import { t } from './i18n.js';
 
 /** Disquette (.fd, .sap), carte (sd), cartouche (rom), archive (zip), ou null. */
 function kindOf(name) {
@@ -167,7 +168,7 @@ async function download(m, relays) {
     }
   }
   throw new BlockedMedia(m,
-    `${m.name} : ${new URL(m.url).host} refuse la lecture depuis cette page (pas d'en-tête CORS), ou est injoignable`);
+    t('{name} : {host} refuse la lecture depuis cette page (pas d\'en-tête CORS), ou est injoignable', { name: m.name, host: new URL(m.url).host }));
 }
 
 /**
@@ -178,7 +179,7 @@ async function download(m, relays) {
 export async function expand(name, bytes) {
   if (kindOf(name) !== 'zip' && !isZip(bytes)) return [{ name, bytes }];
   const inside = oneFormatPerGame(await unzip(bytes, playable));
-  if (inside.length === 0) throw new Error(`${name} : aucune disquette, carte ou cartouche dans l'archive`);
+  if (inside.length === 0) throw new Error(t('{name} : aucune disquette, carte ou cartouche dans l\'archive', { name }));
   return inside;
 }
 
@@ -229,7 +230,7 @@ export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, o
   const disks = files.filter(f => isDisk(f.name));
   return files.map(f => {
     const rank = disks.indexOf(f);
-    const label = disks.length > 1 && rank >= 0 ? `${game.title} — disquette ${rank + 1}` : game.title;
+    const label = disks.length > 1 && rank >= 0 ? t('{title} — disquette {n}', { title: game.title, n: rank + 1 }) : game.title;
     return { ...f, label };
   });
 }
@@ -246,21 +247,21 @@ export function renderGameDisks(container, entries, insert) {
   if (container.hidden) return;
   const title = document.createElement('p');
   title.className = 'menu-note';
-  title.textContent = 'Disquettes du jeu : la glisser au lecteur demandé, sans redémarrer';
+  title.textContent = t('Disquettes du jeu : la glisser au lecteur demandé, sans redémarrer');
   container.append(title);
   disks.forEach((entry, i) => {
     const row = document.createElement('div');
     row.className = 'opt-row';
     const text = document.createElement('span');
     text.className = 'opt-text';
-    text.textContent = `Disquette ${i + 1}`;
+    text.textContent = t('Disquette {n}', { n: i + 1 });
     const seg = document.createElement('span');
     seg.className = 'segmented';
     for (const drive of [0, 1]) {
       const b = document.createElement('button');
       b.className = 'seg-item';
-      b.textContent = `Lecteur ${drive + 1}`;
-      b.title = `Glisse la disquette ${i + 1} dans le lecteur ${drive + 1}`;
+      b.textContent = t('Lecteur {n}', { n: drive + 1 });
+      b.title = t('Glisse la disquette {i} dans le lecteur {drive}', { i: i + 1, drive: drive + 1 });
       b.addEventListener('click', () => insert(entry, drive));
       seg.append(b);
     }

@@ -5,6 +5,8 @@
 // panne. La première manette branchée joue sur le port choisi, la seconde sur
 // l'autre — deux joueurs sans réglage.
 
+import { t } from './i18n.js';
+
 const AXIS_DEAD_ZONE = 0.5;
 
 /** Nom lisible : « Xbox 360 Controller (XInput STANDARD GAMEPAD) » → « Xbox 360 Controller ». */
@@ -13,7 +15,7 @@ export function padName(id) {
     .replace(/\s*\((?:[^()]*(?:Vendor|STANDARD GAMEPAD|XInput)[^()]*)\)\s*/gi, ' ')
     .replace(/^[0-9a-f]{4}-[0-9a-f]{4}-/i, '')           // préfixe vendeur-produit de Firefox
     .trim();
-  return name || 'Manette';
+  return name || t('Manette');
 }
 
 /** Manettes branchées, dans l'ordre de branchement. */
