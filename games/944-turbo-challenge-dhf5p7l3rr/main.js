@@ -213,7 +213,7 @@ async function main() {
 main().catch((err) => {
   const el = document.getElementById('error');
   el.style.display = 'block';
-  el.textContent = `Impossible de charger game.wasm (${err}). Servez le dossier web/ via HTTP, ex. : python3 -m http.server -d web`;
+  el.textContent = window.t('loadError', { err });
   console.error(err);
 });
 
