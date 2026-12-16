@@ -43,6 +43,9 @@ t:
             blanka:
                 url: "/blanka-cave/fr/"
                 text: "/dev/blanka"
+            games:
+                url: "/games/"
+                text: "/dev/games"
             astuces:
                 url: "/astuces/"
                 text: "/dev/astuces"
@@ -87,6 +90,9 @@ t:
             blanka:
                 url: "/blanka-cave/en/"
                 text: "/dev/blanka"
+            games:
+                url: "/games/en/"
+                text: "/dev/games"
             links:
                 url: "/links/"
                 text: "/dev/links"
