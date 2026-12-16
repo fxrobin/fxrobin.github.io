@@ -17,6 +17,8 @@ ref: games
 .game .play { display: inline-block; padding: .5em 1.2em; margin: .3em .5em .3em 0; background: #d0141e; color: #fff !important; font-weight: bold; text-decoration: none; border-radius: 3px; }
 .game .dl { display: inline-block; padding: .4em 1em; margin: .3em .5em .3em 0; border: 2px solid #d0141e; text-decoration: none; border-radius: 3px; }
 .game .small { font-size: .85em; opacity: .8; }
+.game table.small { border-collapse: collapse; margin: .5em 0; }
+.game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
 </style>
 
 <div class="intro" markdown='1'>
@@ -43,10 +45,21 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
   <div class="desc">
     <h2>Objet 17</h2>
     <p>Un FPS d'infiltration en 3D, à la manière des jeux tactiques du début des années 2000.
-    Nuit d'hiver : tu entres par une brèche de la clôture d'une base militaire fictive, tu récupères le dossier rouge
-    dans le QG, puis tu rejoins le fumigène vert sans te faire repérer. Les gardes patrouillent, l'ombre est ton amie.</p>
-    <p class="small">ZQSD / WASD, souris pour viser, clic droit pour épauler, C pour s'accroupir, E pour neutraliser.
-    Version navigateur : environ 37 Mo à charger. Développé avec Godot 4.</p>
+    Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : tu entres par la brèche de la clôture sud-est d'une base militaire fictive,
+    tu récupères le dossier rouge dans le QG (ШТАБ), puis tu rejoins le fumigène vert au sud-ouest sans te faire repérer.
+    Les gardes patrouillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
+    <table class="small">
+      <tr><td><b>ZQSD / WASD</b></td><td>se déplacer</td><td><b>Souris</b></td><td>viser</td></tr>
+      <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
+      <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
+      <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
+      <tr><td><b>1 / 2</b></td><td>pistolet / HK416</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
+      <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
+      <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
+    </table>
+    <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
+    et neutralise les gardes isolés par derrière. Les tirs, même silencieux, s'entendent.
+    Version navigateur : environ 37 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
     <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (65 Mo)</a>
     <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (55 Mo)</a>
