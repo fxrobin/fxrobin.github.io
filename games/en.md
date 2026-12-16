@@ -19,6 +19,11 @@ ref: games
 .game .small { font-size: .85em; opacity: .8; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
+.game .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: 100%; margin-top: .3em; }
+.game .shots img { width: 100%; max-width: none; border: 2px solid #000; box-shadow: none; }
+.game .shots figure { margin: 0; }
+.game .shots figcaption { font-size: .8em; opacity: .8; text-align: center; }
+@media (max-width: 640px) { .game .shots { grid-template-columns: repeat(2, 1fr); } }
 </style>
 
 <div class="intro" markdown='1'>
@@ -29,13 +34,22 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
 <div class="games">
 
 <div class="game">
-  <a href="/games/944-turbo-challenge-dhf5p7l3rr/"><img src="/images/games/944-turbo-challenge.jpg" alt="944 Turbo Challenge: racing on a forest road" loading="lazy"></a>
+  <a href="/games/944-turbo-challenge-dhf5p7l3rr/"><img src="/images/games/944/desert.png" alt="944 Turbo Challenge: in the desert, among the rivals" style="image-rendering: pixelated" loading="lazy"></a>
   <div class="desc">
     <h2>944 Turbo Challenge</h2>
-    <p>A pixel art racing game in the spirit of late 80s arcade games: a Porsche 944 Turbo, forest roads
-    and a championship to win. Finish in the top 6 to qualify. One or two players on the same keyboard, gamepads supported.</p>
+    <p>A pixel art racing game in the spirit of late 80s arcade games: a Porsche 944 Turbo, eleven rivals
+    (a Ferrari F40, an Alpine GTA and an R5 Turbo among them) and a championship to win over five courses:
+    the forest, the desert, the Alps, a night road and the Riviera. Rain, snow, and pit stops to refuel. Finish in the top 6 to qualify. One or two players on the same keyboard, gamepads supported.</p>
     <p class="small">Arrow keys or W A S D, P to pause. Also works on mobile with a virtual controller.</p>
     <a class="play" href="/games/944-turbo-challenge-dhf5p7l3rr/">Play</a>
+    <div class="shots">
+      <figure><a href="/images/games/944/foret-pluie.png"><img src="/images/games/944/foret-pluie.png" alt="Forest, in the rain" loading="lazy"></a><figcaption>Forest, in the rain</figcaption></figure>
+      <figure><a href="/images/games/944/alpes.png"><img src="/images/games/944/alpes.png" alt="The Alps, between cliff and snow" loading="lazy"></a><figcaption>The Alps, between cliff and snow</figcaption></figure>
+      <figure><a href="/images/games/944/nuit.png"><img src="/images/games/944/nuit.png" alt="At night, headlights on" loading="lazy"></a><figcaption>At night, headlights on</figcaption></figure>
+      <figure><a href="/images/games/944/riviera.png"><img src="/images/games/944/riviera.png" alt="The Riviera, by the sea" loading="lazy"></a><figcaption>The Riviera, by the sea</figcaption></figure>
+      <figure><a href="/images/games/944/stands.png"><img src="/images/games/944/stands.png" alt="Pit stop" loading="lazy"></a><figcaption>Pit stop</figcaption></figure>
+      <figure><a href="/images/games/944/deux-joueurs.png"><img src="/images/games/944/deux-joueurs.png" alt="Two players, split screen" loading="lazy"></a><figcaption>Two players, split screen</figcaption></figure>
+    </div>
   </div>
 </div>
 

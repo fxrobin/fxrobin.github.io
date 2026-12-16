@@ -19,6 +19,11 @@ ref: games
 .game .small { font-size: .85em; opacity: .8; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
+.game .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: 100%; margin-top: .3em; }
+.game .shots img { width: 100%; max-width: none; border: 2px solid #000; box-shadow: none; }
+.game .shots figure { margin: 0; }
+.game .shots figcaption { font-size: .8em; opacity: .8; text-align: center; }
+@media (max-width: 640px) { .game .shots { grid-template-columns: repeat(2, 1fr); } }
 </style>
 
 <div class="intro" markdown='1'>
@@ -29,14 +34,23 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
 <div class="games">
 
 <div class="game">
-  <a href="/games/944-turbo-challenge-dhf5p7l3rr/"><img src="/images/games/944-turbo-challenge.jpg" alt="944 Turbo Challenge : course sur une route de forêt" loading="lazy"></a>
+  <a href="/games/944-turbo-challenge-dhf5p7l3rr/"><img src="/images/games/944/desert.png" alt="944 Turbo Challenge : dans le désert, au milieu des adversaires" style="image-rendering: pixelated" loading="lazy"></a>
   <div class="desc">
     <h2>944 Turbo Challenge</h2>
     <p>Un jeu de course en pixel art, dans l'esprit des jeux d'arcade de la fin des années 80 : une Porsche 944 Turbo,
-    des routes de forêt et un championnat à remporter. Il faut finir dans les 6 premiers pour se qualifier.
+    onze adversaires (dont une Ferrari F40, une Alpine GTA et une R5 Turbo) et un championnat à remporter sur cinq circuits :
+    la forêt, le désert, les Alpes, une route de nuit et la Riviera. Pluie, neige, arrêts aux stands pour faire le plein. Il faut finir dans les 6 premiers pour se qualifier.
     Jouable à un ou à deux sur le même clavier, et à la manette.</p>
     <p class="small">Flèches ou W A S D, P pour la pause. Fonctionne aussi sur mobile avec une manette virtuelle.</p>
     <a class="play" href="/games/944-turbo-challenge-dhf5p7l3rr/">Jouer</a>
+    <div class="shots">
+      <figure><a href="/images/games/944/foret-pluie.png"><img src="/images/games/944/foret-pluie.png" alt="Forêt, sous la pluie" loading="lazy"></a><figcaption>Forêt, sous la pluie</figcaption></figure>
+      <figure><a href="/images/games/944/alpes.png"><img src="/images/games/944/alpes.png" alt="Les Alpes, entre falaise et neige" loading="lazy"></a><figcaption>Les Alpes, entre falaise et neige</figcaption></figure>
+      <figure><a href="/images/games/944/nuit.png"><img src="/images/games/944/nuit.png" alt="De nuit, aux phares" loading="lazy"></a><figcaption>De nuit, aux phares</figcaption></figure>
+      <figure><a href="/images/games/944/riviera.png"><img src="/images/games/944/riviera.png" alt="La Riviera, au bord de la mer" loading="lazy"></a><figcaption>La Riviera, au bord de la mer</figcaption></figure>
+      <figure><a href="/images/games/944/stands.png"><img src="/images/games/944/stands.png" alt="Arrêt aux stands" loading="lazy"></a><figcaption>Arrêt aux stands</figcaption></figure>
+      <figure><a href="/images/games/944/deux-joueurs.png"><img src="/images/games/944/deux-joueurs.png" alt="À deux, écran partagé" loading="lazy"></a><figcaption>À deux, écran partagé</figcaption></figure>
+    </div>
   </div>
 </div>
 
