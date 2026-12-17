@@ -70,13 +70,14 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <tr><td><b>1 / 2</b></td><td>pistolet / HK416</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
       <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
       <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
+      <tr><td><b>F11</b></td><td>plein écran / fenêtré</td><td></td><td></td></tr>
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière. Les tirs, même silencieux, s'entendent.
-    Version navigateur : environ 37 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
+    Version navigateur : environ 45 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (72 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (62 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (79 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (70 Mo)</a>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -89,6 +90,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <figure><a href="/images/games/objet17/neige-toit.jpg"><img src="/images/games/objet17/neige-toit.jpg" alt="Un paquet de neige se détache du toit" loading="lazy"></a><figcaption>Un paquet de neige se détache du toit</figcaption></figure>
       <figure><a href="/images/games/objet17/feu-baril.jpg"><img src="/images/games/objet17/feu-baril.jpg" alt="Feu de baril près d'un garde" loading="lazy"></a><figcaption>Feu de baril près d'un garde</figcaption></figure>
       <figure><a href="/images/games/objet17/camion.jpg"><img src="/images/games/objet17/camion.jpg" alt="Le camion de patrouille, phares allumés" loading="lazy"></a><figcaption>Le camion de patrouille, phares allumés</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-caserne.jpg"><img src="/images/games/objet17/interieur-caserne.jpg" alt="Intérieur d'une caserne : lits superposés, tables, poêle" loading="lazy"></a><figcaption>Intérieur d'une caserne : lits superposés, tables, poêle</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-mess.jpg"><img src="/images/games/objet17/interieur-mess.jpg" alt="Le mess : carrelage, tables et cuisine" loading="lazy"></a><figcaption>Le mess : carrelage, tables et cuisine</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-hangar.jpg"><img src="/images/games/objet17/interieur-hangar.jpg" alt="Le hangar : camions bâchés, établis, étagères" loading="lazy"></a><figcaption>Le hangar : camions bâchés, établis, étagères</figcaption></figure>
     </div>
   </div>
 </div>
