@@ -69,13 +69,14 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <tr><td><b>1 / 2</b></td><td>pistol / HK416</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
       <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
       <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
+      <tr><td><b>F11</b></td><td>fullscreen / windowed</td><td></td><td></td></tr>
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind. Gunshots, even suppressed, can be heard.
-    Browser version: about 37 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
+    Browser version: about 45 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (72 MB)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (62 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (79 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (70 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -88,6 +89,9 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <figure><a href="/images/games/objet17/neige-toit.jpg"><img src="/images/games/objet17/neige-toit.jpg" alt="A clump of snow sliding off a roof" loading="lazy"></a><figcaption>A clump of snow sliding off a roof</figcaption></figure>
       <figure><a href="/images/games/objet17/feu-baril.jpg"><img src="/images/games/objet17/feu-baril.jpg" alt="A barrel fire next to a guard" loading="lazy"></a><figcaption>A barrel fire next to a guard</figcaption></figure>
       <figure><a href="/images/games/objet17/camion.jpg"><img src="/images/games/objet17/camion.jpg" alt="The patrol truck, headlights on" loading="lazy"></a><figcaption>The patrol truck, headlights on</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-caserne.jpg"><img src="/images/games/objet17/interieur-caserne.jpg" alt="Inside a barracks: bunk beds, tables, stove" loading="lazy"></a><figcaption>Inside a barracks: bunk beds, tables, stove</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-mess.jpg"><img src="/images/games/objet17/interieur-mess.jpg" alt="The mess hall: tiles, tables and kitchen" loading="lazy"></a><figcaption>The mess hall: tiles, tables and kitchen</figcaption></figure>
+      <figure><a href="/images/games/objet17/interieur-hangar.jpg"><img src="/images/games/objet17/interieur-hangar.jpg" alt="The hangar: tarped trucks, workbenches, shelves" loading="lazy"></a><figcaption>The hangar: tarped trucks, workbenches, shelves</figcaption></figure>
     </div>
   </div>
 </div>
