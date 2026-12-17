@@ -75,10 +75,18 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
     et neutralise les gardes isolés par derrière. Les tirs, même silencieux, s'entendent.
     Version navigateur : environ 37 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (65 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (55 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (72 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (62 Mo)</a>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.</p>
+    <div class="shots">
+      <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="Le poste d'entrée sud, barbelés et herbes sèches" loading="lazy"></a><figcaption>Le poste d'entrée sud, barbelés et herbes sèches</figcaption></figure>
+      <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="Un garde sous un lampadaire, cheminées qui fument" loading="lazy"></a><figcaption>Un garde sous un lampadaire, cheminées qui fument</figcaption></figure>
+      <figure><a href="/images/games/objet17/groupe-electrogene.jpg"><img src="/images/games/objet17/groupe-electrogene.jpg" alt="Groupe électrogène, fûts et palettes" loading="lazy"></a><figcaption>Groupe électrogène, fûts et palettes</figcaption></figure>
+      <figure><a href="/images/games/objet17/vision-nocturne.jpg"><img src="/images/games/objet17/vision-nocturne.jpg" alt="Vision nocturne : la clôture nord et sa concertina" loading="lazy"></a><figcaption>Vision nocturne : la clôture nord et sa concertina</figcaption></figure>
+      <figure><a href="/images/games/objet17/qg.jpg"><img src="/images/games/objet17/qg.jpg" alt="Le QG, drapeaux et ciel étoilé" loading="lazy"></a><figcaption>Le QG, drapeaux et ciel étoilé</figcaption></figure>
+      <figure><a href="/images/games/objet17/lunette.jpg"><img src="/images/games/objet17/lunette.jpg" alt="HK416 avec lunette 3-12×" loading="lazy"></a><figcaption>HK416 avec lunette 3-12×</figcaption></figure>
+    </div>
   </div>
 </div>
 
