@@ -74,10 +74,18 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
     and take lone guards down from behind. Gunshots, even suppressed, can be heard.
     Browser version: about 37 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (65 MB)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (55 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (72 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (62 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
+    <div class="shots">
+      <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="The south gate, barbed wire and dry grass" loading="lazy"></a><figcaption>The south gate, barbed wire and dry grass</figcaption></figure>
+      <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="A guard under a street lamp, smoking chimneys" loading="lazy"></a><figcaption>A guard under a street lamp, smoking chimneys</figcaption></figure>
+      <figure><a href="/images/games/objet17/groupe-electrogene.jpg"><img src="/images/games/objet17/groupe-electrogene.jpg" alt="Generator, drums and pallets" loading="lazy"></a><figcaption>Generator, drums and pallets</figcaption></figure>
+      <figure><a href="/images/games/objet17/vision-nocturne.jpg"><img src="/images/games/objet17/vision-nocturne.jpg" alt="Night vision: the north fence and its razor wire" loading="lazy"></a><figcaption>Night vision: the north fence and its razor wire</figcaption></figure>
+      <figure><a href="/images/games/objet17/qg.jpg"><img src="/images/games/objet17/qg.jpg" alt="The HQ, flags and starry sky" loading="lazy"></a><figcaption>The HQ, flags and starry sky</figcaption></figure>
+      <figure><a href="/images/games/objet17/lunette.jpg"><img src="/images/games/objet17/lunette.jpg" alt="HK416 with a 3-12× scope" loading="lazy"></a><figcaption>HK416 with a 3-12× scope</figcaption></figure>
+    </div>
   </div>
 </div>
 
