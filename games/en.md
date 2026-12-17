@@ -58,8 +58,8 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
   <div class="desc">
     <h2>Objet 17</h2>
     <p>A 3D stealth FPS in the vein of early 2000s tactical shooters. Winter night, starry sky, snowy spruce forest:
-    sneak through the gap in the south-east fence of a fictional military base, grab the red file in the HQ (ШТАБ),
-    then reach the green smoke in the south-west without being spotted. Guards are on patrol and the watchtower searchlights
+    after a mission briefing, you jump at night under a square canopy near a fictional military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
+    then reach the green smoke in the south-west without being spotted. Guards patrol and chat, cameras keep watch, and the watchtower searchlights
     sweep the snow and dazzle you: the dark is your friend. The game itself is in French.</p>
     <table class="small">
       <tr><td><b>WASD (ZQSD)</b></td><td>move</td><td><b>Mouse</b></td><td>aim</td></tr>
@@ -73,10 +73,10 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind. Gunshots, even suppressed, can be heard.
-    Browser version: about 45 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
+    Browser version: about 51 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (79 MB)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (70 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (90 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (81 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -92,6 +92,9 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <figure><a href="/images/games/objet17/interieur-caserne.jpg"><img src="/images/games/objet17/interieur-caserne.jpg" alt="Inside a barracks: bunk beds, tables, stove" loading="lazy"></a><figcaption>Inside a barracks: bunk beds, tables, stove</figcaption></figure>
       <figure><a href="/images/games/objet17/interieur-mess.jpg"><img src="/images/games/objet17/interieur-mess.jpg" alt="The mess hall: tiles, tables and kitchen" loading="lazy"></a><figcaption>The mess hall: tiles, tables and kitchen</figcaption></figure>
       <figure><a href="/images/games/objet17/interieur-hangar.jpg"><img src="/images/games/objet17/interieur-hangar.jpg" alt="The hangar: tarped trucks, workbenches, shelves" loading="lazy"></a><figcaption>The hangar: tarped trucks, workbenches, shelves</figcaption></figure>
+      <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="The 'Black Frost' mission file" loading="lazy"></a><figcaption>The 'Black Frost' mission file</figcaption></figure>
+      <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Night jump under canopy, the base below" loading="lazy"></a><figcaption>Night jump under canopy, the base below</figcaption></figure>
+      <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Double-sash windows, bars and frosted panes" loading="lazy"></a><figcaption>Double-sash windows, bars and frosted panes</figcaption></figure>
     </div>
   </div>
 </div>

@@ -59,9 +59,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
   <div class="desc">
     <h2>Objet 17</h2>
     <p>Un FPS d'infiltration en 3D, à la manière des jeux tactiques du début des années 2000.
-    Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : tu entres par la brèche de la clôture sud-est d'une base militaire fictive,
+    Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : après un briefing de mission, tu sautes de nuit sous voile carrée près d'une base militaire fictive, tu entres par une brèche de la clôture,
     tu récupères le dossier rouge dans le QG (ШТАБ), puis tu rejoins le fumigène vert au sud-ouest sans te faire repérer.
-    Les gardes patrouillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
+    Les gardes patrouillent et parlent entre eux, les caméras surveillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
     <table class="small">
       <tr><td><b>ZQSD / WASD</b></td><td>se déplacer</td><td><b>Souris</b></td><td>viser</td></tr>
       <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
@@ -74,10 +74,10 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière. Les tirs, même silencieux, s'entendent.
-    Version navigateur : environ 45 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
+    Version navigateur : environ 51 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (79 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (70 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (90 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (81 Mo)</a>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -93,6 +93,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <figure><a href="/images/games/objet17/interieur-caserne.jpg"><img src="/images/games/objet17/interieur-caserne.jpg" alt="Intérieur d'une caserne : lits superposés, tables, poêle" loading="lazy"></a><figcaption>Intérieur d'une caserne : lits superposés, tables, poêle</figcaption></figure>
       <figure><a href="/images/games/objet17/interieur-mess.jpg"><img src="/images/games/objet17/interieur-mess.jpg" alt="Le mess : carrelage, tables et cuisine" loading="lazy"></a><figcaption>Le mess : carrelage, tables et cuisine</figcaption></figure>
       <figure><a href="/images/games/objet17/interieur-hangar.jpg"><img src="/images/games/objet17/interieur-hangar.jpg" alt="Le hangar : camions bâchés, établis, étagères" loading="lazy"></a><figcaption>Le hangar : camions bâchés, établis, étagères</figcaption></figure>
+      <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="Le dossier de mission « Givre noir »" loading="lazy"></a><figcaption>Le dossier de mission « Givre noir »</figcaption></figure>
+      <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Saut de nuit sous voile, la base en contrebas" loading="lazy"></a><figcaption>Saut de nuit sous voile, la base en contrebas</figcaption></figure>
+      <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Fenêtres à double châssis, barreaux et vitres givrées" loading="lazy"></a><figcaption>Fenêtres à double châssis, barreaux et vitres givrées</figcaption></figure>
     </div>
   </div>
 </div>
