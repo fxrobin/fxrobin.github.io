@@ -86,6 +86,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <figure><a href="/images/games/objet17/vision-nocturne.jpg"><img src="/images/games/objet17/vision-nocturne.jpg" alt="Vision nocturne : la clôture nord et sa concertina" loading="lazy"></a><figcaption>Vision nocturne : la clôture nord et sa concertina</figcaption></figure>
       <figure><a href="/images/games/objet17/qg.jpg"><img src="/images/games/objet17/qg.jpg" alt="Le QG, drapeaux et ciel étoilé" loading="lazy"></a><figcaption>Le QG, drapeaux et ciel étoilé</figcaption></figure>
       <figure><a href="/images/games/objet17/lunette.jpg"><img src="/images/games/objet17/lunette.jpg" alt="HK416 avec lunette 3-12×" loading="lazy"></a><figcaption>HK416 avec lunette 3-12×</figcaption></figure>
+      <figure><a href="/images/games/objet17/neige-toit.jpg"><img src="/images/games/objet17/neige-toit.jpg" alt="Un paquet de neige se détache du toit" loading="lazy"></a><figcaption>Un paquet de neige se détache du toit</figcaption></figure>
+      <figure><a href="/images/games/objet17/feu-baril.jpg"><img src="/images/games/objet17/feu-baril.jpg" alt="Feu de baril près d'un garde" loading="lazy"></a><figcaption>Feu de baril près d'un garde</figcaption></figure>
+      <figure><a href="/images/games/objet17/camion.jpg"><img src="/images/games/objet17/camion.jpg" alt="Le camion de patrouille, phares allumés" loading="lazy"></a><figcaption>Le camion de patrouille, phares allumés</figcaption></figure>
     </div>
   </div>
 </div>

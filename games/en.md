@@ -85,6 +85,9 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <figure><a href="/images/games/objet17/vision-nocturne.jpg"><img src="/images/games/objet17/vision-nocturne.jpg" alt="Night vision: the north fence and its razor wire" loading="lazy"></a><figcaption>Night vision: the north fence and its razor wire</figcaption></figure>
       <figure><a href="/images/games/objet17/qg.jpg"><img src="/images/games/objet17/qg.jpg" alt="The HQ, flags and starry sky" loading="lazy"></a><figcaption>The HQ, flags and starry sky</figcaption></figure>
       <figure><a href="/images/games/objet17/lunette.jpg"><img src="/images/games/objet17/lunette.jpg" alt="HK416 with a 3-12× scope" loading="lazy"></a><figcaption>HK416 with a 3-12× scope</figcaption></figure>
+      <figure><a href="/images/games/objet17/neige-toit.jpg"><img src="/images/games/objet17/neige-toit.jpg" alt="A clump of snow sliding off a roof" loading="lazy"></a><figcaption>A clump of snow sliding off a roof</figcaption></figure>
+      <figure><a href="/images/games/objet17/feu-baril.jpg"><img src="/images/games/objet17/feu-baril.jpg" alt="A barrel fire next to a guard" loading="lazy"></a><figcaption>A barrel fire next to a guard</figcaption></figure>
+      <figure><a href="/images/games/objet17/camion.jpg"><img src="/images/games/objet17/camion.jpg" alt="The patrol truck, headlights on" loading="lazy"></a><figcaption>The patrol truck, headlights on</figcaption></figure>
     </div>
   </div>
 </div>
