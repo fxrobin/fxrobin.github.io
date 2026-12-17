@@ -67,17 +67,17 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
       <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
       <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
-      <tr><td><b>1 / 2</b></td><td>pistolet / HK416</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
+      <tr><td><b>1 / 2 / 3</b></td><td>pistolet / HK416 / couteau</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
       <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
       <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
-      <tr><td><b>F11</b></td><td>plein écran / fenêtré</td><td></td><td></td></tr>
+      <tr><td><b>L</b></td><td>lampe tactique (Maj+L : retirer)</td><td><b>F11</b></td><td>plein écran / fenêtré</td></tr>
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
-    et neutralise les gardes isolés par derrière. Les tirs, même silencieux, s'entendent.
+    et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
     Version navigateur : environ 51 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (90 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (81 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (76 Mo)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (67 Mo)</a>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -96,6 +96,8 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
       <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="Le dossier de mission « Givre noir »" loading="lazy"></a><figcaption>Le dossier de mission « Givre noir »</figcaption></figure>
       <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Saut de nuit sous voile, la base en contrebas" loading="lazy"></a><figcaption>Saut de nuit sous voile, la base en contrebas</figcaption></figure>
       <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Fenêtres à double châssis, barreaux et vitres givrées" loading="lazy"></a><figcaption>Fenêtres à double châssis, barreaux et vitres givrées</figcaption></figure>
+      <figure><a href="/images/games/objet17/lampe.jpg"><img src="/images/games/objet17/lampe.jpg" alt="Lampe tactique sur le HK416 : le garde pris dans le faisceau donne l'alerte" loading="lazy"></a><figcaption>Lampe tactique sur le HK416 : le garde pris dans le faisceau donne l'alerte</figcaption></figure>
+      <figure><a href="/images/games/objet17/lampe-glock.jpg"><img src="/images/games/objet17/lampe-glock.jpg" alt="Lampe sous le Glock, la tache du faisceau sur la neige" loading="lazy"></a><figcaption>Lampe sous le Glock, la tache du faisceau sur la neige</figcaption></figure>
     </div>
   </div>
 </div>

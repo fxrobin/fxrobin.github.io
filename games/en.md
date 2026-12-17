@@ -66,17 +66,17 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <tr><td><b>Left click</b></td><td>fire</td><td><b>Right click</b></td><td>aim down sights</td></tr>
       <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
       <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
-      <tr><td><b>1 / 2</b></td><td>pistol / HK416</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
+      <tr><td><b>1 / 2 / 3</b></td><td>pistol / HK416 / knife</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
       <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
       <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
-      <tr><td><b>F11</b></td><td>fullscreen / windowed</td><td></td><td></td></tr>
+      <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
-    and take lone guards down from behind. Gunshots, even suppressed, can be heard.
+    and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
     Browser version: about 51 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (90 MB)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (81 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (76 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (67 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -95,6 +95,8 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="The 'Black Frost' mission file" loading="lazy"></a><figcaption>The 'Black Frost' mission file</figcaption></figure>
       <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Night jump under canopy, the base below" loading="lazy"></a><figcaption>Night jump under canopy, the base below</figcaption></figure>
       <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Double-sash windows, bars and frosted panes" loading="lazy"></a><figcaption>Double-sash windows, bars and frosted panes</figcaption></figure>
+      <figure><a href="/images/games/objet17/lampe.jpg"><img src="/images/games/objet17/lampe.jpg" alt="Weapon light on the HK416: the guard caught in the beam raises the alarm" loading="lazy"></a><figcaption>Weapon light on the HK416: the guard caught in the beam raises the alarm</figcaption></figure>
+      <figure><a href="/images/games/objet17/lampe-glock.jpg"><img src="/images/games/objet17/lampe-glock.jpg" alt="Light under the Glock, the beam on the snow" loading="lazy"></a><figcaption>Light under the Glock, the beam on the snow</figcaption></figure>
     </div>
   </div>
 </div>
