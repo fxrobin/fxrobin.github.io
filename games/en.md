@@ -77,8 +77,12 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
     <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (85 MB)</a>
     <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (76 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (83 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-macos-x86_64.zip">macOS Intel (86 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
-    On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
+    On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
+    On macOS, the app is not notarized: macOS blocks it on first launch; then open System Settings → Privacy &amp; Security → "Open Anyway"
+    (or, in Terminal: <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="The gatehouse, its booth and barrier" loading="lazy"></a><figcaption>The gatehouse, its booth and barrier</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="The north guard post, a guard by his fire" loading="lazy"></a><figcaption>The north guard post, a guard by his fire</figcaption></figure>
