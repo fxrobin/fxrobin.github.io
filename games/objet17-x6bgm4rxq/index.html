@@ -209,12 +209,17 @@ const engine = new Engine(GODOT_CONFIG);
 			displayFailureNotice(missingMsg + missing.join('\n'));
 		}
 	} else {
+		const o17Build = document.createElement('div');
+		o17Build.style.cssText = 'position:absolute;left:0;right:0;bottom:4%;text-align:center;color:#9aa4b0;font:14px sans-serif';
+		const o17Go = () => {
 		setStatusMode('progress');
+		document.getElementById('status').appendChild(o17Build);
 		engine.startGame({
 			'onProgress': function (current, total) {
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+					o17Build.textContent = current >= total * 0.97 ? 'Construction de la base… (jusqu\'à une minute)' : '';
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
@@ -223,6 +228,19 @@ const engine = new Engine(GODOT_CONFIG);
 		}).then(() => {
 			setStatusMode('hidden');
 		}, displayFailureNotice);
+		};
+		const o17Mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.userAgentData && navigator.userAgentData.mobile);
+		if (o17Mobile) {
+			setStatusNotice('Objet 17 se joue sur ordinateur, au clavier et à la souris.\nSur téléphone ou tablette, la construction de la base demande trop de mémoire :\nle navigateur risque de rester bloqué sur l\'écran de chargement (60 Mo à télécharger).');
+			const b = document.createElement('button');
+			b.textContent = 'Essayer quand même';
+			b.style.cssText = 'margin-top:1rem;padding:0.6rem 1.2rem;font-size:1rem;border-radius:0.4rem;border:1px solid #9b3943;background:#2a1a20;color:#eee';
+			b.onclick = () => o17Go();
+			document.getElementById('status-notice').appendChild(b);
+			setStatusMode('notice');
+		} else {
+			o17Go();
+		}
 	}
 }());
 		</script>
