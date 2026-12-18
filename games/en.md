@@ -58,25 +58,25 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
   <div class="desc">
     <h2>Objet 17</h2>
     <p>A 3D stealth FPS in the vein of early 2000s tactical shooters. Winter night, starry sky, snowy spruce forest:
-    after a mission briefing, you jump at night under a square canopy near a fictional military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
-    then reach the green smoke in the south-west without being spotted. Guards patrol and chat, cameras keep watch, and the watchtower searchlights
+    after a mission briefing, you jump at night from a Transall, free fall then fly a square canopy near a fictional Russian military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
+    then reach the green smoke in the south-west without being spotted. Guards (FSB, Ratnik, tank crews) patrol and chat among the trucks and armoured vehicles of the motor pool, cameras keep watch, and the watchtower searchlights
     sweep the snow and dazzle you: the dark is your friend. The game itself is in French.</p>
     <table class="small">
       <tr><td><b>WASD (ZQSD)</b></td><td>move</td><td><b>Mouse</b></td><td>aim</td></tr>
       <tr><td><b>Left click</b></td><td>fire</td><td><b>Right click</b></td><td>aim down sights</td></tr>
       <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
       <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
-      <tr><td><b>1 / 2 / 3</b></td><td>pistol / HK416 / knife</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 / knife / FAMAS</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
       <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
       <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
       <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
-    Browser version: about 51 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
+    Browser version: about 61 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (76 MB)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (67 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (85 MB)</a>
+    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (76 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.</p>
     <div class="shots">
@@ -97,6 +97,8 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
       <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Double-sash windows, bars and frosted panes" loading="lazy"></a><figcaption>Double-sash windows, bars and frosted panes</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe.jpg"><img src="/images/games/objet17/lampe.jpg" alt="Weapon light on the HK416: the guard caught in the beam raises the alarm" loading="lazy"></a><figcaption>Weapon light on the HK416: the guard caught in the beam raises the alarm</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe-glock.jpg"><img src="/images/games/objet17/lampe-glock.jpg" alt="Light under the Glock, the beam on the snow" loading="lazy"></a><figcaption>Light under the Glock, the beam on the snow</figcaption></figure>
+      <figure><a href="/images/games/objet17/famas-t72.jpg"><img src="/images/games/objet17/famas-t72.jpg" alt="FAMAS F1 and its light in front of a T-72B1 parked at hangar 17" loading="lazy"></a><figcaption>FAMAS F1 and its light in front of a T-72B1 parked at hangar 17</figcaption></figure>
+      <figure><a href="/images/games/objet17/parc-auto.jpg"><img src="/images/games/objet17/parc-auto.jpg" alt="Trucks parked near the gatehouse" loading="lazy"></a><figcaption>Trucks parked near the gatehouse</figcaption></figure>
     </div>
   </div>
 </div>
