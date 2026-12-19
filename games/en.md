@@ -1,7 +1,7 @@
 ---
 layout: page
 title: My games
-subtitle: "Two games you can play right in your browser, nothing to install"
+subtitle: "The games I write for fun"
 logo: games.png
 permalink: /games/en/
 lang: en
@@ -27,8 +27,8 @@ ref: games
 </style>
 
 <div class="intro" markdown='1'>
-This is where I keep the games I write for fun. They run right in the browser, in WebAssembly:
-click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17.
+This is where I keep the games I write for fun. 944 Turbo Challenge runs right in the browser, in WebAssembly:
+click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS. A keyboard is recommended, and a mouse for Objet 17.
 </div>
 
 <div class="games">
@@ -54,7 +54,7 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
 </div>
 
 <div class="game">
-  <a href="/games/objet17-x6bgm4rxq/"><img src="/images/games/objet17.jpg" alt="Objet 17: at night, pistol in hand, in a snowy military base" loading="lazy"></a>
+  <img src="/images/games/objet17.jpg" alt="Objet 17: at night, pistol in hand, in a snowy military base" loading="lazy">
   <div class="desc">
     <h2>Objet 17</h2>
     <p>A 3D stealth FPS in the vein of early 2000s tactical shooters. Winter night, starry sky, snowy spruce forest:
@@ -73,8 +73,7 @@ click "Play" and off you go. A keyboard is recommended, and a mouse for Objet 17
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
-    Browser version: about 61 MB to load, a PC with a recent graphics card is recommended. Made with Godot 4.</p>
-    <a class="play" href="/games/objet17-x6bgm4rxq/">Play in the browser</a><br>
+    A PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (85 MB)</a>
     <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (76 MB)</a>
     <a class="dl" href="/downloads/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (83 MB)</a>

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Mes jeux
-subtitle: "Deux jeux jouables directement dans le navigateur, sans rien installer"
+subtitle: "Les jeux que je développe pour le plaisir"
 logo: games.png
 permalink: /games/
 lang: fr
@@ -27,8 +27,8 @@ ref: games
 </style>
 
 <div class="intro" markdown='1'>
-Ici, je range les jeux que je développe pour le plaisir. Ils tournent directement dans le navigateur,
-en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, une souris aussi pour Objet 17.
+Ici, je range les jeux que je développe pour le plaisir. 944 Turbo Challenge tourne directement dans le navigateur,
+en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge pour Windows, Linux et macOS. Un clavier est conseillé, une souris aussi pour Objet 17.
 </div>
 
 <div class="games">
@@ -55,7 +55,7 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
 </div>
 
 <div class="game">
-  <a href="/games/objet17-x6bgm4rxq/"><img src="/images/games/objet17.jpg" alt="Objet 17 : de nuit, pistolet en main, dans une base militaire enneigée" loading="lazy"></a>
+  <img src="/images/games/objet17.jpg" alt="Objet 17 : de nuit, pistolet en main, dans une base militaire enneigée" loading="lazy">
   <div class="desc">
     <h2>Objet 17</h2>
     <p>Un FPS d'infiltration en 3D, à la manière des jeux tactiques du début des années 2000.
@@ -74,8 +74,7 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Un clavier est conseillé, 
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
-    Version navigateur : environ 61 Mo à charger, un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
-    <a class="play" href="/games/objet17-x6bgm4rxq/">Jouer dans le navigateur</a><br>
+    Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (85 Mo)</a>
     <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (76 Mo)</a>
     <a class="dl" href="/downloads/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (83 Mo)</a>
