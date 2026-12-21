@@ -18,6 +18,7 @@ ref: games
 .game .dl { display: inline-block; padding: .4em 1em; margin: .3em .5em .3em 0; border: 2px solid #d0141e; text-decoration: none; border-radius: 3px; }
 .game .small { font-size: .85em; opacity: .8; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
+.game .trailer { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; margin: .8em 0; display: block; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
 .game .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: 100%; margin-top: .3em; }
 .game .shots img { width: 100%; max-width: none; border: 2px solid #000; box-shadow: none; }
@@ -75,14 +76,16 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
     Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
-    <a class="dl" href="/downloads/objet17/objet17-windows-x86_64.zip">Windows (85 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-linux-x86_64.tar.gz">Linux (76 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (83 Mo)</a>
-    <a class="dl" href="/downloads/objet17/objet17-macos-x86_64.zip">macOS Intel (86 Mo)</a>
+    <p class="small"><b>Version 1.0</b> du 21 décembre 2026</p>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (153 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (144 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (145 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (147 Mo)</a>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.
     Sous macOS, l'application n'est pas notariée : au premier lancement, macOS la bloque ; ouvre alors Réglages système → Confidentialité et sécurité → « Ouvrir quand même »
     (ou, dans le Terminal : <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
+    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/VU4hIrydccw?rel=0" title="Objet 17 en vidéo" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="Le poste d'entrée, sa guérite et sa barrière" loading="lazy"></a><figcaption>Le poste d'entrée, sa guérite et sa barrière</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="Le poste de garde nord, un garde près de son feu" loading="lazy"></a><figcaption>Le poste de garde nord, un garde près de son feu</figcaption></figure>
