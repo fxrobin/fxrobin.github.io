@@ -60,11 +60,11 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     after a mission briefing, you jump at night from a Transall, free fall then fly a square canopy near a fictional Russian military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
     then reach the green smoke in the south-west without being spotted. Guards (FSB, Ratnik, tank crews) patrol and chat among the trucks and armoured vehicles of the motor pool, cameras keep watch, and the watchtower searchlights
     sweep the snow and dazzle you: the dark is your friend. The game itself is in French.</p>
-    <p class="small"><b>Version 1.1</b>, December 23, 2026</p>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (171 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (162 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (162 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (165 MB)</a>
+    <p class="small"><b>Version 1.2.1</b>, December 23, 2026</p>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (198 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (189 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (189 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (192 MB)</a>
   </div>
   <div class="media">
     {% include game-videos.html %}
