@@ -9,7 +9,7 @@
 // Filtré par Maven (src/main/webapp-filtered) pour porter le commit : pas de
 // gabarit JavaScript à dollar-accolade ici, il serait réécrit.
 
-const VERSION = '7151349';
+const VERSION = 'd01f593';
 const CACHE = 'toje';
 const MEDIA = /\.(fd|sap|sd|rom|zip)$/i;
 
@@ -35,6 +35,9 @@ self.addEventListener('message', event => {
     Promise.all(event.data.cache.map(url => cache.add(url).catch(() => {})))));
 });
 
+// La requête ne compte pas pour retrouver la page (?jeu=…, ?media=…), mais elle
+// distingue deux médias passés par un même relais (?url=…) : l'ignorer rendrait
+// le jeu d'un autre quand le relais ne répond pas.
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   try {
@@ -42,7 +45,7 @@ async function networkFirst(request) {
     if (response.ok && response.type !== 'opaque') await cache.put(request, response.clone());
     return response;
   } catch (e) {
-    const cached = await cache.match(request, { ignoreSearch: true });
+    const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
     if (cached) return cached;
     throw e;
   }

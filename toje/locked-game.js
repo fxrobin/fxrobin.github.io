@@ -39,20 +39,31 @@ function fileName(url) {
 }
 
 /**
+ * Adresse lisible d'un média : la page GitHub d'un fichier (/blob/, ou son lien
+ * /raw/, qui redirige sans CORS) devient l'adresse du fichier lui-même.
+ */
+export function directUrl(url) {
+  const m = /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/(?:blob|raw)\/([^?#]+)/.exec(url);
+  return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}` : url;
+}
+
+/** Le média d'une adresse, { url, name }, ou null si elle n'en désigne pas un. */
+export function mediaAt(value, base) {
+  let url;
+  try { url = new URL(value, base); } catch { return null; }
+  if (!/^https?:$/.test(url.protocol)) return null;
+  const name = fileName(url.href);
+  return kindOf(name) ? { url: directUrl(url.href), name } : null;
+}
+
+/**
  * Le jeu imposé par l'adresse de la page, ou null : { title, key, media }, où
  * media = [{ url, name }]. Seuls les médias http(s) d'extension connue comptent
  * (un chemin relatif se résout contre la page).
  */
 export function lockedGame(search, base) {
   const params = new URLSearchParams(search);
-  const media = [];
-  for (const value of params.getAll('media')) {
-    let url;
-    try { url = new URL(value, base); } catch { continue; }
-    if (!/^https?:$/.test(url.protocol)) continue;
-    const name = fileName(url.href);
-    if (kindOf(name)) media.push({ url: url.href, name });
-  }
+  const media = params.getAll('media').map(value => mediaAt(value, base)).filter(Boolean);
   if (media.length === 0) return null;
   const title = (params.get('titre') || '').trim() || titleOf(media[0].name);
   return { title, key: baseName(media[0].name), media };
@@ -226,11 +237,15 @@ export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, o
   // Un à la fois : deux demandes « télécharge-le » à l'écran en même temps
   // seraient illisibles.
   for (const m of game.media) groups.push(await one(m));
-  const files = groups.flat();
+  return labelled(groups.flat(), game.title);
+}
+
+/** Nomme les médias d'un jeu : « titre », ou « titre — disquette n » s'il en a plusieurs. */
+export function labelled(files, gameTitle) {
   const disks = files.filter(f => isDisk(f.name));
   return files.map(f => {
     const rank = disks.indexOf(f);
-    const label = disks.length > 1 && rank >= 0 ? t('{title} — disquette {n}', { title: game.title, n: rank + 1 }) : game.title;
+    const label = disks.length > 1 && rank >= 0 ? t('{title} — disquette {n}', { title: gameTitle, n: rank + 1 }) : gameTitle;
     return { ...f, label };
   });
 }

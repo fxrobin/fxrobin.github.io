@@ -27,7 +27,7 @@ import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
 import { createMt32Extension } from './mt32-extension.js';
 import { t, locale, lang, setLang, translateDom } from './i18n.js';
-import { lockedGame, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
+import { lockedGame, mediaAt, expand, labelled, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
 
 const FRAME_SECONDS = 0.02;
 const AUDIO_LEAD = 0.08;          // ~4 trames d'avance : assez pour absorber un rAF en retard
@@ -401,7 +401,7 @@ function start(toje, store) {
     if (media.sd) parts.push(t('carte SD : {title}', { title: titleOf(media.sd.name) }));
     $('disk-name').textContent = parts.length ? parts.join(' · ') : t('aucun');
     const first = media.disks[0];
-    $('copy-link').hidden = !gameMedia.fromLibrary();
+    $('copy-link').hidden = !gameMedia.link();
     $('disk-download').hidden = !first;
     // Copie de travail : du premier lecteur qui porte un original .fd.
     copyDrive = media.disks.findIndex(d => d && !d.myDisk && formatOf(d.name) === 'fd');
@@ -426,11 +426,12 @@ function start(toje, store) {
 
   // myDisk / label : une disquette de « Mes disquettes » (my-disks.js), la seule
   // inscriptible ; un original reste languette posée.
-  async function mount(name, bytes, { fromLibrary = false, myDisk = null, label = null, drive = null, gesture = true } = {}) {
+  async function mount(name, bytes, { fromLibrary = false, link = null, myDisk = null, label = null, drive = null, gesture = true } = {}) {
     const format = formatOf(name) || 'fd';
     const isDisk = format !== 'rom' && format !== 'sd';
     const swap = isDisk && (drive !== null || target !== 'boot');
-    const entry = { name, bytes, fromLibrary, myDisk, label };
+    const entry = { name, bytes, fromLibrary, link, myDisk, label };
+    $('fetch-blocked').hidden = true;   // un autre média répond à la question
     // Une disquette « à moi » a déjà sa liste ; une page verrouillée n'a pas d'historique.
     if (recentMedia && !myDisk) recentMedia.remember(name, bytes).then(renderRecent, e => console.error(e));
     if (swap) {
@@ -451,6 +452,7 @@ function start(toje, store) {
                 sd: format === 'sd' && ok ? entry : null };
       status.textContent = ok ? label || titleOf(name) : t('carte SDDrive non activée');
       if (fromLibrary) prefs.set('lastGame', name);
+      if (!locked) $('game-disks').hidden = true;   // les disquettes du jeu d'avant
     }
     gameChanged();
     menu.close();
@@ -482,9 +484,12 @@ function start(toje, store) {
       const first = this.list()[0];
       return first ? first.label || titleOf(first.name) : 'TO8';
     },
-    fromLibrary() {
+    /** Lien qui relance ce jeu : bibliothèque ou média d'un autre site ; sinon null. */
+    link() {
       const first = this.list()[0];
-      return Boolean(first && first.fromLibrary);
+      if (!first || !(first.fromLibrary || first.link)) return null;
+      const query = first.link ? `media=${encodeURIComponent(first.link)}` : `jeu=${encodeURIComponent(first.name)}`;
+      return `${location.origin}${location.pathname}?${query}`;
     },
     remount(list) {
       toje.ejectAll();
@@ -611,9 +616,29 @@ function start(toje, store) {
   });
   renderRecent();
 
+  // Un fichier du visiteur : un média, ou une archive .zip qui en contient.
   async function openFile(file) {
-    mount(file.name, new Int8Array(await file.arrayBuffer()));
+    try {
+      const files = await expand(file.name, new Int8Array(await file.arrayBuffer()));
+      await launch(labelled(files, titleOf(file.name)));
+    } catch (e) { loadFailed(e); }
   }
+
+  // Un média hébergé ailleurs, zippé ou non, dont le visiteur donne l'adresse.
+  $('open-url').addEventListener('submit', async e => {
+    e.preventDefault();
+    const link = $('open-url-input').value.trim();
+    const wanted = mediaAt(link, location.href);
+    if (!wanted) {
+      status.textContent = t('adresse à donner : un lien direct vers un .fd, .sap, .sd, .rom ou .zip');
+      return;
+    }
+    const title = titleOf(wanted.name);
+    try {
+      await launch(await download({ title, media: [wanted] }), { link: wanted.url });
+      $('open-url-input').value = '';
+    } catch (error) { loadFailed(error); }
+  });
 
   const menu = createMenu($('menu-toggle'), $('menu'), $('menu-backdrop'), $('menu-close'));
   // Jeu verrouillé : ni bibliothèque ni fichier à ouvrir, seulement ses médias.
@@ -623,7 +648,7 @@ function start(toje, store) {
     document.title = `${locked.title} — TOJE`;
     $('brand-sub').textContent = locked.title;
     $('brand-sub').classList.add('game-name');   // shown beside the logo on phones too
-    for (const id of ['open-file', 'library-box', 'help']) $(id).hidden = true;
+    for (const id of ['open-file', 'open-url', 'library-box', 'help']) $(id).hidden = true;
   }
 
   $('disk-input').addEventListener('change', e => {
@@ -654,10 +679,9 @@ function start(toje, store) {
   $('pause').addEventListener('click', () => { setUserPaused(!userPaused); canvas.focus(); });
   $('capture').addEventListener('click', () => saveScreenshot(screen.source, aspect, gameMedia.title()));
 
-  // Un lien qui lance ce jeu de la bibliothèque, à partager.
+  // Un lien qui lance ce jeu (bibliothèque ou autre site), à partager.
   $('copy-link').addEventListener('click', async () => {
-    const first = gameMedia.list()[0];
-    const url = `${location.origin}${location.pathname}?jeu=${encodeURIComponent(first.name)}`;
+    const url = gameMedia.link();
     try {
       await navigator.clipboard.writeText(url);
       status.textContent = t('lien copié');
@@ -676,7 +700,7 @@ function start(toje, store) {
     const id = await myDisks.copyOf(drive);
     if (!id) return;
     const r = await myDisks.load(id);
-    await mount(r.source, r.bytes, { myDisk: id, label: r.label, drive, fromLibrary: original.fromLibrary });
+    await mount(r.source, r.bytes, { myDisk: id, label: r.label, drive, fromLibrary: original.fromLibrary, link: original.link });
     status.textContent = t('copie de travail au lecteur {n} — l’original est intact', { n: drive + 1 });
   });
   $('disk-new').addEventListener('click', async () => {
@@ -903,7 +927,7 @@ function start(toje, store) {
     // Redémarrage sur le même média : mount rebranche la souris avant le reset.
     if (first) {
       setTarget('boot');
-      await mount(first.name, first.bytes, { fromLibrary: first.fromLibrary, myDisk: first.myDisk, label: first.label });
+      await mount(first.name, first.bytes, { fromLibrary: first.fromLibrary, link: first.link, myDisk: first.myDisk, label: first.label });
     } else {
       toje.reset();
     }
@@ -1122,32 +1146,46 @@ function start(toje, store) {
   // Jeu verrouillé : ses médias téléchargés, le premier démarre, la disquette 2
   // attend au lecteur 2 ; puis sa partie en cours, s'il en a une, est proposée.
   async function startLocked() {
-    status.textContent = t('chargement de {title}…', { title: locked.title });
-    let entries;
     try {
-      entries = await fetchMedia(locked, askForBlockedMedia,
-        [...relaysOf(location.search), ...await siteRelays(location.href), ...PUBLIC_RELAYS],
-        (m, via) => { console.info(`${m.name} : servi par le relais ${via}`); });
+      await launch(await download(locked), { gesture: false });
     } catch (e) {
-      status.textContent = t('échec du chargement : {error}', { error: e.message });
-      console.error(e);
+      loadFailed(e);
       return;
     }
-    const [first, ...rest] = entries;
-    await mount(first.name, first.bytes, { label: first.label, gesture: false });
-    const second = rest.find(e => isDisk(e.name));
-    if (isDisk(first.name) && second) {
-      await mount(second.name, second.bytes, { label: second.label, drive: 1, gesture: false });
-    }
-    renderGameDisks($('game-disks'), entries,
-      (e, drive) => mount(e.name, e.bytes, { label: e.label, drive }));
     status.textContent = locked.title;
     if (await saves.offerResume()) startHint.hidden = true;
   }
 
+  function loadFailed(e) {
+    status.textContent = t('échec du chargement : {error}', { error: e.message });
+    console.error(e);
+  }
+
+  /** Médias d'un jeu { title, media }, en direct ou par un relais. */
+  async function download(game) {
+    status.textContent = t('chargement de {title}…', { title: game.title });
+    return fetchMedia(game, media => askForBlockedMedia(media, game.title),
+      [...relaysOf(location.search), ...await siteRelays(location.href), ...PUBLIC_RELAYS],
+      (m, via) => { console.info(`${m.name} : servi par le relais ${via}`); });
+  }
+
+  // Le premier média démarre (ou suit « Disquette choisie »), une deuxième
+  // disquette attend au lecteur 2, et chacune reste à portée de main.
+  async function launch(entries, options = {}) {
+    const boots = target === 'boot';
+    const [first, ...rest] = entries;
+    await mount(first.name, first.bytes, { ...options, label: first.label });
+    const second = rest.find(e => isDisk(e.name));
+    if (boots && isDisk(first.name) && second) {
+      await mount(second.name, second.bytes, { ...options, label: second.label, drive: 1 });
+    }
+    renderGameDisks($('game-disks'), entries,
+      (e, drive) => mount(e.name, e.bytes, { link: options.link, label: e.label, drive }));
+  }
+
   // Média que son site refuse de servir à la page : le visiteur le télécharge
   // (un lien de téléchargement ordinaire n'a pas besoin de CORS) puis l'ouvre.
-  function askForBlockedMedia(media) {
+  function askForBlockedMedia(media, title) {
     const box = $('fetch-blocked');
     const input = $('fetch-blocked-input');
     $('fetch-blocked-host').textContent = new URL(media.url).host;
@@ -1156,14 +1194,20 @@ function start(toje, store) {
     status.textContent = t('{name} : à télécharger puis ouvrir', { name: media.name });
     startHint.hidden = true;
     box.hidden = false;
-    return new Promise(resolve => {
+    $('fetch-blocked-cancel').hidden = Boolean(locked);   // rien d'autre à jouer
+    menu.close();
+    return new Promise((resolve, reject) => {
+      $('fetch-blocked-cancel').onclick = () => {
+        box.hidden = true;
+        reject(new Error(t('annulé')));
+      };
       input.value = '';
       input.onchange = async () => {
         const file = input.files[0];
         if (!file) return;
         box.hidden = true;
-        startHint.hidden = false;
-        status.textContent = t('chargement de {title}…', { title: locked.title });
+        startHint.hidden = !locked;
+        status.textContent = t('chargement de {title}…', { title });
         resolve({ name: file.name, bytes: new Int8Array(await file.arrayBuffer()) });
       };
     });

@@ -375,6 +375,9 @@ button, label { touch-action: manipulation; }
   border: 1px solid var(--rule);
   border-radius: 6px;
 }
+.open-url { display: flex; gap: 10px; margin-bottom: 14px; }
+.open-url[hidden] { display: none; }
+.open-url .lib-search { flex: 1; min-width: 0; margin: 0; }
 .keycap[aria-pressed="true"]#pause { background: var(--yellow); color: #332A00; }
 
 /* Une option = une ligne : libellé (et son explication) à gauche, réglage à droite. */

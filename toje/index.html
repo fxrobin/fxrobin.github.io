@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="toje-web.css?v=7151349">
+  <link rel="stylesheet" href="toje-web.css?v=d01f593">
   <!--
     Langue (i18n.js) : une page anglaise reste masquée jusqu'à la traduction de
     son balisage, au tout début de toje-web.js, pour ne pas montrer le français
@@ -123,6 +123,7 @@
             <label class="keycap action">2. Ouvrir le fichier
               <input id="fetch-blocked-input" type="file" accept=".fd,.sap,.sd,.rom,.zip" hidden>
             </label>
+            <button id="fetch-blocked-cancel" type="button" class="keycap">Annuler</button>
           </div>
         </div>
         <div id="resume" class="overlay-resume" hidden role="dialog" aria-label="Reprendre la partie">
@@ -162,7 +163,7 @@
       </div>
       <div class="menu-actions">
         <label id="open-file" class="keycap action">
-          <input id="disk-input" type="file" accept=".fd,.sap,.sd,.rom,application/octet-stream" hidden>
+          <input id="disk-input" type="file" accept=".fd,.sap,.sd,.rom,.zip,application/octet-stream" hidden>
           Ouvrir un fichier…
         </label>
         <button id="fullscreen" class="keycap">Plein écran</button>
@@ -170,6 +171,12 @@
         <button id="capture" class="keycap" title="Enregistre une image de l’écran">Capture</button>
         <button id="reset" class="keycap amber">Reset</button>
       </div>
+      <form id="open-url" class="open-url">
+        <input id="open-url-input" class="lib-search" type="url" required autocomplete="off"
+               placeholder="Adresse d’un jeu : https://…/jeu.zip"
+               aria-label="Adresse web d’un média (.fd, .sap, .sd, .rom ou .zip)">
+        <button class="keycap" title="Charge le média hébergé sur un autre site ; une archive .zip est ouverte">Charger</button>
+      </form>
 
       <div class="menu-grid">
         <section class="menu-section">
@@ -177,7 +184,7 @@
           <p class="disk-line">Média : <b id="disk-name">aucun</b></p>
           <div class="game-actions">
             <button id="copy-link" class="keycap small" hidden
-                    title="Un lien qui lance directement ce jeu de la bibliothèque">Copier le lien</button>
+                    title="Un lien qui lance directement ce jeu">Copier le lien</button>
             <button id="disk-download" class="keycap small" hidden
                     title="La disquette du lecteur 1, telle que le TO8 l’a laissée">Télécharger la disquette</button>
           </div>
@@ -346,37 +353,37 @@
   <script type="importmap">
     {
       "imports": {
-        "./touch-pad.js": "./touch-pad.js?v=7151349",
-        "./to8-keyboard.js": "./to8-keyboard.js?v=7151349",
-        "./keyboard-zoom.js": "./keyboard-zoom.js?v=7151349",
-        "./menu.js": "./menu.js?v=7151349",
-        "./build-info.js": "./build-info.js?v=7151349",
-        "./library.js": "./library.js?v=7151349",
-        "./locked-game.js": "./locked-game.js?v=7151349",
-        "./zip-reader.js": "./zip-reader.js?v=7151349",
-        "./crt-screen.js": "./crt-screen.js?v=7151349",
-        "./save-store.js": "./save-store.js?v=7151349",
-        "./game-saves.js": "./game-saves.js?v=7151349",
-        "./touch-keys.js": "./touch-keys.js?v=7151349",
-        "./titles.js": "./titles.js?v=7151349",
-        "./my-disks.js": "./my-disks.js?v=7151349",
-        "./recent-media.js": "./recent-media.js?v=7151349",
-        "./mouse-pointer.js": "./mouse-pointer.js?v=7151349",
-        "./phone-keyboard.js": "./phone-keyboard.js?v=7151349",
-        "./screenshot.js": "./screenshot.js?v=7151349",
-        "./mt32-extension.js": "./mt32-extension.js?v=7151349",
-        "./screen-scaler.js": "./screen-scaler.js?v=7151349",
-        "./pixel-shader.js": "./pixel-shader.js?v=7151349",
-        "./input-bindings.js": "./input-bindings.js?v=7151349",
-        "./gamepads.js": "./gamepads.js?v=7151349",
-        "./bindings-panel.js": "./bindings-panel.js?v=7151349",
-        "./volume-control.js": "./volume-control.js?v=7151349",
-        "./i18n.js": "./i18n.js?v=7151349",
-        "./i18n-en.js": "./i18n-en.js?v=7151349"
+        "./touch-pad.js": "./touch-pad.js?v=d01f593",
+        "./to8-keyboard.js": "./to8-keyboard.js?v=d01f593",
+        "./keyboard-zoom.js": "./keyboard-zoom.js?v=d01f593",
+        "./menu.js": "./menu.js?v=d01f593",
+        "./build-info.js": "./build-info.js?v=d01f593",
+        "./library.js": "./library.js?v=d01f593",
+        "./locked-game.js": "./locked-game.js?v=d01f593",
+        "./zip-reader.js": "./zip-reader.js?v=d01f593",
+        "./crt-screen.js": "./crt-screen.js?v=d01f593",
+        "./save-store.js": "./save-store.js?v=d01f593",
+        "./game-saves.js": "./game-saves.js?v=d01f593",
+        "./touch-keys.js": "./touch-keys.js?v=d01f593",
+        "./titles.js": "./titles.js?v=d01f593",
+        "./my-disks.js": "./my-disks.js?v=d01f593",
+        "./recent-media.js": "./recent-media.js?v=d01f593",
+        "./mouse-pointer.js": "./mouse-pointer.js?v=d01f593",
+        "./phone-keyboard.js": "./phone-keyboard.js?v=d01f593",
+        "./screenshot.js": "./screenshot.js?v=d01f593",
+        "./mt32-extension.js": "./mt32-extension.js?v=d01f593",
+        "./screen-scaler.js": "./screen-scaler.js?v=d01f593",
+        "./pixel-shader.js": "./pixel-shader.js?v=d01f593",
+        "./input-bindings.js": "./input-bindings.js?v=d01f593",
+        "./gamepads.js": "./gamepads.js?v=d01f593",
+        "./bindings-panel.js": "./bindings-panel.js?v=d01f593",
+        "./volume-control.js": "./volume-control.js?v=d01f593",
+        "./i18n.js": "./i18n.js?v=d01f593",
+        "./i18n-en.js": "./i18n-en.js?v=d01f593"
       }
     }
   </script>
-  <script src="classes.wasm-runtime.js?v=7151349"></script>
-  <script type="module" src="toje-web.js?v=7151349"></script>
+  <script src="classes.wasm-runtime.js?v=d01f593"></script>
+  <script type="module" src="toje-web.js?v=d01f593"></script>
 </body>
 </html>

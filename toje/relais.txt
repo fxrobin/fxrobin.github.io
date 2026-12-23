@@ -1,0 +1,2 @@
+# Relais CORS de TOJE web (source : toje-web/relay/cloudflare-worker.js), un préfixe par ligne.
+https://toje-relais.fxrobin.workers.dev/?url=

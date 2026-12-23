@@ -20,9 +20,9 @@ const EXCEPTIONS = {
 };
 const SMALL = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'a', 'au']);
 
-/** Nom du fichier sans extension ni suffixe de machine (_to8, _mo6to8). */
+/** Nom du fichier sans extension ni suffixe de machine (_to8, _mo6to8 ; _to8fd, _to9sd chez DCMOTO). */
 export function baseName(file) {
-  return file.replace(/\.[^.]+$/, '').replace(/_(mo6)?to8$/i, '');
+  return file.replace(/\.[^.]+$/, '').replace(/_((mo6)?to8|to[89](fd|sd))$/i, '');
 }
 
 export function titleOf(file) {
