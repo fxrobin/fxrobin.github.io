@@ -84,7 +84,7 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
     On macOS, the app is not notarized: macOS blocks it on first launch; then open System Settings → Privacy &amp; Security → "Open Anyway"
     (or, in Terminal: <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
-    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/VU4hIrydccw?rel=0" title="Objet 17 video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/RcqNi2msugE?rel=0" title="Objet 17 video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="The gatehouse, its booth and barrier" loading="lazy"></a><figcaption>The gatehouse, its booth and barrier</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="The north guard post, a guard by his fire" loading="lazy"></a><figcaption>The north guard post, a guard by his fire</figcaption></figure>

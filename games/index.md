@@ -85,7 +85,7 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.
     Sous macOS, l'application n'est pas notariée : au premier lancement, macOS la bloque ; ouvre alors Réglages système → Confidentialité et sécurité → « Ouvrir quand même »
     (ou, dans le Terminal : <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
-    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/VU4hIrydccw?rel=0" title="Objet 17 en vidéo" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/RcqNi2msugE?rel=0" title="Objet 17 en vidéo" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="Le poste d'entrée, sa guérite et sa barrière" loading="lazy"></a><figcaption>Le poste d'entrée, sa guérite et sa barrière</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="Le poste de garde nord, un garde près de son feu" loading="lazy"></a><figcaption>Le poste de garde nord, un garde près de son feu</figcaption></figure>
