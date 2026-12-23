@@ -76,10 +76,10 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
     A PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <p class="small"><b>Version 1.1</b>, December 23, 2026</p>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (153 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (144 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (145 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (147 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (171 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (162 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (162 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (165 MB)</a>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
     On macOS, the app is not notarized: macOS blocks it on first launch; then open System Settings → Privacy &amp; Security → "Open Anyway"
