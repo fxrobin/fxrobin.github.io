@@ -1,5 +1,5 @@
 # Vidéos d'Objet 17 affichées par _includes/game-videos.html, la première est chargée dans le lecteur.
-- { id: RcqNi2msugE, img: intro,        time: "2:25", fr: "L'intro, du saut de nuit à la brèche",  en: "The intro, from the night jump to the fence" }
+- { id: JHIq9FmcZuY, img: intro,        time: "2:35", fr: "L'intro, du saut de nuit à la brèche",  en: "The intro, from the night jump to the fence" }
 - { id: TFqCmLM6fkY, img: exfiltration, time: "1:16", fr: "L'exfiltration sous le Caracal",        en: "Extraction under the Caracal" }
 - { id: WE5OglnFyhE, img: dossier,      time: "0:23", fr: "Le dossier rouge et sa traduction",     en: "The red file and its translation" }
 - { id: uYnzYGgdAME, img: corps,        time: "1:04", fr: "Cacher les corps",                      en: "Hiding the bodies" }
