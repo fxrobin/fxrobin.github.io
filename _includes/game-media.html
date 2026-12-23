@@ -1,0 +1,30 @@
+{%- comment -%} Styles et comportement communs aux pages de jeux : lecteur vidéo et carrousel de captures (js/game-media.js). {%- endcomment -%}
+<style>
+.game .media { flex: 1 1 100%; min-width: 0; max-width: 960px; }
+.game .media h3 { margin: .4em 0 .5em; }
+.game .trailer { width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 0; display: block; background: #000; }
+.game .vlist { list-style: none; margin: .7em 0 .4em; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .8em .6em; }
+.game .vlist li { margin: 0; padding: 0; list-style: none; }
+.game .vlist li::before { content: none; }
+.game .vlist a { display: block; text-decoration: none; }
+.game .vlist .thumb { display: block; position: relative; line-height: 0; }
+.game .vlist img { width: 100%; max-width: none; height: auto; margin: 0; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; display: block; }
+.game .vlist .time { position: absolute; right: 4px; bottom: 4px; padding: 0 .4em; background: rgba(0,0,0,.8); color: #fff; font-size: .75em; line-height: 1.6; }
+.game .vlist .vtitle { display: block; margin-top: .35em; font-size: .8em; line-height: 1.35; }
+.game .vlist a[aria-current] .thumb { outline: 3px solid #d0141e; }
+.game .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; background: #000; margin: 0; }
+.game .shots figure { flex: 0 0 100%; margin: 0; padding: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.game .shots a { display: block; border: 0; }
+.game .shots img { width: 100%; max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: contain; margin: 0; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; display: block; }
+.game .shots.pixel img { aspect-ratio: 4 / 3; image-rendering: pixelated; }
+.game .shots figcaption { padding: .5em .8em; background: #000; color: #eee; font-size: .85em; text-align: center; }
+.game .carousel.on .shots { scrollbar-width: none; }
+.game .carousel.on .shots::-webkit-scrollbar { display: none; }
+.game .carousel .bar { display: flex; align-items: center; justify-content: center; gap: 1em; margin-top: .5em; }
+.game .carousel .bar button { min-width: 44px; min-height: 44px; padding: 0; margin: 0; background: transparent; color: inherit; border: 2px solid #d0141e; border-radius: 3px; font: inherit; font-size: 1.3em; line-height: 1; cursor: pointer; }
+.game .carousel .bar button:hover { background: #d0141e; color: #fff; }
+.game .vlist a:focus-visible, .game .shots:focus-visible, .game .carousel button:focus-visible { outline: 3px solid #d0141e; outline-offset: 2px; }
+.game .carousel .count { min-width: 5em; text-align: center; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .game .vlist { grid-template-columns: repeat(2, 1fr); } }
+</style>
+<script src="/js/game-media.js" defer></script>

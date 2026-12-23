@@ -18,14 +18,9 @@ ref: games
 .game .dl { display: inline-block; padding: .4em 1em; margin: .3em .5em .3em 0; border: 2px solid #d0141e; text-decoration: none; border-radius: 3px; }
 .game .small { font-size: .85em; opacity: .8; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
-.game .trailer { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; margin: .8em 0; display: block; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
-.game .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: 100%; margin-top: .3em; }
-.game .shots img { width: 100%; max-width: none; border: 2px solid #000; box-shadow: none; }
-.game .shots figure { margin: 0; }
-.game .shots figcaption { font-size: .8em; opacity: .8; text-align: center; }
-@media (max-width: 640px) { .game .shots { grid-template-columns: repeat(2, 1fr); } }
 </style>
+{% include game-media.html %}
 
 <div class="intro" markdown='1'>
 Ici, je range les jeux que je développe pour le plaisir. 944 Turbo Challenge tourne directement dans le navigateur,
@@ -44,7 +39,10 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     Jouable à un ou à deux sur le même clavier, et à la manette.</p>
     <p class="small">Flèches ou W A S D, P pour la pause. Fonctionne aussi sur mobile avec une manette virtuelle.</p>
     <a class="play" href="/games/944-turbo-challenge-dhf5p7l3rr/">Jouer</a>
-    <div class="shots">
+  </div>
+  <div class="media carousel">
+    <h3>Captures d'écran</h3>
+    <div class="shots pixel">
       <figure><a href="/images/games/944/foret-pluie.png"><img src="/images/games/944/foret-pluie.png" alt="Forêt, sous la pluie" loading="lazy"></a><figcaption>Forêt, sous la pluie</figcaption></figure>
       <figure><a href="/images/games/944/alpes.png"><img src="/images/games/944/alpes.png" alt="Les Alpes, entre falaise et neige" loading="lazy"></a><figcaption>Les Alpes, entre falaise et neige</figcaption></figure>
       <figure><a href="/images/games/944/nuit.png"><img src="/images/games/944/nuit.png" alt="De nuit, aux phares" loading="lazy"></a><figcaption>De nuit, aux phares</figcaption></figure>
@@ -63,29 +61,17 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : après un briefing de mission, tu sautes de nuit d'un Transall, en chute libre puis sous voile carrée, près d'une base militaire russe fictive, tu entres par une brèche de la clôture,
     tu récupères le dossier rouge dans le QG (ШТАБ), puis tu rejoins le fumigène vert au sud-ouest sans te faire repérer.
     Les gardes (FSB, Ratnik, tankistes) patrouillent et parlent entre eux au milieu des camions et des blindés du parc auto, les caméras surveillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
-    <table class="small">
-      <tr><td><b>ZQSD / WASD</b></td><td>se déplacer</td><td><b>Souris</b></td><td>viser</td></tr>
-      <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
-      <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
-      <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
-      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistolet / HK416 / couteau / FAMAS</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
-      <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
-      <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
-      <tr><td><b>L</b></td><td>lampe tactique (Maj+L : retirer)</td><td><b>F11</b></td><td>plein écran / fenêtré</td></tr>
-    </table>
-    <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
-    et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
-    Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <p class="small"><b>Version 1.1</b> du 23 décembre 2026</p>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (171 Mo)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (162 Mo)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (162 Mo)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (165 Mo)</a>
-    <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
-    Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.
-    Sous macOS, l'application n'est pas notariée : au premier lancement, macOS la bloque ; ouvre alors Réglages système → Confidentialité et sécurité → « Ouvrir quand même »
-    (ou, dans le Terminal : <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
-    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/RcqNi2msugE?rel=0" title="Objet 17 en vidéo" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="media">
+    {% include game-videos.html %}
+  </div>
+  <div class="media carousel">
+    <h3>Captures d'écran</h3>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="Le poste d'entrée, sa guérite et sa barrière" loading="lazy"></a><figcaption>Le poste d'entrée, sa guérite et sa barrière</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="Le poste de garde nord, un garde près de son feu" loading="lazy"></a><figcaption>Le poste de garde nord, un garde près de son feu</figcaption></figure>
@@ -115,6 +101,26 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
       <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Exfiltration : l'attente au fumigène" loading="lazy"></a><figcaption>Exfiltration : l'attente au fumigène</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Exfiltration à la corde sous le Caracal" loading="lazy"></a><figcaption>Exfiltration à la corde sous le Caracal</figcaption></figure>
     </div>
+  </div>
+  <div class="media">
+    <h3>Commandes et installation</h3>
+    <table class="small">
+      <tr><td><b>ZQSD / WASD</b></td><td>se déplacer</td><td><b>Souris</b></td><td>viser</td></tr>
+      <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
+      <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
+      <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistolet / HK416 / couteau / FAMAS</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
+      <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
+      <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
+      <tr><td><b>L</b></td><td>lampe tactique (Maj+L : retirer)</td><td><b>F11</b></td><td>plein écran / fenêtré</td></tr>
+    </table>
+    <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
+    et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
+    Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
+    <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
+    Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.
+    Sous macOS, l'application n'est pas notariée : au premier lancement, macOS la bloque ; ouvre alors Réglages système → Confidentialité et sécurité → « Ouvrir quand même »
+    (ou, dans le Terminal : <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
   </div>
 </div>
 

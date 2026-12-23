@@ -1,0 +1,12 @@
+{%- comment -%} Lecteur YouTube et vignettes. Sans JavaScript, les vignettes ouvrent YouTube. {%- endcomment -%}
+{%- assign first = site.data.objet17_videos | first -%}
+<section class="videos" id="videos-objet17">
+  <h3>{% if page.lang == "en" %}Videos{% else %}En vidéo{% endif %}</h3>
+  <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/{{ first.id }}?rel=0" title="Objet 17 : {{ first[page.lang] | escape }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+  <ul class="vlist">
+    {%- for v in site.data.objet17_videos %}
+    <li><a href="https://www.youtube.com/watch?v={{ v.id }}" data-video="{{ v.id }}"{% if forloop.first %} aria-current="true"{% endif %}><span class="thumb"><img src="/images/games/objet17/videos/{{ v.img }}.jpg" alt="" width="480" height="270" loading="lazy"><span class="time">{{ v.time }}</span></span><span class="vtitle">{{ v[page.lang] | escape }}</span></a></li>
+    {%- endfor %}
+  </ul>
+  <p class="small"><a href="https://www.youtube.com/playlist?list=PLSpEdywX5Oz8">{% if page.lang == "en" %}The whole playlist on YouTube{% else %}Toute la playlist sur YouTube{% endif %}</a></p>
+</section>

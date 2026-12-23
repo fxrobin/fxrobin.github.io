@@ -18,14 +18,9 @@ ref: games
 .game .dl { display: inline-block; padding: .4em 1em; margin: .3em .5em .3em 0; border: 2px solid #d0141e; text-decoration: none; border-radius: 3px; }
 .game .small { font-size: .85em; opacity: .8; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
-.game .trailer { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; border: 0; margin: .8em 0; display: block; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
-.game .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5em; width: 100%; margin-top: .3em; }
-.game .shots img { width: 100%; max-width: none; border: 2px solid #000; box-shadow: none; }
-.game .shots figure { margin: 0; }
-.game .shots figcaption { font-size: .8em; opacity: .8; text-align: center; }
-@media (max-width: 640px) { .game .shots { grid-template-columns: repeat(2, 1fr); } }
 </style>
+{% include game-media.html %}
 
 <div class="intro" markdown='1'>
 This is where I keep the games I write for fun. 944 Turbo Challenge runs right in the browser, in WebAssembly:
@@ -43,7 +38,10 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     the forest, the desert, the Alps, a night road and the Riviera. Rain, snow, and pit stops to refuel. Finish in the top 6 to qualify. One or two players on the same keyboard, gamepads supported.</p>
     <p class="small">Arrow keys or W A S D, P to pause. Also works on mobile with a virtual controller.</p>
     <a class="play" href="/games/944-turbo-challenge-dhf5p7l3rr/">Play</a>
-    <div class="shots">
+  </div>
+  <div class="media carousel">
+    <h3>Screenshots</h3>
+    <div class="shots pixel">
       <figure><a href="/images/games/944/foret-pluie.png"><img src="/images/games/944/foret-pluie.png" alt="Forest, in the rain" loading="lazy"></a><figcaption>Forest, in the rain</figcaption></figure>
       <figure><a href="/images/games/944/alpes.png"><img src="/images/games/944/alpes.png" alt="The Alps, between cliff and snow" loading="lazy"></a><figcaption>The Alps, between cliff and snow</figcaption></figure>
       <figure><a href="/images/games/944/nuit.png"><img src="/images/games/944/nuit.png" alt="At night, headlights on" loading="lazy"></a><figcaption>At night, headlights on</figcaption></figure>
@@ -62,29 +60,17 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     after a mission briefing, you jump at night from a Transall, free fall then fly a square canopy near a fictional Russian military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
     then reach the green smoke in the south-west without being spotted. Guards (FSB, Ratnik, tank crews) patrol and chat among the trucks and armoured vehicles of the motor pool, cameras keep watch, and the watchtower searchlights
     sweep the snow and dazzle you: the dark is your friend. The game itself is in French.</p>
-    <table class="small">
-      <tr><td><b>WASD (ZQSD)</b></td><td>move</td><td><b>Mouse</b></td><td>aim</td></tr>
-      <tr><td><b>Left click</b></td><td>fire</td><td><b>Right click</b></td><td>aim down sights</td></tr>
-      <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
-      <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
-      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 / knife / FAMAS</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
-      <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
-      <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
-      <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
-    </table>
-    <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
-    and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
-    A PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <p class="small"><b>Version 1.1</b>, December 23, 2026</p>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (171 MB)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (162 MB)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (162 MB)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (165 MB)</a>
-    <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
-    On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
-    On macOS, the app is not notarized: macOS blocks it on first launch; then open System Settings → Privacy &amp; Security → "Open Anyway"
-    (or, in Terminal: <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
-    <iframe class="trailer" src="https://www.youtube-nocookie.com/embed/RcqNi2msugE?rel=0" title="Objet 17 video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+  </div>
+  <div class="media">
+    {% include game-videos.html %}
+  </div>
+  <div class="media carousel">
+    <h3>Screenshots</h3>
     <div class="shots">
       <figure><a href="/images/games/objet17/entree-sud.jpg"><img src="/images/games/objet17/entree-sud.jpg" alt="The gatehouse, its booth and barrier" loading="lazy"></a><figcaption>The gatehouse, its booth and barrier</figcaption></figure>
       <figure><a href="/images/games/objet17/garde.jpg"><img src="/images/games/objet17/garde.jpg" alt="The north guard post, a guard by his fire" loading="lazy"></a><figcaption>The north guard post, a guard by his fire</figcaption></figure>
@@ -114,6 +100,26 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
       <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Extraction: waiting by the smoke" loading="lazy"></a><figcaption>Extraction: waiting by the smoke</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Extraction on a rope under the Caracal" loading="lazy"></a><figcaption>Extraction on a rope under the Caracal</figcaption></figure>
     </div>
+  </div>
+  <div class="media">
+    <h3>Controls and installation</h3>
+    <table class="small">
+      <tr><td><b>WASD (ZQSD)</b></td><td>move</td><td><b>Mouse</b></td><td>aim</td></tr>
+      <tr><td><b>Left click</b></td><td>fire</td><td><b>Right click</b></td><td>aim down sights</td></tr>
+      <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
+      <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 / knife / FAMAS</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
+      <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
+      <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
+      <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
+    </table>
+    <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
+    and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
+    A PC with a recent graphics card is recommended. Made with Godot 4.</p>
+    <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
+    On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
+    On macOS, the app is not notarized: macOS blocks it on first launch; then open System Settings → Privacy &amp; Security → "Open Anyway"
+    (or, in Terminal: <code>xattr -dr com.apple.quarantine "Objet 17 — Infiltration.app"</code>).</p>
   </div>
 </div>
 

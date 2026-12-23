@@ -1,0 +1,11 @@
+# Vidéos d'Objet 17 affichées par _includes/game-videos.html, la première est chargée dans le lecteur.
+- { id: RcqNi2msugE, img: intro,        time: "2:25", fr: "L'intro, du saut de nuit à la brèche",  en: "The intro, from the night jump to the fence" }
+- { id: TFqCmLM6fkY, img: exfiltration, time: "1:16", fr: "L'exfiltration sous le Caracal",        en: "Extraction under the Caracal" }
+- { id: WE5OglnFyhE, img: dossier,      time: "0:23", fr: "Le dossier rouge et sa traduction",     en: "The red file and its translation" }
+- { id: uYnzYGgdAME, img: corps,        time: "1:04", fr: "Cacher les corps",                      en: "Hiding the bodies" }
+- { id: BEQqGnFWGNE, img: mains-nues,   time: "0:16", fr: "Neutralisation à mains nues",           en: "Bare-handed takedown" }
+- { id: skICPwR_weA, img: lunette,      time: "0:13", fr: "Pose de la lunette sur le HK416",       en: "Fitting the scope on the HK416" }
+- { id: Ml2gHDH0B0M, img: glock17,      time: "0:10", fr: "Rechargement du Glock 17",              en: "Reloading the Glock 17" }
+- { id: tk2yQJ_Ze7k, img: hk416,        time: "0:10", fr: "Rechargement du HK416",                 en: "Reloading the HK416" }
+- { id: oxf9E9H1sj0, img: famas,        time: "0:10", fr: "Rechargement du FAMAS",                 en: "Reloading the FAMAS" }
+- { id: gPfD_QpZQxI, img: accueil,      time: "0:50", fr: "L'écran d'accueil et les réglages",     en: "Title screen and settings" }
