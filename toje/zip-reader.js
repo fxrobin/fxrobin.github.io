@@ -3,11 +3,13 @@
 //
 // On lit le répertoire central (fin de l'archive), pas les en-têtes locaux
 // seuls : c'est lui qui porte les tailles quand l'archive a été écrite en flux
-// (bit 3, tailles en fin d'entrée). Méthodes 0 (stockée) et 8 (deflate, par
-// DecompressionStream, présent dans les navigateurs Wasm GC et dans Node 22).
+// (bit 3, tailles en fin d'entrée). Méthodes 0 (stockée), 8 (deflate, par
+// DecompressionStream, présent dans les navigateurs Wasm GC et dans Node 22) et
+// 14 (LZMA, un choix de 7-Zip, lzma.js).
 // Zip64 et entrées chiffrées sont refusés : aucun média Thomson n'en a besoin.
 
 import { t } from './i18n.js';
+import { decodeLzma } from './lzma.js';
 
 const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
@@ -61,6 +63,12 @@ async function inflateRaw(data) {
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+/** Entrée LZMA : version (2 octets), taille des propriétés (2), propriétés, flux. */
+function inflateLzma(data, size) {
+  const start = 4 + (data[2] | (data[3] << 8));
+  return decodeLzma(data.subarray(start), data.subarray(4, start), size);
+}
+
 /** Octets décompressés d'une entrée. */
 async function extract(view, entry) {
   if (entry.flags & 1) throw new Error(t('{name} : entrée chiffrée', { name: entry.name }));
@@ -74,27 +82,33 @@ async function extract(view, entry) {
     if (out.length !== entry.size) throw new Error(t('{name} : taille décompressée inattendue', { name: entry.name }));
     return out;
   }
+  if (entry.method === 14) return inflateLzma(data, entry.size);
   throw new Error(t('{name} : méthode de compression {method} non prise en charge', { name: entry.name, method: entry.method }));
 }
 
 /** Nom de fichier d'un chemin d'archive (dernier segment). */
-const leaf = path => path.split('/').pop();
+const leafOf = path => path.split('/').pop();
 
 /**
- * Fichiers d'une archive retenus par `accept(nom)`, dans l'ordre naturel de
- * leur nom (disk2 avant disk10) : [{ name, bytes: Int8Array }]. Répertoires et
+ * Entrées { name } d'une archive retenues par `accept(nom)`, dans l'ordre
+ * naturel de leur nom (disk2 avant disk10) : [{ leaf, entry }]. Répertoires et
  * métadonnées macOS (__MACOSX/, ._x) écartés.
  */
+export function pickEntries(entries, accept) {
+  return entries
+    .filter(e => !e.name.startsWith('__MACOSX/'))
+    .map(entry => ({ leaf: leafOf(entry.name), entry }))
+    .filter(({ leaf }) => leaf && !leaf.startsWith('._') && accept(leaf))
+    .sort((a, b) => a.entry.name.localeCompare(b.entry.name, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
+/** Fichiers d'une archive .zip retenus par `accept(nom)` : [{ name, bytes: Int8Array }]. */
 export async function unzip(bytes, accept = () => true) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const wanted = centralEntries(view).filter(e =>
-    !e.name.endsWith('/') && !e.name.startsWith('__MACOSX/')
-    && !leaf(e.name).startsWith('._') && accept(leaf(e.name)));
-  wanted.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
   const out = [];
-  for (const e of wanted) {
-    const data = await extract(view, e);
-    out.push({ name: leaf(e.name), bytes: new Int8Array(data.buffer, data.byteOffset, data.byteLength) });
+  for (const { leaf, entry } of pickEntries(centralEntries(view), accept)) {
+    const data = await extract(view, entry);
+    out.push({ name: leaf, bytes: new Int8Array(data.buffer, data.byteOffset, data.byteLength) });
   }
   return out;
 }

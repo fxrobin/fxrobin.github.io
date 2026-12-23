@@ -9,9 +9,9 @@
 // Filtré par Maven (src/main/webapp-filtered) pour porter le commit : pas de
 // gabarit JavaScript à dollar-accolade ici, il serait réécrit.
 
-const VERSION = 'd01f593';
+const VERSION = 'b26986e';
 const CACHE = 'toje';
-const MEDIA = /\.(fd|sap|sd|rom|zip)$/i;
+const MEDIA = /\.(fd|sap|sd|rom|(zip|7z)(\.\d{3})?)$/i;
 
 self.addEventListener('install', () => self.skipWaiting());
 
@@ -68,8 +68,8 @@ self.addEventListener('fetch', event => {
   // gardé lui aussi pour le hors-ligne. Seule une réponse CORS lisible est mise
   // en cache (une réponse opaque ne servirait à rien, la page ne la lit pas).
   if (url.origin !== self.location.origin) {
-    // Média relayé (corsproxy.io/?url=…/jeu.zip) : l'adresse du média est dans la requête.
-    if (MEDIA.test(url.pathname) || MEDIA.test(decodeURIComponent(url.search))) {
+    // Média relayé (…/?url=…/jeu.zip, ou …/file.php?id=208) : seul un relais reçoit `url`.
+    if (MEDIA.test(url.pathname) || url.searchParams.has('url') || url.searchParams.has('quest')) {
       event.respondWith(networkFirst(request));
     }
     return;

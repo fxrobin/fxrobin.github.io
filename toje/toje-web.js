@@ -27,7 +27,7 @@ import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
 import { createMt32Extension } from './mt32-extension.js';
 import { t, locale, lang, setLang, translateDom } from './i18n.js';
-import { lockedGame, mediaAt, expand, labelled, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
+import { lockedGame, mediaAt, openFiles, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
 
 const FRAME_SECONDS = 0.02;
 const AUDIO_LEAD = 0.08;          // ~4 trames d'avance : assez pour absorber un rAF en retard
@@ -488,7 +488,7 @@ function start(toje, store) {
     link() {
       const first = this.list()[0];
       if (!first || !(first.fromLibrary || first.link)) return null;
-      const query = first.link ? `media=${encodeURIComponent(first.link)}` : `jeu=${encodeURIComponent(first.name)}`;
+      const query = first.link ? [first.link].flat().map(url => `media=${encodeURIComponent(url)}`).join('&') : `jeu=${encodeURIComponent(first.name)}`;
       return `${location.origin}${location.pathname}?${query}`;
     },
     remount(list) {
@@ -616,26 +616,29 @@ function start(toje, store) {
   });
   renderRecent();
 
-  // Un fichier du visiteur : un média, ou une archive .zip qui en contient.
-  async function openFile(file) {
+  // Fichiers du visiteur : médias, archives, ou volumes d'une archive découpée.
+  async function openAll(files) {
+    if (files.length === 0) return;
     try {
-      const files = await expand(file.name, new Int8Array(await file.arrayBuffer()));
-      await launch(labelled(files, titleOf(file.name)));
+      const read = [...files].map(async f => ({ name: f.name, bytes: new Int8Array(await f.arrayBuffer()) }));
+      await launch(await openFiles(await Promise.all(read)));
     } catch (e) { loadFailed(e); }
   }
 
   // Un média hébergé ailleurs, zippé ou non, dont le visiteur donne l'adresse.
+  // Plusieurs adresses, séparées par des espaces : les disquettes d'un jeu, ou les
+  // volumes d'une archive découpée.
   $('open-url').addEventListener('submit', async e => {
     e.preventDefault();
-    const link = $('open-url-input').value.trim();
-    const wanted = mediaAt(link, location.href);
-    if (!wanted) {
-      status.textContent = t('adresse à donner : un lien direct vers un .fd, .sap, .sd, .rom ou .zip');
+    const wanted = $('open-url-input').value.trim().split(/\s+/).map(link => mediaAt(link));
+    if (wanted.includes(null)) {
+      status.textContent = t('adresse à donner : un lien direct vers un .fd, .sap, .sd, .rom, .zip ou .7z');
       return;
     }
-    const title = titleOf(wanted.name);
+    const [first] = wanted;
+    const title = first.unnamed ? new URL(first.url).host : titleOf(first.name);
     try {
-      await launch(await download({ title, media: [wanted] }), { link: wanted.url });
+      await launch(await download({ title, untitled: first.unnamed, media: wanted }), { link: wanted.map(m => m.url) });
       $('open-url-input').value = '';
     } catch (error) { loadFailed(error); }
   });
@@ -645,15 +648,18 @@ function start(toje, store) {
   const library = locked ? null : createLibrary($('library'), [...document.querySelectorAll('.lib-chips .chip')],
     $('lib-search'), BUILD.commit, mount, text => { status.textContent = text; });
   if (locked) {
-    document.title = `${locked.title} — TOJE`;
-    $('brand-sub').textContent = locked.title;
+    showLockedTitle();
     $('brand-sub').classList.add('game-name');   // shown beside the logo on phones too
     for (const id of ['open-file', 'open-url', 'library-box', 'help']) $(id).hidden = true;
   }
 
+  function showLockedTitle() {
+    document.title = `${locked.title} — TOJE`;
+    $('brand-sub').textContent = locked.title;
+  }
+
   $('disk-input').addEventListener('change', e => {
-    const file = e.target.files[0];
-    if (file) openFile(file);
+    openAll([...e.target.files]);     // copie : vider le champ vide aussi sa liste
     e.target.value = '';
   });
 
@@ -665,8 +671,7 @@ function start(toje, store) {
     e.preventDefault();
     hint.hidden = true;
     if (locked) return;
-    const file = e.dataTransfer.files[0];
-    if (file) openFile(file);
+    openAll(e.dataTransfer.files);
   });
 
   // ── Boutons ────────────────────────────────────────────────────────────
@@ -1152,6 +1157,7 @@ function start(toje, store) {
       loadFailed(e);
       return;
     }
+    showLockedTitle();             // une pièce jointe de forum n'est nommée qu'à son arrivée
     status.textContent = locked.title;
     if (await saves.offerResume()) startHint.hidden = true;
   }
