@@ -32,6 +32,7 @@ import { lockedGame, mediaAt, openFiles, scopedStore, fetchMedia, renderGameDisk
 const FRAME_SECONDS = 0.02;
 const AUDIO_LEAD = 0.08;          // ~4 trames d'avance : assez pour absorber un rAF en retard
 const MAX_FRAMES_PER_TICK = 8;    // onglet revenu au premier plan : on ne rattrape pas tout
+const NOTICE_MS = 10000;          // un message d'erreur reste lisible
 const JOY = { left: 1, right: 2, up: 4, down: 8 };   // IoHandler.JOYSTICK_*
 
 const $ = id => document.getElementById(id);
@@ -169,6 +170,7 @@ function start(toje, store) {
   let wallLast = performance.now();
   let framesThisSecond = 0;
   let fpsStamp = performance.now();
+  let noticeUntil = 0;             // cf. notice()
 
   // Diagnostic de cadence, lisible depuis la console ou une recette Playwright :
   // trames émulées, coupures du son (file audio vidée), plus grosse rafale.
@@ -242,7 +244,7 @@ function start(toje, store) {
     const frames = perSecond.reduce((sum, s) => sum + s.frames, 0);
     const seconds = perSecond.reduce((sum, s) => sum + s.ms, 0) / 1000;
     const speed = Math.round(frames / seconds * 2);   // 50 trames/s = 100 %
-    status.textContent = `${speed} %${audioRunning() ? '' : ` · ${t('muet')}`}`;
+    if (now > noticeUntil) status.textContent = `${speed} %${audioRunning() ? '' : ` · ${t('muet')}`}`;
     framesThisSecond = 0;
     fpsStamp = now;
   }
@@ -432,6 +434,7 @@ function start(toje, store) {
     const swap = isDisk && (drive !== null || target !== 'boot');
     const entry = { name, bytes, fromLibrary, link, myDisk, label };
     $('fetch-blocked').hidden = true;   // un autre média répond à la question
+    noticeUntil = 0;
     // Une disquette « à moi » a déjà sa liste ; une page verrouillée n'a pas d'historique.
     if (recentMedia && !myDisk) recentMedia.remember(name, bytes).then(renderRecent, e => console.error(e));
     if (swap) {
@@ -632,7 +635,7 @@ function start(toje, store) {
     e.preventDefault();
     const wanted = $('open-url-input').value.trim().split(/\s+/).map(link => mediaAt(link));
     if (wanted.includes(null)) {
-      status.textContent = t('adresse à donner : un lien direct vers un .fd, .sap, .sd, .rom, .zip ou .7z');
+      notice(t('adresse à donner : un lien direct vers un .fd, .sap, .sd, .rom, .zip ou .7z'));
       return;
     }
     const [first] = wanted;
@@ -1163,8 +1166,14 @@ function start(toje, store) {
   }
 
   function loadFailed(e) {
-    status.textContent = t('échec du chargement : {error}', { error: e.message });
+    notice(t('échec du chargement : {error}', { error: e.message }));
     console.error(e);
+  }
+
+  /** Message à lire : la vitesse, réécrite chaque seconde, l'attend. */
+  function notice(text) {
+    status.textContent = text;
+    noticeUntil = performance.now() + NOTICE_MS;
   }
 
   /** Médias d'un jeu { title, media }, en direct ou par un relais. */

@@ -173,13 +173,17 @@ async function fetchBytes(url) {
  * nom du fichier s'il a été donné par la réponse, sinon celui de l'adresse.
  */
 async function download(m, relays) {
-  try {
-    return { name: m.name, bytes: (await fetchBytes(m.url)).bytes, via: null };
-  } catch (e) {
-    const other = typeof location !== 'undefined' && new URL(m.url).origin !== location.origin;
-    // fetch ne distingue pas réseau coupé et refus CORS : le navigateur cache
-    // la cause. Un statut HTTP, lui, est une vraie réponse du site.
-    if (!other || !(e instanceof TypeError)) throw new Error(`${m.name} : ${e.message}`);
+  const other = typeof location !== 'undefined' && new URL(m.url).origin !== location.origin;
+  // Une pièce jointe de forum va droit au relais : lui seul en dit le nom, et un
+  // essai direct, toujours refusé, compterait dans la limite de requêtes du forum.
+  if (!(other && m.unnamed)) {
+    try {
+      return { name: m.name, bytes: (await fetchBytes(m.url)).bytes, via: null };
+    } catch (e) {
+      // fetch ne distingue pas réseau coupé et refus CORS : le navigateur cache
+      // la cause. Un statut HTTP, lui, est une vraie réponse du site.
+      if (!other || !(e instanceof TypeError)) throw new Error(`${m.name} : ${e.message}`);
+    }
   }
   for (const relay of relays) {
     const url = relay(m.url);
