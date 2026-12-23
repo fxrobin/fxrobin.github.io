@@ -61,11 +61,11 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : après un briefing de mission, tu sautes de nuit d'un Transall, en chute libre puis sous voile carrée, près d'une base militaire russe fictive, tu entres par une brèche de la clôture,
     tu récupères le dossier rouge dans le QG (ШТАБ), puis tu rejoins le fumigène vert au sud-ouest sans te faire repérer.
     Les gardes (FSB, Ratnik, tankistes) patrouillent et parlent entre eux au milieu des camions et des blindés du parc auto, les caméras surveillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
-    <p class="small"><b>Version 1.1</b> du 23 décembre 2026</p>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (171 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (162 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (162 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (165 Mo)</a>
+    <p class="small"><b>Version 1.2.1</b> du 23 décembre 2026</p>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (198 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (189 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (189 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (192 Mo)</a>
   </div>
   <div class="media">
     {% include game-videos.html %}
