@@ -75,7 +75,7 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
     A PC with a recent graphics card is recommended. Made with Godot 4.</p>
-    <p class="small"><b>Version 1.0</b>, December 21, 2026</p>
+    <p class="small"><b>Version 1.1</b>, December 23, 2026</p>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (153 MB)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (144 MB)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (145 MB)</a>
@@ -104,15 +104,15 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
       <figure><a href="/images/games/objet17/intro-postcombustion.jpg"><img src="/images/games/objet17/intro-postcombustion.jpg" alt="The Rafales break away, the Transall flies on to the base" loading="lazy"></a><figcaption>The Rafales break away, the Transall flies on to the base</figcaption></figure>
       <figure><a href="/images/games/objet17/soute-transall.jpg"><img src="/images/games/objet17/soute-transall.jpg" alt="In the Transall's hold, red light" loading="lazy"></a><figcaption>In the Transall's hold, red light</figcaption></figure>
       <figure><a href="/images/games/objet17/rampe-feu-vert.jpg"><img src="/images/games/objet17/rampe-feu-vert.jpg" alt="Ramp open, green light: jump!" loading="lazy"></a><figcaption>Ramp open, green light: jump!</figcaption></figure>
-      <figure><a href="/images/games/objet17/sortie-avion.jpg"><img src="/images/games/objet17/sortie-avion.jpg" alt="Leaving the aircraft (next version)" loading="lazy"></a><figcaption>Leaving the aircraft (next version)</figcaption></figure>
+      <figure><a href="/images/games/objet17/sortie-avion.jpg"><img src="/images/games/objet17/sortie-avion.jpg" alt="Leaving the aircraft" loading="lazy"></a><figcaption>Leaving the aircraft</figcaption></figure>
       <figure><a href="/images/games/objet17/chute-libre.jpg"><img src="/images/games/objet17/chute-libre.jpg" alt="Free fall, the base between your hands" loading="lazy"></a><figcaption>Free fall, the base between your hands</figcaption></figure>
       <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Night jump under canopy, the base below" loading="lazy"></a><figcaption>Night jump under canopy, the base below</figcaption></figure>
       <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Barracks front, double-sash windows" loading="lazy"></a><figcaption>Barracks front, double-sash windows</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe.jpg"><img src="/images/games/objet17/lampe.jpg" alt="Weapon light on the HK416, inside the HQ" loading="lazy"></a><figcaption>Weapon light on the HK416, inside the HQ</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe-glock.jpg"><img src="/images/games/objet17/lampe-glock.jpg" alt="Light under the Glock, the beam on the snow" loading="lazy"></a><figcaption>Light under the Glock, the beam on the snow</figcaption></figure>
       <figure><a href="/images/games/objet17/famas-t72.jpg"><img src="/images/games/objet17/famas-t72.jpg" alt="FAMAS F1 and its light in front of a T-72B1 parked at hangar 17" loading="lazy"></a><figcaption>FAMAS F1 and its light in front of a T-72B1 parked at hangar 17</figcaption></figure>
-      <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Extraction: waiting by the smoke (next version)" loading="lazy"></a><figcaption>Extraction: waiting by the smoke (next version)</figcaption></figure>
-      <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Extraction on a rope under the Caracal (next version)" loading="lazy"></a><figcaption>Extraction on a rope under the Caracal (next version)</figcaption></figure>
+      <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Extraction: waiting by the smoke" loading="lazy"></a><figcaption>Extraction: waiting by the smoke</figcaption></figure>
+      <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Extraction on a rope under the Caracal" loading="lazy"></a><figcaption>Extraction on a rope under the Caracal</figcaption></figure>
     </div>
   </div>
 </div>

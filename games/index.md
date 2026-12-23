@@ -76,7 +76,7 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
     Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
-    <p class="small"><b>Version 1.0</b> du 21 décembre 2026</p>
+    <p class="small"><b>Version 1.1</b> du 23 décembre 2026</p>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (153 Mo)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (144 Mo)</a>
     <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (145 Mo)</a>
@@ -105,15 +105,15 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
       <figure><a href="/images/games/objet17/intro-postcombustion.jpg"><img src="/images/games/objet17/intro-postcombustion.jpg" alt="Les Rafale rompent, le Transall continue vers la base" loading="lazy"></a><figcaption>Les Rafale rompent, le Transall continue vers la base</figcaption></figure>
       <figure><a href="/images/games/objet17/soute-transall.jpg"><img src="/images/games/objet17/soute-transall.jpg" alt="Dans la soute du Transall, feu rouge" loading="lazy"></a><figcaption>Dans la soute du Transall, feu rouge</figcaption></figure>
       <figure><a href="/images/games/objet17/rampe-feu-vert.jpg"><img src="/images/games/objet17/rampe-feu-vert.jpg" alt="Rampe ouverte, feu vert : saute !" loading="lazy"></a><figcaption>Rampe ouverte, feu vert : saute !</figcaption></figure>
-      <figure><a href="/images/games/objet17/sortie-avion.jpg"><img src="/images/games/objet17/sortie-avion.jpg" alt="Sortie de l'avion, face au vide (prochaine version)" loading="lazy"></a><figcaption>Sortie de l'avion, face au vide (prochaine version)</figcaption></figure>
+      <figure><a href="/images/games/objet17/sortie-avion.jpg"><img src="/images/games/objet17/sortie-avion.jpg" alt="Sortie de l'avion, face au vide" loading="lazy"></a><figcaption>Sortie de l'avion, face au vide</figcaption></figure>
       <figure><a href="/images/games/objet17/chute-libre.jpg"><img src="/images/games/objet17/chute-libre.jpg" alt="Chute libre, la base entre les mains" loading="lazy"></a><figcaption>Chute libre, la base entre les mains</figcaption></figure>
       <figure><a href="/images/games/objet17/parachute.jpg"><img src="/images/games/objet17/parachute.jpg" alt="Saut de nuit sous voile, la base en contrebas" loading="lazy"></a><figcaption>Saut de nuit sous voile, la base en contrebas</figcaption></figure>
       <figure><a href="/images/games/objet17/fenetres.jpg"><img src="/images/games/objet17/fenetres.jpg" alt="Façade de caserne, fenêtres à double châssis" loading="lazy"></a><figcaption>Façade de caserne, fenêtres à double châssis</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe.jpg"><img src="/images/games/objet17/lampe.jpg" alt="Lampe tactique sur le HK416, dans le QG" loading="lazy"></a><figcaption>Lampe tactique sur le HK416, dans le QG</figcaption></figure>
       <figure><a href="/images/games/objet17/lampe-glock.jpg"><img src="/images/games/objet17/lampe-glock.jpg" alt="Lampe sous le Glock, la tache du faisceau sur la neige" loading="lazy"></a><figcaption>Lampe sous le Glock, la tache du faisceau sur la neige</figcaption></figure>
       <figure><a href="/images/games/objet17/famas-t72.jpg"><img src="/images/games/objet17/famas-t72.jpg" alt="FAMAS F1 et sa lampe devant un T-72B1 garé au hangar 17" loading="lazy"></a><figcaption>FAMAS F1 et sa lampe devant un T-72B1 garé au hangar 17</figcaption></figure>
-      <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Exfiltration : l'attente au fumigène (prochaine version)" loading="lazy"></a><figcaption>Exfiltration : l'attente au fumigène (prochaine version)</figcaption></figure>
-      <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Exfiltration à la corde sous le Caracal (prochaine version)" loading="lazy"></a><figcaption>Exfiltration à la corde sous le Caracal (prochaine version)</figcaption></figure>
+      <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Exfiltration : l'attente au fumigène" loading="lazy"></a><figcaption>Exfiltration : l'attente au fumigène</figcaption></figure>
+      <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Exfiltration à la corde sous le Caracal" loading="lazy"></a><figcaption>Exfiltration à la corde sous le Caracal</figcaption></figure>
     </div>
   </div>
 </div>
