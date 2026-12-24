@@ -3,7 +3,7 @@
 // autres contiennent des gabarits ${…} JavaScript que le filtrage réécrirait.
 export const BUILD = {
   version: '1.12.0',
-  time: '2026-12-24T00:08:31Z',      // ISO 8601, UTC
-  commit: '59d2d2a',
+  time: '2026-12-24T00:20:44Z',      // ISO 8601, UTC
+  commit: 'd61d6e1',
   dirty: 'false' === 'true',
 };

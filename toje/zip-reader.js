@@ -89,6 +89,12 @@ async function extract(view, entry) {
 /** Nom de fichier d'un chemin d'archive (dernier segment). */
 const leafOf = path => path.split('/').pop();
 
+const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+const stemOf = path => path.replace(/\.[^./]+$/, '');
+
+/** Ordre naturel, extension à part : sinon « jeu_2.fd » passerait avant « jeu.fd ». */
+const byName = (a, b) => natural(stemOf(a), stemOf(b)) || natural(a, b);
+
 /**
  * Entrées { name } d'une archive retenues par `accept(nom)`, dans l'ordre
  * naturel de leur nom (disk2 avant disk10) : [{ leaf, entry }]. Répertoires et
@@ -99,7 +105,7 @@ export function pickEntries(entries, accept) {
     .filter(e => !e.name.startsWith('__MACOSX/'))
     .map(entry => ({ leaf: leafOf(entry.name), entry }))
     .filter(({ leaf }) => leaf && !leaf.startsWith('._') && accept(leaf))
-    .sort((a, b) => a.entry.name.localeCompare(b.entry.name, undefined, { numeric: true, sensitivity: 'base' }));
+    .sort((a, b) => byName(a.entry.name, b.entry.name));
 }
 
 /** Fichiers d'une archive .zip retenus par `accept(nom)` : [{ name, bytes: Int8Array }]. */

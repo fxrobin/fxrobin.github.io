@@ -213,7 +213,7 @@ export async function expand(name, bytes) {
     if (!playable(name)) throw new Error(t('{name} : ni disquette, ni carte, ni cartouche', { name }));
     return [{ name, bytes }];
   }
-  const inside = oneFormatPerGame(is7z(bytes) ? un7z(bytes, playable) : await unzip(bytes, playable));
+  const inside = oneFormatPerGame(withoutLoneFaces(is7z(bytes) ? un7z(bytes, playable) : await unzip(bytes, playable)));
   if (inside.length === 0) throw new Error(t('{name} : aucune disquette, carte ou cartouche dans l\'archive', { name }));
   return inside;
 }
@@ -221,6 +221,22 @@ export async function expand(name, bytes) {
 /** Ordre de préférence quand un jeu est livré en plusieurs formats. */
 const PREFERRED = ['fd', 'sap', 'sd', 'rom'];
 const extOf = name => name.toLowerCase().split('.').pop();
+const stemOf = name => name.replace(/\.[^.]+$/, '').toLowerCase();
+
+const TWO_FACES = 2 * 80 * 16 * 256;
+
+/**
+ * Un .sap ne porte qu'une face : jeu.fd (deux faces) est souvent livré avec
+ * jeu_0.sap et jeu_1.sap, la même disquette. Ces faces ne sont pas des disquettes
+ * de plus, et le jeu ne démarre pas sur l'une d'elles seule.
+ */
+function withoutLoneFaces(files) {
+  const whole = new Set(files.filter(f => extOf(f.name) === 'fd' && f.bytes.length === TWO_FACES).map(f => stemOf(f.name)));
+  return files.filter(f => {
+    const face = /^(.+)_[01]\.sap$/.exec(f.name.toLowerCase());
+    return !(face && whole.has(face[1]));
+  });
+}
 
 /**
  * Une archive livre souvent le même jeu en plusieurs formats (NyanCatTO8.fd,
@@ -230,11 +246,11 @@ const extOf = name => name.toLowerCase().split('.').pop();
 function oneFormatPerGame(files) {
   const best = new Map();
   for (const f of files) {
-    const key = f.name.replace(/\.[^.]+$/, '').toLowerCase();
+    const key = stemOf(f.name);
     const kept = best.get(key);
     if (!kept || PREFERRED.indexOf(extOf(f.name)) < PREFERRED.indexOf(extOf(kept.name))) best.set(key, f);
   }
-  return files.filter(f => best.get(f.name.replace(/\.[^.]+$/, '').toLowerCase()) === f);
+  return files.filter(f => best.get(stemOf(f.name)) === f);
 }
 
 /**
