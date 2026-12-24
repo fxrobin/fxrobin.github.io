@@ -1,10 +1,15 @@
 # Vidéos d'Objet 17 affichées par _includes/game-videos.html, la première est chargée dans le lecteur.
 - { id: JHIq9FmcZuY, img: intro,        time: "2:35", fr: "L'intro, du saut de nuit à la brèche",  en: "The intro, from the night jump to the fence" }
+- { id: T5jDtVAP0MA, img: saut,         time: "0:17", fr: "L'ordre de saut du largueur",         en: "The jumpmaster's order to jump" }
 - { id: YUPgNEcWYhM, img: exfiltration, time: "1:32", fr: "L'exfiltration sous le Caracal",        en: "Extraction under the Caracal" }
+- { id: WoFcKbLZAxs, img: corde,        time: "0:34", fr: "La corde de l'exfiltration",          en: "The extraction rope" }
+- { id: G4JysKtZQkk, img: sabotage,     time: "0:31", fr: "Sabotage : charges, courant, alarme",  en: "Sabotage: charges, power, alarm" }
+- { id: 9EwZxVaAsNY, img: grenades,     time: "0:15", fr: "Grenades et écran de fumée",           en: "Grenades and smoke screen" }
 - { id: WE5OglnFyhE, img: dossier,      time: "0:23", fr: "Le dossier rouge et sa traduction",     en: "The red file and its translation" }
 - { id: uYnzYGgdAME, img: corps,        time: "1:04", fr: "Cacher les corps",                      en: "Hiding the bodies" }
 - { id: BEQqGnFWGNE, img: mains-nues,   time: "0:16", fr: "Neutralisation à mains nues",           en: "Bare-handed takedown" }
 - { id: skICPwR_weA, img: lunette,      time: "0:13", fr: "Pose de la lunette sur le HK416",       en: "Fitting the scope on the HK416" }
+- { id: E1Adnip_H4c, img: lampe,        time: "0:09", fr: "Montage de la lampe tactique",         en: "Fitting the tactical light" }
 - { id: Ml2gHDH0B0M, img: glock17,      time: "0:10", fr: "Rechargement du Glock 17",              en: "Reloading the Glock 17" }
 - { id: tk2yQJ_Ze7k, img: hk416,        time: "0:10", fr: "Rechargement du HK416",                 en: "Reloading the HK416" }
 - { id: oxf9E9H1sj0, img: famas,        time: "0:10", fr: "Rechargement du FAMAS",                 en: "Reloading the FAMAS" }
