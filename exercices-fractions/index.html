@@ -1,0 +1,380 @@
+---
+layout: null
+sitemap: false
+permalink: /exercices-fractions/
+---
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6d5bb0">
+<title>Je m'entraîne sur les fractions</title>
+<style>
+@font-face { font-family: Nunito; src: url(nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+:root {
+  --papier: #fcfcff; --trait: #e4e6f4; --encre: #232a55; --doux: #5c638a;
+  --lilas: #6d5bb0; --lilas-clair: #ece8fa; --rouge: #c0283d; --vert: #14764a;
+  --vert-clair: #e0f4e9; --rouge-clair: #fdeaec; --jaune: #ffe27a;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; color: var(--encre); font: 600 1.06rem/1.5 Nunito, system-ui, sans-serif;
+  background: var(--papier);
+  background-image: linear-gradient(var(--trait) 1px, transparent 1px), linear-gradient(90deg, var(--trait) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+main { max-width: 680px; margin: 0 auto; padding: 22px 16px 60px; }
+h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 900; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 1.3rem; font-weight: 900; margin: 0; }
+h3 { font-size: 1.05rem; font-weight: 900; margin: 18px 0 4px; color: var(--rouge); }
+p { margin: 0 0 10px; }
+.doux { color: var(--doux); }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible, summary:focus-visible, path:focus-visible { outline: 3px solid var(--lilas); outline-offset: 2px; }
+.liste { display: grid; gap: 10px; margin: 18px 0; }
+.theme {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; text-align: left;
+  background: #fff; border: 2px solid #cfd3ea; border-radius: 14px; padding: 13px 16px; font-weight: 800;
+}
+.theme:hover { border-color: var(--lilas); }
+.theme small { display: block; font-weight: 600; color: var(--doux); }
+.pips { display: flex; gap: 4px; flex: none; }
+.pips i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #a9aecd; }
+.pips i.on { background: var(--vert); border-color: var(--vert); }
+.gros {
+  display: inline-block; background: var(--lilas); color: #fff; border: 0; border-radius: 12px;
+  font-weight: 800; padding: 12px 20px; min-height: 48px;
+}
+.gros:hover { background: #594899; }
+.leger { background: #fff; color: var(--lilas); border: 2px solid var(--lilas); border-radius: 12px; font-weight: 800; padding: 10px 16px; min-height: 48px; }
+.leger:hover { background: var(--lilas-clair); }
+.barre { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.retour { background: none; border: 0; color: var(--lilas); font-weight: 800; padding: 10px 0; }
+.carte { background: #fff; border: 2px solid #cfd3ea; border-radius: 16px; padding: 18px; }
+.consigne { font-weight: 800; }
+.calcul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 1.45rem; font-weight: 800; margin: 16px 0; }
+.ligne { display: flex; align-items: center; gap: 10px; flex-basis: 100%; }
+.f { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.2; margin: 0 2px; }
+.f > :first-child { border-bottom: 2.5px solid currentColor; padding: 0 6px 3px; }
+.f > :last-child { padding: 3px 6px 0; }
+input.trou {
+  width: 66px; height: 46px; text-align: center; font: 800 1.3rem Nunito, system-ui, sans-serif; color: var(--encre);
+  border: 2px solid #8d93bb; border-radius: 9px; background: #fff; display: block;
+}
+input.trou.faux { border-color: var(--rouge); background: var(--rouge-clair); }
+input.trou.bon { border-color: var(--vert); background: var(--vert-clair); }
+.choix { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+.choix button { min-width: 70px; min-height: 54px; padding: 6px 16px; font-size: 1.35rem; font-weight: 800; background: #fff; border: 2px solid #8d93bb; border-radius: 12px; }
+.choix button[aria-pressed=true] { background: var(--lilas-clair); border-color: var(--lilas); }
+.gateau { display: block; width: min(230px, 70vw); margin: 14px auto; }
+.gateau path { fill: #fff; stroke: var(--encre); stroke-width: 1.6; }
+.gateau path.on { fill: #a897e0; }
+.gateau.actif path { cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.avis { border-radius: 12px; padding: 12px 14px; margin: 14px 0 0; }
+.avis:empty { display: none; }
+.avis.ok { background: var(--vert-clair); color: #0b5735; }
+.avis.non { background: var(--rouge-clair); color: #8f1a2c; }
+.avis.info { background: #fff6d2; color: #5a4600; }
+.avis p:last-child { margin: 0; }
+details { background: #fff; border: 2px solid #cfd3ea; border-radius: 14px; padding: 12px 16px; }
+summary { font-weight: 800; cursor: pointer; min-height: 28px; }
+mark { background: var(--jaune); color: inherit; padding: 0 4px; border-radius: 3px; }
+.note { font-size: 3rem; font-weight: 900; line-height: 1.1; margin: 4px 0; }
+.bilan { padding: 14px 0; border-top: 2px solid var(--trait); }
+.bilan .etat { font-weight: 900; }
+.effacer { background: none; border: 0; text-decoration: underline; color: var(--doux); padding: 12px 0; margin-top: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="accueil">
+    <h1>Je m'entraîne sur les fractions</h1>
+    <p class="doux">Choisis un thème. Un point se remplit à chaque bonne réponse du premier coup, sans aide. À 5 points, le thème est acquis.</p>
+    <div class="liste" id="themes"></div>
+    <button class="gros" id="lancer">Contrôle blanc : 10 questions, note sur 20</button>
+    <div style="height:18px"></div>
+    <details>
+      <summary>Revoir la leçon</summary>
+      <div id="lecon"></div>
+    </details>
+    <button class="effacer" id="effacer">Remettre mes points à zéro</button>
+  </section>
+
+  <section id="jeu" hidden>
+    <div class="barre">
+      <button class="retour" id="retour">&lt; Tous les thèmes</button>
+      <div id="suivi"></div>
+    </div>
+    <form class="carte" id="carte" autocomplete="off">
+      <h2 id="titre" class="doux" style="font-size:1rem"></h2>
+      <div id="question"></div>
+      <div class="actions">
+        <button class="gros" type="submit" id="valider">Vérifier</button>
+        <button class="leger" type="button" id="indice">Un indice</button>
+        <button class="leger" type="button" id="solution">Voir la solution</button>
+      </div>
+      <div id="avis" class="avis" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section id="fin" hidden>
+    <h1>Résultat du contrôle blanc</h1>
+    <p class="note" id="note"></p>
+    <p id="mot"></p>
+    <div class="actions" style="margin-bottom:18px">
+      <button class="gros" id="refaire">Refaire un contrôle</button>
+      <button class="leger" id="accueil2">Tous les thèmes</button>
+    </div>
+    <div class="carte" id="bilans"></div>
+  </section>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const hasard = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
+const parmi = t => t[hasard(0, t.length - 1)];
+const pgcd = (a, b) => b ? pgcd(b, a % b) : a;
+const melange = t => { const c = [...t]; for (let i = c.length - 1; i > 0; i--) { const j = hasard(0, i); [c[i], c[j]] = [c[j], c[i]]; } return c; };
+const fr = (a, b) => `<span class="f"><span>${a}</span><span>${b}</span></span>`;
+const trou = (i, nom) => `<input class="trou" data-i="${i}" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="${nom}">`;
+const calcul = h => `<div class="calcul">${h}</div>`;
+const irreductible = (min, max) => { let a, b; do { b = hasard(min, max); a = hasard(1, b - 1); } while (pgcd(a, b) > 1); return [a, b]; };
+const simple = (a, b) => { const g = pgcd(a, b); return [a / g, b / g]; };
+
+function gateau(b, colories, actif) {
+  let s = "";
+  for (let i = 0; i < b; i++) {
+    const p = k => { const t = 2 * Math.PI * k / b - Math.PI / 2; return (50 + 47 * Math.cos(t)).toFixed(2) + " " + (50 + 47 * Math.sin(t)).toFixed(2); };
+    const on = i < colories;
+    s += `<path class="${on ? "on" : ""}" d="M50 50L${p(i)}A47 47 0 0 1 ${p(i + 1)}Z"` +
+      (actif ? ` role="checkbox" tabindex="0" aria-checked="false" aria-label="Part ${i + 1}"` : "") + `/>`;
+  }
+  return `<svg class="gateau${actif ? " actif" : ""}" viewBox="0 0 100 100" ${actif ? 'role="group" aria-label="Gâteau à colorier"' : `role="img" aria-label="Gâteau de ${b} parts dont ${colories} coloriées"`}>${s}</svg>`;
+}
+
+/* Une question : html, type (trous | choix | parts), juge(reponse) -> {ok, mot, faux}, indice, solution, attendu */
+const attendus = (vals, mot) => r => {
+  const faux = vals.map((v, i) => r[i] === v ? -1 : i).filter(i => i >= 0);
+  return { ok: !faux.length, faux, mot: faux.length ? mot : "" };
+};
+
+const THEMES = [
+  { id: "sens", nom: "Lire et représenter", detail: "Numérateur, dénominateur, parts de gâteau", cree() {
+    const b = hasard(3, 12), a = hasard(1, b - 1);
+    if (Math.random() < .5) return {
+      type: "parts", html: `<p class="consigne">Touche les parts pour colorier ${fr(a, b)} du gâteau.</p>` + gateau(b, 0, true),
+      juge: n => ({ ok: n === a, mot: `Tu as colorié ${n} part${n > 1 ? "s" : ""} sur ${b}.` }),
+      indice: "Le numérateur (en haut) dit combien de parts il faut colorier.",
+      solution: `Le gâteau est coupé en ${b} parts égales. On en colorie ${a}.`, dit: n => `${n} part${n > 1 ? "s" : ""} sur ${b}`
+    };
+    return {
+      type: "trous", html: `<p class="consigne">Quelle fraction du gâteau est coloriée ?</p>` + gateau(b, a) + calcul(fr(trou(0, "Numérateur"), trou(1, "Dénominateur"))),
+      juge: r => {
+        if (r[1] > 0 && r[0] * b === a * r[1]) return { ok: true };
+        const inverse = r[0] === b && r[1] === a, blanches = r[0] === a && r[1] === b - a;
+        return { ok: false, faux: [0, 1].filter(i => r[i] !== [a, b][i]), mot: inverse ? "Tu as inversé le numérateur et le dénominateur." : blanches ? "Le dénominateur compte toutes les parts, pas seulement les blanches." : "Recompte les parts." };
+      },
+      indice: "En bas : le nombre total de parts. En haut : le nombre de parts coloriées.",
+      solution: `Il y a ${b} parts en tout et ${a} coloriée${a > 1 ? "s" : ""} : ${fr(a, b)}`, dit: r => fr(r[0], r[1])
+    };
+  } },
+  { id: "produit", nom: "Multiplier pour retrouver le numérateur", detail: "La fraction a/b multipliée par b donne a", cree() {
+    let [a, b] = irreductible(3, 15);
+    const v = hasard(0, 2);
+    if (v === 0) {
+      const g = Math.random() < .5;
+      return { type: "trous", html: `<p class="consigne">Complète sans poser de calcul.</p>` + calcul((g ? `${fr(a, b)} x ${b}` : `${b} x ${fr(a, b)}`) + ` = ${trou(0, "Résultat")}`),
+        juge: attendus([a], "Regarde bien : on multiplie la fraction par son propre dénominateur."),
+        indice: `Quand on multiplie ${fr("a", "b")} par b, on obtient a.`, solution: `${fr(a, b)} x ${b} = ${a}`, dit: r => r[0] };
+    }
+    if (v === 1) return { type: "trous", html: `<p class="consigne">Par quelle fraction faut-il multiplier ${b} pour obtenir ${a} ?</p>` + calcul(`${b} x ${fr(trou(0, "Numérateur"), trou(1, "Dénominateur"))} = ${a}`),
+      juge: r => r[1] > 0 && r[0] * b === a * r[1] ? { ok: true } : { ok: false, faux: [0, 1].filter(i => r[i] !== [a, b][i]), mot: r[0] === b && r[1] === a ? "C'est l'inverse : le nombre qu'on veut obtenir va en haut." : "Pense à la règle : la fraction multipliée par son dénominateur donne son numérateur." },
+      indice: "Le résultat voulu va au numérateur, le nombre de départ au dénominateur.", solution: `${b} x ${fr(a, b)} = ${a}`, dit: r => fr(r[0], r[1]) };
+    b = hasard(5, 15); const n = hasard(2, 6);
+    return { type: "trous", html: `<p class="consigne">Complète.</p>` + calcul(`${n} x ${fr(1, b)} = ${fr(trou(0, "Numérateur"), b)}`),
+      juge: attendus([n], `${n} fois une part, cela fait combien de parts ?`), indice: `Imagine ${n} parts qui valent chacune ${fr(1, b)}.`, solution: `${n} x ${fr(1, b)} = ${fr(n, b)}`, dit: r => fr(r[0], b) };
+  } },
+  { id: "egal", nom: "Fractions égales", detail: "Trouver le nombre manquant", cree() {
+    const [a, b] = irreductible(2, 10), k = hasard(2, 9), monte = Math.random() < .6, cache = hasard(0, 1);
+    const g = monte ? [a, b] : [a * k, b * k], d = monte ? [a * k, b * k] : [a, b], rep = d[cache];
+    const vu = [...d]; vu[cache] = trou(0, "Nombre manquant");
+    const op = monte ? "multiplie" : "divise", autre = 1 - cache;
+    return { type: "trous", html: `<p class="consigne">Complète l'égalité.</p>` + calcul(`${fr(...g)} = ${fr(...vu)}`),
+      juge: r => r[0] === rep ? { ok: true } : { ok: false, faux: [0], mot: r[0] === g[cache] + d[autre] - g[autre] ? "Tu as ajouté ou enlevé le même nombre. Il faut multiplier ou diviser." : "Cherche par combien on passe d'une fraction à l'autre." },
+      indice: `Pour aller de ${g[autre]} à ${d[autre]}, on ${op} par combien ? Fais pareil avec l'autre nombre.`,
+      solution: `On ${op} en haut et en bas par ${k} : ${fr(...g)} = ${fr(...d)}`, dit: r => { const x = [...d]; x[cache] = r[0]; return fr(...x); } };
+  } },
+  { id: "simple", nom: "Simplifier", detail: "Le plus possible", cree() {
+    const [a, b] = irreductible(2, 9), k = hasard(2, 10), A = a * k, B = b * k;
+    return { type: "trous", html: `<p class="consigne">Simplifie le plus possible.</p>` + calcul(`${fr(A, B)} = ${fr(trou(0, "Numérateur"), trou(1, "Dénominateur"))}`),
+      juge: r => {
+        if (r[0] === a && r[1] === b) return { ok: true };
+        if (r[1] > 0 && r[0] * b === a * r[1]) return { ok: false, faux: [], mot: r[0] >= A ? "Cette fraction est égale, mais elle n'est pas plus simple." : "C'est juste, mais tu peux encore simplifier. Continue !" };
+        return { ok: false, faux: [0, 1].filter(i => r[i] !== [a, b][i]), mot: "Ces deux fractions ne sont pas égales. Divise en haut et en bas par le même nombre." };
+      },
+      indice: k % 2 === 0 ? `${A} et ${B} sont pairs : tu peux commencer par diviser par 2.` : `Cherche une table où se trouvent à la fois ${A} et ${B}.`,
+      solution: `${fr(A, B)} = ${fr(k + " x " + a, k + " x " + b)} = ${fr(a, b)}`, dit: r => fr(r[0], r[1]) };
+  } },
+  { id: "comparer", nom: "Comparer", detail: "Entre elles, ou avec 1", cree() {
+    const signe = (x, y) => x < y ? "<" : x > y ? ">" : "=", options = ["<", "=", ">"];
+    const montre = s => s.replace("<", "&lt;").replace(">", "&gt;");
+    if (Math.random() < .35) {
+      const b = hasard(4, 40), a = Math.random() < .25 ? b : Math.max(1, b + parmi([-3, -2, -1, 1, 2, 3])), s = signe(a, b);
+      return { type: "choix", options: options.map(o => [o, montre(o)]), html: `<p class="consigne">Quel signe faut-il ?</p>` + calcul(`${fr(a, b)} <b class="doux">?</b> 1`),
+        juge: r => ({ ok: r === s, mot: "Compare le numérateur et le dénominateur." }), indice: "Si le numérateur est plus petit que le dénominateur, la fraction est plus petite que 1.",
+        solution: `${a} ${montre(s)} ${b}, donc ${fr(a, b)} ${montre(s)} 1`, dit: r => montre(r) };
+    }
+    const b = hasard(2, 9), k = hasard(2, 5), a = hasard(1, b + 1), c = Math.max(1, a * k + parmi([-2, -1, -1, 0, 1, 1, 2])), inv = Math.random() < .5;
+    const g = inv ? [c, b * k] : [a, b], d = inv ? [a, b] : [c, b * k], s = signe(g[0] * d[1], d[0] * g[1]);
+    return { type: "choix", options: options.map(o => [o, montre(o)]), html: `<p class="consigne">Quel signe faut-il ?</p>` + calcul(`${fr(...g)} <b class="doux">?</b> ${fr(...d)}`),
+      juge: r => ({ ok: r === s, mot: "Mets d'abord les deux fractions au même dénominateur." }),
+      indice: `Écris ${fr(a, b)} avec le dénominateur ${b * k}.`,
+      solution: `${fr(a, b)} = ${fr(a * k, b * k)}. Ensuite on compare ${a * k} et ${c}, donc ${fr(...g)} ${montre(s)} ${fr(...d)}`, dit: r => montre(r) };
+  } },
+  { id: "coeur", nom: "À savoir par coeur", detail: "Les fractions et leur écriture décimale", cree() {
+    const T = [[1, 2, "0,5"], [1, 4, "0,25"], [3, 4, "0,75"], [1, 5, "0,2"], [1, 3, "0,33"]];
+    const t = parmi(T), autres = melange(T.filter(x => x !== t)).slice(0, 3), tous = melange([t, ...autres]);
+    const env = t[1] === 3 ? "&asymp;" : "=", dec = Math.random() < .5;
+    return { type: "choix", options: tous.map(x => [x[2], dec ? x[2] : fr(x[0], x[1])]),
+      html: `<p class="consigne">${dec ? "Quelle est l'écriture décimale ?" : "Quelle est la fraction ?"}</p>` + calcul(`${dec ? fr(t[0], t[1]) : t[2]} ${env} <b class="doux">?</b>`),
+      juge: r => ({ ok: r === t[2], mot: "Pas celle-là." }), indice: dec ? `Pense à la division ${t[0]} : ${t[1]}.` : "Essaie la division : numérateur divisé par dénominateur.",
+      solution: `${fr(t[0], t[1])} ${env} ${t[2]}`, dit: r => { const x = T.find(y => y[2] === r); return dec ? r : fr(x[0], x[1]); } };
+  } },
+  { id: "somme", nom: "Additionner et soustraire", detail: "Avec le même dénominateur, puis en le cherchant", cree() {
+    const plus = Math.random() < .55, sg = plus ? "+" : "-", v = Math.random();
+    let a, c, B;
+    if (v < .3) {
+      B = hasard(3, 15); a = hasard(2, B + 4); c = plus ? hasard(1, B) : hasard(1, a - 1);
+      const R = plus ? a + c : a - c;
+      return { type: "trous", html: `<p class="consigne">Calcule.</p>` + calcul(`${fr(a, B)} ${sg} ${fr(c, B)} = ${fr(trou(0, "Numérateur"), trou(1, "Dénominateur"))}`),
+        juge: r => jugeSomme(r, R, B, 2 * B), indice: "Les dénominateurs sont pareils : on les garde, et on calcule seulement avec les numérateurs.",
+        solution: `${fr(a, B)} ${sg} ${fr(c, B)} = ${fr(a + " " + sg + " " + c, B)} = ${fr(R, B)}${suite(R, B)}`, dit: r => fr(r[0], r[1]) };
+    }
+    const entier = v > .82, b = entier ? 1 : hasard(2, 9), k = entier ? hasard(3, 9) : hasard(2, 5);
+    B = b * k; a = entier ? hasard(1, 4) : hasard(1, b + 1);
+    c = plus ? hasard(1, B - 1) : hasard(1, Math.min(a * k - 1, B - 1));
+    const R = plus ? a * k + c : a * k - c, G = entier ? `${a}` : fr(a, b);
+    return { type: "trous", html: `<p class="consigne">Mets au même dénominateur, puis calcule.</p>` + calcul(
+        `<span class="ligne">${G} ${sg} ${fr(c, B)}</span><span class="ligne">= ${fr(trou(0, "Nouveau numérateur"), B)} ${sg} ${fr(c, B)}</span><span class="ligne">= ${fr(trou(1, "Numérateur du résultat"), trou(2, "Dénominateur du résultat"))}</span>`),
+      juge: r => {
+        const j = jugeSomme([r[1], r[2]], R, B, b + B), f = j.ok ? [] : (j.faux || []).map(i => i + 1);
+        if (r[0] !== a * k) return { ok: false, faux: [0, ...f], mot: entier ? `Combien de parts de ${fr(1, B)} y a-t-il dans ${a} ?` : `Pour passer de ${b} à ${B}, on multiplie par ${k}. Fais la même chose en haut.` };
+        return { ok: j.ok, faux: f, mot: j.mot };
+      },
+      indice: entier ? `${a} peut s'écrire ${fr(a, 1)}. Multiplie en haut et en bas par ${B}.` : `${b} x ${k} = ${B}. Multiplie aussi le numérateur par ${k}.`,
+      solution: `${G} ${sg} ${fr(c, B)} = ${fr(a * k, B)} ${sg} ${fr(c, B)} = ${fr(R, B)}${suite(R, B)}`, dit: r => `${fr(r[0], B)} ${sg} ${fr(c, B)} = ${fr(r[1], r[2])}` };
+  } }
+];
+const suite = (a, b) => { const s = simple(a, b); return s[1] === b ? "" : s[1] === 1 ? ` = ${s[0]}` : ` = ${fr(...s)}`; };
+function jugeSomme(r, R, B, piege) {
+  if (r[1] > 0 && r[0] * B === R * r[1]) return { ok: true };
+  if (r[1] === piege) return { ok: false, faux: [1], mot: "Attention : on n'additionne jamais les dénominateurs. On garde le même." };
+  return { ok: false, faux: [0, 1].filter(i => r[i] !== [R, B][i]), mot: "Vérifie ton calcul sur les numérateurs. Le dénominateur ne change pas." };
+}
+
+/* Points gardés sur l'appareil, sans rien envoyer */
+const CLE = "exercices-fractions";
+let points = {};
+try { points = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { points = {}; }
+const garde = () => { try { localStorage.setItem(CLE, JSON.stringify(points)); } catch (e) { /* stockage indisponible */ } };
+const pips = id => { const n = Math.min(5, points[id] || 0); return `<span class="pips" role="img" aria-label="${n} points sur 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= n ? "on" : ""}"></i>`).join("")}</span>`; };
+
+let theme, q, essais, aide, fini, controle = null, choix = null;
+const ecran = id => { ["accueil", "jeu", "fin"].forEach(x => $(x).hidden = x !== id); window.scrollTo(0, 0); };
+
+function accueil() {
+  controle = null;
+  $("themes").innerHTML = THEMES.map((t, i) => `<button class="theme" data-t="${i}"><span>${t.nom}<small>${t.detail}</small></span>${pips(t.id)}</button>`).join("");
+  ecran("accueil");
+}
+function avis(cl, h) { $("avis").className = "avis " + cl; $("avis").innerHTML = h; }
+function pose() {
+  if (controle) { theme = controle.plan[controle.n]; $("suivi").textContent = `Question ${controle.n + 1} sur 10`; }
+  else $("suivi").innerHTML = pips(theme.id);
+  const avant = q && q.html;
+  do { q = theme.cree(); } while (q.html === avant);
+  essais = 0; aide = false; fini = false; choix = null;
+  $("titre").textContent = theme.nom;
+  $("question").innerHTML = q.html + (q.type === "choix" ? `<div class="choix">${q.options.map(o => `<button type="button" aria-pressed="false" data-v="${o[0].replace("<", "&lt;")}">${o[1]}</button>`).join("")}</div>` : "");
+  $("valider").textContent = controle ? "Valider" : "Vérifier";
+  $("indice").hidden = $("solution").hidden = !!controle;
+  avis("", ""); ecran("jeu");
+  const p = $("question").querySelector("input"); if (p) p.focus({ preventScroll: true });
+}
+function lire() {
+  if (q.type === "choix") return choix;
+  if (q.type === "parts") return $("question").querySelectorAll("path.on").length || null;
+  const v = [...$("question").querySelectorAll("input.trou")].map(i => /^\d+$/.test(i.value.trim()) ? +i.value : NaN);
+  return v.some(Number.isNaN) ? null : v;
+}
+function bloque() {
+  fini = true; $("question").querySelectorAll("input,button").forEach(e => e.disabled = true);
+  $("indice").hidden = $("solution").hidden = true; $("valider").textContent = "Question suivante"; $("valider").focus({ preventScroll: true });
+}
+$("carte").addEventListener("submit", e => {
+  e.preventDefault();
+  if (fini) return pose();
+  const r = lire();
+  if (r === null) return avis("info", q.type === "choix" ? "Choisis d'abord une réponse." : q.type === "parts" ? "Colorie d'abord des parts." : "Remplis toutes les cases avec des nombres entiers.");
+  const j = q.juge(r);
+  if (controle) {
+    controle.reponses.push({ q, r, ok: j.ok, nom: theme.nom });
+    if (++controle.n < 10) return pose();
+    return resultat();
+  }
+  essais++;
+  $("question").querySelectorAll("input.trou").forEach((i, n) => { i.classList.toggle("faux", !j.ok && (j.faux || []).includes(n)); i.classList.toggle("bon", j.ok); });
+  if (!j.ok) return avis("non", `<p>${j.mot}</p>`);
+  let bravo = essais === 1 && !aide ? "Exact, du premier coup !" : "Exact !";
+  if (essais === 1 && !aide) {
+    points[theme.id] = Math.min(5, (points[theme.id] || 0) + 1); garde(); $("suivi").innerHTML = pips(theme.id);
+    if (points[theme.id] === 5) bravo = "Exact ! Tes 5 points sont remplis : ce thème est acquis.";
+  }
+  avis("ok", `<p><b>${bravo}</b></p><p>${q.solution}</p>`); bloque();
+});
+$("indice").onclick = () => { aide = true; avis("info", `<p>${q.indice}</p>`); };
+$("solution").onclick = () => { aide = true; avis("info", `<p><b>Solution</b></p><p>${q.solution}</p>`); bloque(); };
+function bascule(p) { if (fini || !p.closest(".actif")) return; const on = p.classList.toggle("on"); p.setAttribute("aria-checked", on); }
+$("question").addEventListener("click", e => {
+  const p = e.target.closest("path"); if (p) return bascule(p);
+  const b = e.target.closest(".choix button"); if (!b || fini) return;
+  choix = b.dataset.v; $("question").querySelectorAll(".choix button").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("question").addEventListener("keydown", e => { if (e.target.tagName === "path" && (e.key === " " || e.key === "Enter")) { e.preventDefault(); bascule(e.target); } });
+$("themes").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { theme = THEMES[b.dataset.t]; pose(); } });
+
+function lanceControle() {
+  const t = id => THEMES.find(x => x.id === id);
+  controle = { n: 0, reponses: [], plan: ["sens", "produit", "egal", "egal", "simple", "simple", "comparer", "coeur", "somme", "somme"].map(t) };
+  pose();
+}
+function resultat() {
+  const R = controle.reponses, n = R.filter(x => x.ok).length;
+  $("note").textContent = `${n * 2} / 20`;
+  const rates = [...new Set(R.filter(x => !x.ok).map(x => x.nom))];
+  $("mot").textContent = rates.length ? "À retravailler : " + rates.join(", ") + "." : "Sans faute : le chapitre est bien su !";
+  $("bilans").innerHTML = "<h2>Correction</h2>" + R.map((x, i) => `<div class="bilan"><p class="etat" style="color:var(${x.ok ? "--vert" : "--rouge"})">${i + 1}. ${x.nom} : ${x.ok ? "juste" : "faux"}</p>${x.ok ? "" : `<p>Ta réponse : ${x.q.dit(x.r)}</p>`}<p>${x.q.solution}</p></div>`).join("");
+  controle = null; ecran("fin");
+}
+$("lancer").onclick = $("refaire").onclick = lanceControle;
+$("retour").onclick = $("accueil2").onclick = accueil;
+$("effacer").onclick = () => { points = {}; garde(); accueil(); };
+
+$("lecon").innerHTML = `
+<h3>Définition</h3><p>a et b sont deux nombres entiers (b n'est pas 0). ${fr("a", "b")} = a : b. En haut, le <b>numérateur</b>. En bas, le <b>dénominateur</b>.</p>
+<p>${fr("a", "b")} x b = a. Exemple : ${fr(2, 5)} x 5 = 2</p>
+<h3>Fractions égales</h3><p>Une fraction ne change pas quand on multiplie ou divise le numérateur et le dénominateur par un même nombre (pas 0). ${fr(2, 5)} = ${fr(4, 10)} = ${fr(6, 15)}</p>
+<h3>Simplifier</h3><p>C'est trouver une fraction égale avec des nombres plus petits. ${fr(15, 25)} = ${fr("5 x 3", "5 x 5")} = ${fr(3, 5)}</p>
+<h3>Comparer</h3><p><mark>On met au même dénominateur</mark>, puis on compare les numérateurs. ${fr(3, 7)} = ${fr(9, 21)}, donc ${fr(3, 7)} &gt; ${fr(4, 21)}</p>
+<p>Avec 1 : si a &lt; b, la fraction est plus petite que 1. Si a &gt; b, elle est plus grande que 1. Si a = b, elle vaut 1.</p>
+<h3>Par coeur</h3><p>${fr(1, 2)} = 0,5 &nbsp; ${fr(1, 4)} = 0,25 &nbsp; ${fr(3, 4)} = 0,75 &nbsp; ${fr(1, 5)} = 0,2 &nbsp; ${fr(1, 3)} &asymp; 0,33</p>
+<h3>Additionner, soustraire</h3><p><mark>Même dénominateur d'abord</mark>, puis on calcule avec les numérateurs. ${fr(3, 7)} + ${fr(5, 28)} = ${fr(12, 28)} + ${fr(5, 28)} = ${fr(17, 28)}</p>`;
+accueil();
+</script>
+</body>
+</html>
