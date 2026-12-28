@@ -15,7 +15,7 @@ import { openSaveStore } from './save-store.js';
 import { createGameSaves } from './game-saves.js';
 import { createTouchKeys, keyChoices } from './touch-keys.js';
 import { titleOf, baseName } from './titles.js';
-import { createMyDisks } from './my-disks.js';
+import { createMyDisks, originOf, SD_CARD } from './my-disks.js';
 import { createSdCards } from './sd-cards.js';
 import { createRecentMedia } from './recent-media.js';
 import { createMousePointer } from './mouse-pointer.js';
@@ -335,6 +335,21 @@ function start(toje, store) {
     userPaused = on;
     setPressed($('pause'), on);
     $('pause').textContent = on ? t('Reprendre') : t('Pause');
+    $('pause-bar').hidden = !on;
+  }
+
+  // Image suivante : met en pause, puis avance jusqu'à ce que le programme
+  // affiche une autre page vidéo (une trame s'il n'en change pas). Le son de ces
+  // trames n'est pas joué : elles sont calculées d'un coup.
+  function nextImage() {
+    if (loading.active()) return;
+    if (!userPaused) setUserPaused(true);
+    pollJoystick();
+    const frames = toje.stepImage();
+    for (let i = 0; i < frames; i++) loading.onFrame();
+    trackDrive();
+    stats.frames += frames;
+    present();
   }
 
   function tick(now) {
@@ -453,6 +468,8 @@ function start(toje, store) {
     const isDisk = format !== 'rom' && format !== 'sd';
     const swap = isDisk && (drive !== null || target !== 'boot');
     const entry = { name, bytes, fromLibrary, link, myDisk, label };
+    if (media.sd) await myDisks.keep(true);   // la carte remplacée garde ses dernières écritures
+    if (format === 'sd') await withSaves(entry);
     $('fetch-blocked').hidden = true;   // un autre média répond à la question
     noticeUntil = 0;
     // Une disquette « à moi » a déjà sa liste ; une page verrouillée n'a pas d'historique.
@@ -469,13 +486,13 @@ function start(toje, store) {
       toje.setMouse(prefs.get(`mouse.${baseName(name)}`, false));
       let ok = true;
       if (format === 'rom') toje.insertCartridge(bytes);
-      else if (format === 'sd') ok = toje.insertSdCard(bytes, name);
+      else if (format === 'sd') ok = toje.insertSdCard(entry.bytes, name);
       else toje.insertDisk(entry.bytes, name);
       media = { disks: [isDisk ? entry : null, null],
                 cart: format === 'rom' ? entry : null,
                 sd: format === 'sd' && ok ? entry : null };
-      status.textContent = ok ? label || titleOf(name) : t('carte SDDrive non activée');
-      if (ok) loading.booting(label || titleOf(name));
+      status.textContent = ok ? entry.label || titleOf(name) : t('carte SDDrive non activée');
+      if (ok) loading.booting(entry.label || titleOf(name));
       else loading.failed(status.textContent);
       if (fromLibrary) prefs.set('lastGame', name);
       if (!locked) $('game-disks').hidden = true;   // les disquettes du jeu d'avant
@@ -484,6 +501,18 @@ function start(toje, store) {
     menu.close();
     if (gesture) firstGesture();   // sans geste (adresse), l'invite au son reste affichée
     canvas.focus();
+  }
+
+  /** Une carte SDDrive reprend les sauvegardes déjà faites sur ce même original. */
+  async function withSaves(entry) {
+    if (entry.myDisk) {
+      const mine = await myDisks.load(entry.myDisk);
+      entry.origin = mine && mine.origin;
+      return;
+    }
+    entry.origin = originOf(entry.bytes);
+    const mine = await myDisks.cardFrom(entry.name, entry.origin);
+    if (mine) Object.assign(entry, { bytes: mine.bytes, myDisk: mine.id, label: mine.label });
   }
 
   // Ce qu'une partie sauvegardée retient des médias, et comment les remonter
@@ -496,7 +525,7 @@ function start(toje, store) {
         if (d) list.push({ kind: 'disk', drive, ...d, bytes: toje.diskBytes(drive) || d.bytes });
       });
       if (media.cart) list.push({ kind: 'cart', ...media.cart });
-      if (media.sd) list.push({ kind: 'sd', ...media.sd });
+      if (media.sd) list.push({ kind: 'sd', ...media.sd, bytes: toje.diskBytes(SD_CARD) || media.sd.bytes });
       return list;
     },
     /** Clé stable des réglages du jeu : le fichier démarré. */
@@ -518,6 +547,7 @@ function start(toje, store) {
       return `${location.origin}${location.pathname}?${query}`;
     },
     remount(list) {
+      myDisks.keep(true);
       loading.clear();
       toje.ejectAll();
       media = { disks: [null, null], cart: null, sd: null };
@@ -544,6 +574,7 @@ function start(toje, store) {
   const myDisks = createMyDisks({
     toje, store,
     drives: () => media.disks,
+    card: () => media.sd,
     busy: () => driveHeld !== 0,
     onStatus: text => { status.textContent = text; },
     onChange: () => renderMyDisks(),
@@ -560,7 +591,9 @@ function start(toje, store) {
       name.className = 'my-disk-name';
       name.textContent = d.label;
       const when = document.createElement('small');
-      when.textContent = (mountedIn >= 0 ? t('au lecteur {n} · ', { n: mountedIn + 1 }) : '')
+      const isCard = d.format === 'sd';
+      const inserted = isCard && media.sd && media.sd.myDisk === d.id;
+      when.textContent = (inserted ? t('carte insérée · ') : '') + (mountedIn >= 0 ? t('au lecteur {n} · ', { n: mountedIn + 1 }) : '')
         + new Date(d.updated).toLocaleString(locale, { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       name.append(when);
       const button = (text, title, action) => {
@@ -573,22 +606,22 @@ function start(toje, store) {
         return b;
       };
       row.append(name,
-        button(t('Insérer'), t('Suit « Disquette choisie » : redémarre dessus, ou entre dans le lecteur choisi'), async () => {
+        button(t('Insérer'), isCard ? t('Redémarre le TO8 sur cette carte SDDrive') : t('Suit « Disquette choisie » : redémarre dessus, ou entre dans le lecteur choisi'), async () => {
           const r = await myDisks.load(d.id);
           if (r) await mount(r.source, r.bytes, { myDisk: d.id, label: r.label });
         }),
-        button('⤓', t('Télécharger en .fd'), () => myDisks.download({ id: d.id })),
+        button('⤓', isCard ? t('Télécharger en .sd') : t('Télécharger en .fd'), () => myDisks.download({ id: d.id })),
         button('✎', t('Renommer'), async () => {
           const label = prompt(t('Nom de la disquette :'), d.label);
           if (!label || !label.trim()) return;
           await myDisks.rename(d.id, label.trim());
-          for (const m of media.disks) if (m && m.myDisk === d.id) m.label = label.trim();
+          for (const m of [...media.disks, media.sd]) if (m && m.myDisk === d.id) m.label = label.trim();
           showMedia();
         }),
         button('×', t('Supprimer'), async () => {
           if (!confirm(t('Supprimer « {label} » de ce navigateur ?', { label: d.label }))) return;
           // Restée au lecteur, elle n'est plus rangée nulle part : on la protège.
-          for (const m of media.disks) if (m && m.myDisk === d.id) m.myDisk = null;
+          for (const m of [...media.disks, media.sd]) if (m && m.myDisk === d.id) m.myDisk = null;
           myDisks.apply();
           await myDisks.remove(d.id);
           showMedia();
@@ -718,6 +751,8 @@ function start(toje, store) {
   $('reset').addEventListener('click', () => { toje.reset(); menu.close(); canvas.focus(); });
 
   $('pause').addEventListener('click', () => { setUserPaused(!userPaused); canvas.focus(); });
+  $('pause-resume').addEventListener('click', () => { setUserPaused(false); canvas.focus(); });
+  $('next-image').addEventListener('click', () => { nextImage(); canvas.focus(); });
   $('capture').addEventListener('click', () => saveScreenshot(screen.source, aspect, gameMedia.title()));
 
   // Un lien qui lance ce jeu (bibliothèque ou autre site), à partager.
@@ -1062,7 +1097,12 @@ function start(toje, store) {
       e.preventDefault();
       return;
     }
-    if (e.code === 'Pause') { if (down) setUserPaused(!userPaused); e.preventDefault(); return; }
+    if (e.code === 'Pause' || e.code === 'F6') {
+      if (down && !e.repeat) setUserPaused(!userPaused);
+      e.preventDefault();
+      return;
+    }
+    if (e.code === 'F10') { if (down) nextImage(); e.preventDefault(); return; }   // maintenue : les images défilent
     if (e.repeat) { e.preventDefault(); return; }    // le 6804 répète lui-même
     noteInput();
     if (remapPress(source, source, down) || joystickKey(source, down) || pressNamedKey(e.code, down)) e.preventDefault();

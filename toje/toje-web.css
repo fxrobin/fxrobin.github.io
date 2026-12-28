@@ -539,6 +539,19 @@ button, label { touch-action: manipulation; }
   border-radius: 4px;
 }
 .overlay-resume[hidden] { display: none; }
+
+/* En pause : reprendre, ou avancer image par image, sans rouvrir le menu. */
+.pause-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+  white-space: nowrap;
+}
+.pause-bar[hidden] { display: none; }
 .overlay-resume p { margin: 0; font-size: 20px; }
 .overlay-resume small { color: #9FBF9F; }
 .overlay-resume .row { margin: 4px 0 0; justify-content: center; }

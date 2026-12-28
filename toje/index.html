@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="toje-web.css?v=0c4f3b6">
+  <link rel="stylesheet" href="toje-web.css?v=ce5b46d">
   <!--
     Langue (i18n.js) : une page anglaise reste masquée jusqu'à la traduction de
     son balisage, au tout début de toje-web.js, pour ne pas montrer le français
@@ -130,6 +130,11 @@
         <div id="media-banner" class="media-banner" hidden role="status"></div>
         <!-- Média d'un autre site qui refuse la lecture depuis la page (pas de CORS) :
              le visiteur le télécharge lui-même, puis l'ouvre ici (locked-game.js). -->
+        <div id="pause-bar" class="pause-bar" hidden>
+          <button id="pause-resume" class="keycap small" title="Reprendre la partie (F6)">Reprendre</button>
+          <button id="next-image" class="keycap small"
+                  title="Avance jusqu’à la prochaine image du programme (F10)">Image suivante</button>
+        </div>
         <div id="fetch-blocked" class="overlay-resume" hidden role="dialog" aria-label="Média à ouvrir à la main">
           <p><b id="fetch-blocked-host"></b> ne laisse pas la page lire <b id="fetch-blocked-name"></b>.</p>
           <small>Télécharge-le, puis ouvre le fichier téléchargé : le jeu démarre aussitôt.</small>
@@ -182,7 +187,7 @@
           Ouvrir un fichier…
         </label>
         <button id="fullscreen" class="keycap">Plein écran</button>
-        <button id="pause" class="keycap" aria-pressed="false" title="Pause (touche Pause du clavier)">Pause</button>
+        <button id="pause" class="keycap" aria-pressed="false" title="Pause (F6, ou touche Pause du clavier)">Pause</button>
         <button id="capture" class="keycap" title="Enregistre une image de l’écran">Capture</button>
         <button id="reset" class="keycap amber">Reset</button>
       </div>
@@ -321,7 +326,8 @@
           <h3 class="menu-title">Mes disquettes</h3>
           <p class="menu-note" data-i18n-html>Gardées dans ce navigateur et inscriptibles. Les originaux restent protégés et
             intacts : pour sauvegarder, faire une <b>copie de travail</b> une fois le jeu lancé (elle prend sa place
-            sans redémarrer), ou glisser une disquette vierge au lecteur 2.</p>
+            sans redémarrer), ou glisser une disquette vierge au lecteur 2.
+            Une carte SDDrive où le jeu sauvegarde vient s'y ranger d'elle-même, et ses sauvegardes reviennent quand on rouvre le même <code>.sd</code>.</p>
           <div class="game-actions">
             <button id="disk-new" class="keycap small"
                     title="Disquette formatée, au lecteur choisi (sinon au lecteur 2 si le 1 est occupé)">Nouvelle disquette vierge</button>
@@ -381,42 +387,42 @@
   <script type="importmap">
     {
       "imports": {
-        "./touch-pad.js": "./touch-pad.js?v=0c4f3b6",
-        "./to8-keyboard.js": "./to8-keyboard.js?v=0c4f3b6",
-        "./keyboard-zoom.js": "./keyboard-zoom.js?v=0c4f3b6",
-        "./menu.js": "./menu.js?v=0c4f3b6",
-        "./build-info.js": "./build-info.js?v=0c4f3b6",
-        "./library.js": "./library.js?v=0c4f3b6",
-        "./locked-game.js": "./locked-game.js?v=0c4f3b6",
-        "./zip-reader.js": "./zip-reader.js?v=0c4f3b6",
-        "./seven-zip.js": "./seven-zip.js?v=0c4f3b6",
-        "./split-archive.js": "./split-archive.js?v=0c4f3b6",
-        "./lzma.js": "./lzma.js?v=0c4f3b6",
-        "./crt-screen.js": "./crt-screen.js?v=0c4f3b6",
-        "./save-store.js": "./save-store.js?v=0c4f3b6",
-        "./game-saves.js": "./game-saves.js?v=0c4f3b6",
-        "./touch-keys.js": "./touch-keys.js?v=0c4f3b6",
-        "./titles.js": "./titles.js?v=0c4f3b6",
-        "./my-disks.js": "./my-disks.js?v=0c4f3b6",
-        "./sd-cards.js": "./sd-cards.js?v=0c4f3b6",
-        "./recent-media.js": "./recent-media.js?v=0c4f3b6",
-        "./mouse-pointer.js": "./mouse-pointer.js?v=0c4f3b6",
-        "./phone-keyboard.js": "./phone-keyboard.js?v=0c4f3b6",
-        "./screenshot.js": "./screenshot.js?v=0c4f3b6",
-        "./mt32-extension.js": "./mt32-extension.js?v=0c4f3b6",
-        "./screen-scaler.js": "./screen-scaler.js?v=0c4f3b6",
-        "./pixel-shader.js": "./pixel-shader.js?v=0c4f3b6",
-        "./input-bindings.js": "./input-bindings.js?v=0c4f3b6",
-        "./gamepads.js": "./gamepads.js?v=0c4f3b6",
-        "./bindings-panel.js": "./bindings-panel.js?v=0c4f3b6",
-        "./volume-control.js": "./volume-control.js?v=0c4f3b6",
-        "./media-loading.js": "./media-loading.js?v=0c4f3b6",
-        "./i18n.js": "./i18n.js?v=0c4f3b6",
-        "./i18n-en.js": "./i18n-en.js?v=0c4f3b6"
+        "./touch-pad.js": "./touch-pad.js?v=ce5b46d",
+        "./to8-keyboard.js": "./to8-keyboard.js?v=ce5b46d",
+        "./keyboard-zoom.js": "./keyboard-zoom.js?v=ce5b46d",
+        "./menu.js": "./menu.js?v=ce5b46d",
+        "./build-info.js": "./build-info.js?v=ce5b46d",
+        "./library.js": "./library.js?v=ce5b46d",
+        "./locked-game.js": "./locked-game.js?v=ce5b46d",
+        "./zip-reader.js": "./zip-reader.js?v=ce5b46d",
+        "./seven-zip.js": "./seven-zip.js?v=ce5b46d",
+        "./split-archive.js": "./split-archive.js?v=ce5b46d",
+        "./lzma.js": "./lzma.js?v=ce5b46d",
+        "./crt-screen.js": "./crt-screen.js?v=ce5b46d",
+        "./save-store.js": "./save-store.js?v=ce5b46d",
+        "./game-saves.js": "./game-saves.js?v=ce5b46d",
+        "./touch-keys.js": "./touch-keys.js?v=ce5b46d",
+        "./titles.js": "./titles.js?v=ce5b46d",
+        "./my-disks.js": "./my-disks.js?v=ce5b46d",
+        "./sd-cards.js": "./sd-cards.js?v=ce5b46d",
+        "./recent-media.js": "./recent-media.js?v=ce5b46d",
+        "./mouse-pointer.js": "./mouse-pointer.js?v=ce5b46d",
+        "./phone-keyboard.js": "./phone-keyboard.js?v=ce5b46d",
+        "./screenshot.js": "./screenshot.js?v=ce5b46d",
+        "./mt32-extension.js": "./mt32-extension.js?v=ce5b46d",
+        "./screen-scaler.js": "./screen-scaler.js?v=ce5b46d",
+        "./pixel-shader.js": "./pixel-shader.js?v=ce5b46d",
+        "./input-bindings.js": "./input-bindings.js?v=ce5b46d",
+        "./gamepads.js": "./gamepads.js?v=ce5b46d",
+        "./bindings-panel.js": "./bindings-panel.js?v=ce5b46d",
+        "./volume-control.js": "./volume-control.js?v=ce5b46d",
+        "./media-loading.js": "./media-loading.js?v=ce5b46d",
+        "./i18n.js": "./i18n.js?v=ce5b46d",
+        "./i18n-en.js": "./i18n-en.js?v=ce5b46d"
       }
     }
   </script>
-  <script src="classes.wasm-runtime.js?v=0c4f3b6"></script>
-  <script type="module" src="toje-web.js?v=0c4f3b6"></script>
+  <script src="classes.wasm-runtime.js?v=ce5b46d"></script>
+  <script type="module" src="toje-web.js?v=ce5b46d"></script>
 </body>
 </html>
