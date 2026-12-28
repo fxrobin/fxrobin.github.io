@@ -20,10 +20,10 @@ export function formatOf(name) {
 /**
  * Remplit `list` avec la bibliothèque et branche les filtres `chips`
  * (boutons data-format = all | fd | sd | rom) et le champ `search`. `version`
- * invalide le cache d'un déploiement à l'autre ; `onStatus` rend compte du
- * téléchargement. Rend { files, load(fichier) } — vide si la liste manque.
+ * invalide le cache d'un déploiement à l'autre ; `onLoading(titre)` et
+ * `onFailed(texte)` rendent compte du téléchargement. Rend { files, load(fichier) } — vide si la liste manque.
  */
-export async function createLibrary(list, chips, search, version, mount, onStatus) {
+export async function createLibrary(list, chips, search, version, mount, { onLoading, onFailed }) {
   let files = [];
   try {
     const response = await fetch(`fixtures/index.txt?v=${version}`);
@@ -62,14 +62,14 @@ export async function createLibrary(list, chips, search, version, mount, onStatu
   }
 
   async function load(file) {
-    onStatus(t('chargement de {title}…', { title: titleOf(file) }));
+    onLoading(titleOf(file));
     try {
       const response = await fetch(`fixtures/${encodeURIComponent(file)}?v=${version}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       await mount(file, new Int8Array(await response.arrayBuffer()), { fromLibrary: true });
       return true;
     } catch (e) {
-      onStatus(t('échec : {file}', { file }));
+      onFailed(t('échec : {file}', { file }));
       console.error(e);
       return false;
     }

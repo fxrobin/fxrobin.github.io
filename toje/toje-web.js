@@ -16,16 +16,18 @@ import { createGameSaves } from './game-saves.js';
 import { createTouchKeys, keyChoices } from './touch-keys.js';
 import { titleOf, baseName } from './titles.js';
 import { createMyDisks } from './my-disks.js';
+import { createSdCards } from './sd-cards.js';
 import { createRecentMedia } from './recent-media.js';
 import { createMousePointer } from './mouse-pointer.js';
 import { createPhoneKeyboard } from './phone-keyboard.js';
 import { saveScreenshot } from './screenshot.js';
 import { createScreenScaler } from './screen-scaler.js';
-import { createBindings } from './input-bindings.js';
+import { createBindings, keyboardPlays } from './input-bindings.js';
 import { connectedPads, padName, readPad } from './gamepads.js';
 import { createBindingsPanel } from './bindings-panel.js';
 import { createVolumeControl } from './volume-control.js';
 import { createMt32Extension } from './mt32-extension.js';
+import { createMediaLoading } from './media-loading.js';
 import { t, locale, lang, setLang, translateDom } from './i18n.js';
 import { lockedGame, mediaAt, openFiles, scopedStore, fetchMedia, renderGameDisks, isDisk, relaysOf, siteRelays, PUBLIC_RELAYS } from './locked-game.js';
 
@@ -50,6 +52,12 @@ const canvas = $('screen');
 const status = $('status');
 // Page verrouillée sur un jeu (?media=…), cf. locked-game.js ; sinon null.
 const locked = lockedGame(location.search, location.href);
+// Chargement d'un média : l'écran le dit et le TO8 attend (media-loading.js).
+const loading = createMediaLoading({
+  overlay: $('media-loading'), title: $('media-loading-title'),
+  size: $('media-loading-size'), banner: $('media-banner'),
+});
+if (locked) loading.start(locked.title);   // dès l'ouverture, avant même l'émulateur
 const coarsePointer = matchMedia('(pointer: coarse)').matches;
 // Phone header (toje-web.css, same media list): the port 1 button shows both halves.
 const PHONE_HEADER = '(pointer: coarse) and (max-width: 560px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)';
@@ -77,6 +85,7 @@ async function loadEmulator() {
     status.textContent = noGc
       ? t('navigateur sans WebAssembly GC (Chrome 119+, Firefox 120+, Safari 18.2+)')
       : t('échec du chargement : {error}', { error: e.message || e });
+    if (locked) loading.failed(status.textContent);
     console.error(e);
     return null;
   }
@@ -181,6 +190,7 @@ function start(toje, store) {
   function step(withSound = true) {
     toje.runFrame();
     trackDrive();
+    loading.onFrame();
     if (withSound && audioRunning()) queueAudio(toje.audio());
     framesThisSecond++;
     stats.frames++;
@@ -301,11 +311,12 @@ function start(toje, store) {
   // ── Pause ──────────────────────────────────────────────────────────────
   // À la demande (bouton, touche Pause), onglet caché, ou tiroir des options
   // ouvert au téléphone : on choisit un jeu, la partie ne file pas pendant ce
-  // temps. Le son est suspendu avec la machine.
+  // temps. Pendant le chargement d'un média aussi : le menu du TO8, déjà affiché,
+  // répondrait « No Disk ». Le son est suspendu avec la machine.
   let userPaused = false;
   let pausedShown = false;
   function isPaused() {
-    return userPaused || document.hidden || document.body.classList.contains('menu-open');
+    return userPaused || loading.active() || document.hidden || document.body.classList.contains('menu-open');
   }
   function syncPause(now) {
     const paused = isPaused();
@@ -317,7 +328,7 @@ function start(toje, store) {
     }
     wallDue = 0;
     wallLast = now;
-    if (paused) status.textContent = 'pause';
+    if (paused && !loading.active()) status.textContent = 'pause';
     return paused;
   }
   function setUserPaused(on) {
@@ -344,6 +355,15 @@ function start(toje, store) {
     } finally {
       requestAnimationFrame(tick);
     }
+  }
+
+  // Toute touche du TO8 passe par ici. Un média se charge : rien n'est enfoncé
+  // (la machine en pause garderait la touche pour la suite), un relâché passe.
+  function pressKey(code, down) {
+    if (!(down && loading.active())) toje.pressKey(code, down);
+  }
+  function pressNamedKey(name, down) {
+    return down && loading.active() ? true : toje.key(name, down);
   }
 
   // Le navigateur n'ouvre le son qu'après un geste : n'importe lequel suffit.
@@ -428,7 +448,7 @@ function start(toje, store) {
 
   // myDisk / label : une disquette de « Mes disquettes » (my-disks.js), la seule
   // inscriptible ; un original reste languette posée.
-  async function mount(name, bytes, { fromLibrary = false, link = null, myDisk = null, label = null, drive = null, gesture = true } = {}) {
+  async function mount(name, bytes, { fromLibrary = false, link = null, myDisk = null, label = null, drive = null, gesture = true, announce = true } = {}) {
     const format = formatOf(name) || 'fd';
     const isDisk = format !== 'rom' && format !== 'sd';
     const swap = isDisk && (drive !== null || target !== 'boot');
@@ -442,6 +462,7 @@ function start(toje, store) {
       toje.swapDisk(drive, entry.bytes, name);
       media.disks[drive] = entry;
       status.textContent = t('{label} → lecteur {n}', { label: label || titleOf(name), n: drive + 1 });
+      if (announce) loading.inserted(status.textContent);
       setTarget('boot');
     } else {
       // Souris retenue pour ce jeu : branchée avant le démarrage, le moniteur la détecte.
@@ -454,6 +475,8 @@ function start(toje, store) {
                 cart: format === 'rom' ? entry : null,
                 sd: format === 'sd' && ok ? entry : null };
       status.textContent = ok ? label || titleOf(name) : t('carte SDDrive non activée');
+      if (ok) loading.booting(label || titleOf(name));
+      else loading.failed(status.textContent);
       if (fromLibrary) prefs.set('lastGame', name);
       if (!locked) $('game-disks').hidden = true;   // les disquettes du jeu d'avant
     }
@@ -495,6 +518,7 @@ function start(toje, store) {
       return `${location.origin}${location.pathname}?${query}`;
     },
     remount(list) {
+      loading.clear();
       toje.ejectAll();
       media = { disks: [null, null], cart: null, sd: null };
       for (const m of list.filter(m => m.kind === 'sd')) { toje.restoreSdCard(m.bytes, m.name); media.sd = m; }
@@ -510,7 +534,7 @@ function start(toje, store) {
   // Touches du TO8 à côté de A et B, réglées pour chaque jeu.
   const choices = keyChoices(toje);
   const touchKeys = createTouchKeys($('touch-keys'), $('touch-keys-settings'), choices,
-    (code, down) => toje.pressKey(code, down), prefs, noteInput);
+    pressKey, prefs, noteInput);
 
   // Touches de jeu et redirections vers le TO8, au clavier comme à la manette.
   const bindings = createBindings(prefs);
@@ -574,6 +598,13 @@ function start(toje, store) {
     $('my-disks-empty').hidden = disks.length > 0;
   }
 
+  // Fabrique de cartes SDDrive (.sdi), listes gardées dans le navigateur.
+  if (!locked) {
+    createSdCards({ toje, store, list: $('sd-cards'), create: $('sd-card-new'), input: $('sd-card-input'),
+      onStatus: text => { noticeUntil = performance.now() + NOTICE_MS; status.textContent = text; },
+      onFailed: notice });
+  }
+
   async function renderRecent() {
     if (!recentMedia) return;
     const entries = await recentMedia.list();
@@ -623,6 +654,7 @@ function start(toje, store) {
   async function openAll(files) {
     if (files.length === 0) return;
     try {
+      await startLoading(titleOf(files[0].name));
       const read = [...files].map(async f => ({ name: f.name, bytes: new Int8Array(await f.arrayBuffer()) }));
       await launch(await openFiles(await Promise.all(read)));
     } catch (e) { loadFailed(e); }
@@ -649,11 +681,12 @@ function start(toje, store) {
   const menu = createMenu($('menu-toggle'), $('menu'), $('menu-backdrop'), $('menu-close'));
   // Jeu verrouillé : ni bibliothèque ni fichier à ouvrir, seulement ses médias.
   const library = locked ? null : createLibrary($('library'), [...document.querySelectorAll('.lib-chips .chip')],
-    $('lib-search'), BUILD.commit, mount, text => { status.textContent = text; });
+    $('lib-search'), BUILD.commit, mount,
+    { onLoading: startLoading, onFailed: notice });
   if (locked) {
     showLockedTitle();
     $('brand-sub').classList.add('game-name');   // shown beside the logo on phones too
-    for (const id of ['open-file', 'open-url', 'library-box', 'help']) $(id).hidden = true;
+    for (const id of ['open-file', 'open-url', 'library-box', 'help', 'sd-cards-box']) $(id).hidden = true;
   }
 
   function showLockedTitle() {
@@ -812,7 +845,7 @@ function start(toje, store) {
   function setKeyboard(on) {
     if (on && !keyboard) {
       const zoom = createKeyboardZoom($('keyboard'), prefs.get('kbZoom', 1), z => prefs.set('kbZoom', z));
-      keyboard = buildKeyboard(zoom.inner, toje, (sc, down) => { noteInput(); toje.pressKey(sc, down); });
+      keyboard = buildKeyboard(zoom.inner, toje, (sc, down) => { noteInput(); pressKey(sc, down); });
       requestAnimationFrame(zoom.refresh);   // une fois les touches mesurables
       capsShown = null;
     }
@@ -835,8 +868,8 @@ function start(toje, store) {
   $('phone-kb').hidden = !coarsePointer;
   const phoneKeyboard = createPhoneKeyboard({
     toje, input: $('phone-kb-input'), button: $('phone-kb'),
-    press: (code, down) => toje.pressKey(code, down),
-    key: (name, down) => toje.key(name, down),
+    press: pressKey,
+    key: pressNamedKey,
     onInput: () => { firstGesture(); noteInput(); },
   });
   stats.phoneTyped = () => phoneKeyboard.typed();
@@ -957,12 +990,16 @@ function start(toje, store) {
   // bindings-panel.js les fait régler. Ordre de lecture d'une touche du PC :
   // case du panneau en attente, touche du TO8 redirigée pour ce jeu, touche de
   // jeu (si « Clavier = manette »), enfin la touche TO8 à la même position.
-  let keyboardJoystick = true;
+  let keyboardJoystick;
   const keyJoy = { dirs: 0, a: false, b: false };
-  $('joy-mode').addEventListener('click', e => {
-    keyboardJoystick = !keyboardJoystick;
-    setPressed(e.currentTarget, keyboardJoystick);
+  function setKeyboardJoystick(on) {
+    keyboardJoystick = on;
+    setPressed($('joy-mode'), on);
     keyJoy.dirs = 0; keyJoy.a = false; keyJoy.b = false;
+  }
+  setKeyboardJoystick(keyboardPlays(location.search));
+  $('joy-mode').addEventListener('click', () => {
+    setKeyboardJoystick(!keyboardJoystick);
     canvas.focus();
   });
 
@@ -993,7 +1030,7 @@ function start(toje, store) {
     const code = bindings.remapOf(source);
     if (code === null) return false;
     remapHeld.set(held, code);
-    toje.pressKey(code, true);
+    pressKey(code, true);
     stats.lastRemap = { code, down: true };
     return true;
   }
@@ -1028,7 +1065,7 @@ function start(toje, store) {
     if (e.code === 'Pause') { if (down) setUserPaused(!userPaused); e.preventDefault(); return; }
     if (e.repeat) { e.preventDefault(); return; }    // le 6804 répète lui-même
     noteInput();
-    if (remapPress(source, source, down) || joystickKey(source, down) || toje.key(e.code, down)) e.preventDefault();
+    if (remapPress(source, source, down) || joystickKey(source, down) || pressNamedKey(e.code, down)) e.preventDefault();
   }
   window.addEventListener('keydown', e => onKey(e, true));
   window.addEventListener('keyup', e => onKey(e, false));
@@ -1147,7 +1184,7 @@ function start(toje, store) {
     const last = prefs.get('lastGame', null);
     if (last && files.includes(last)) offerRelaunch(last, load);
   })();
-  status.textContent = t('prêt');
+  if (!loading.active()) status.textContent = t('prêt');
   canvas.focus();
   requestAnimationFrame(tick);
 
@@ -1170,18 +1207,28 @@ function start(toje, store) {
     console.error(e);
   }
 
-  /** Message à lire : la vitesse, réécrite chaque seconde, l'attend. */
+  /** Échec à lire, sur l'écran et en tête : la vitesse, réécrite chaque seconde, l'attend. */
   function notice(text) {
+    loading.failed(text);
     status.textContent = text;
     noticeUntil = performance.now() + NOTICE_MS;
   }
 
+  /** Dit qu'un média arrive, là où le joueur regarde : l'écran du TO8. */
+  function startLoading(title) {
+    status.textContent = t('chargement de {title}…', { title });
+    menu.close();
+    frame.scrollIntoView({ block: 'nearest' });
+    return loading.start(title);
+  }
+
   /** Médias d'un jeu { title, media }, en direct ou par un relais. */
   async function download(game) {
-    status.textContent = t('chargement de {title}…', { title: game.title });
+    startLoading(game.title);
     return fetchMedia(game, media => askForBlockedMedia(media, game.title),
       [...relaysOf(location.search), ...await siteRelays(location.href), ...PUBLIC_RELAYS],
-      (m, via) => { console.info(`${m.name} : servi par le relais ${via}`); });
+      (m, via) => { console.info(`${m.name} : servi par le relais ${via}`); },
+      loading.progress);
   }
 
   // Le premier média démarre (ou suit « Disquette choisie »), une deuxième
@@ -1192,7 +1239,7 @@ function start(toje, store) {
     await mount(first.name, first.bytes, { ...options, label: first.label });
     const second = rest.find(e => isDisk(e.name));
     if (boots && isDisk(first.name) && second) {
-      await mount(second.name, second.bytes, { ...options, label: second.label, drive: 1 });
+      await mount(second.name, second.bytes, { ...options, label: second.label, drive: 1, announce: false });
     }
     renderGameDisks($('game-disks'), entries,
       (e, drive) => mount(e.name, e.bytes, { link: options.link, label: e.label, drive }));
@@ -1208,6 +1255,7 @@ function start(toje, store) {
     $('fetch-blocked-link').href = media.url;
     status.textContent = t('{name} : à télécharger puis ouvrir', { name: media.name });
     startHint.hidden = true;
+    loading.askUser();
     box.hidden = false;
     $('fetch-blocked-cancel').hidden = Boolean(locked);   // rien d'autre à jouer
     menu.close();
@@ -1222,7 +1270,7 @@ function start(toje, store) {
         if (!file) return;
         box.hidden = true;
         startHint.hidden = !locked;
-        status.textContent = t('chargement de {title}…', { title });
+        await startLoading(title);
         resolve({ name: file.name, bytes: new Int8Array(await file.arrayBuffer()) });
       };
     });

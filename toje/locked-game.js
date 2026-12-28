@@ -15,7 +15,8 @@
 //   /toje/?media=https://exemple.org/jeux/mon-jeu.zip
 //
 // Une pièce jointe de forum (…/download/file.php?id=208) convient aussi : son vrai
-// nom, absent de l'adresse, est donné par le relais. L'archive (.zip, .7z) est
+// nom, absent de l'adresse, est donné par le relais ; de même une page de partage
+// grosfichiers.com. L'archive (.zip, .7z) est
 // ouverte dans la page ; ses disquettes, cartes et cartouches
 // prennent sa place dans la liste, dans l'ordre naturel de leurs noms (disk1,
 // disk2…). Le site qui l'héberge doit autoriser la lecture depuis une autre
@@ -51,6 +52,9 @@ export function directUrl(url) {
   return m ? `https://raw.githubusercontent.com/${m[1]}/${m[2]}` : url;
 }
 
+/** Page de partage GrosFichiers : le relais en suit le lien de téléchargement. */
+const SHARE_PAGE = /^https?:\/\/(www\.)?grosfichiers\.com\/([a-z]{2}\/)?[A-Za-z0-9]+_[A-Za-z0-9]+\/?$/;
+
 /**
  * Le média d'une adresse, { url, name }, ou null si elle n'en désigne pas un.
  * `unnamed` : un téléchargement (file.php?id=208) dont l'adresse ne dit pas le
@@ -62,7 +66,8 @@ export function mediaAt(value, base = undefined) {
   if (!/^https?:$/.test(url.protocol)) return null;
   const name = fileName(url.href);
   if (kindOf(name)) return { url: directUrl(url.href), name };
-  return /\.php$/i.test(url.pathname) || url.search ? { url: url.href, name: name || url.host, unnamed: true } : null;
+  const unnamed = /\.php$/i.test(url.pathname) || url.search || SHARE_PAGE.test(url.href);
+  return unnamed ? { url: url.href, name: name || url.host, unnamed: true } : null;
 }
 
 /**
@@ -160,11 +165,31 @@ function plausible(name, bytes) {
   return !/^\s*(<!doctype|<html|<\?xml|\{)/i.test(head);
 }
 
-async function fetchBytes(url) {
+/** Corps d'une réponse ; `onProgress(octets reçus)` au fil de l'arrivée. */
+async function bodyOf(response, onProgress) {
+  if (!onProgress || !response.body) return new Int8Array(await response.arrayBuffer());
+  const chunks = [];
+  let received = 0;
+  const reader = response.body.getReader();
+  for (let part = await reader.read(); !part.done; part = await reader.read()) {
+    chunks.push(part.value);
+    received += part.value.length;
+    onProgress(received);
+  }
+  const bytes = new Int8Array(received);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.length;
+  }
+  return bytes;
+}
+
+async function fetchBytes(url, onProgress) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const name = response.headers.get('X-Media-Name');   // notre relais (cloudflare-worker.js)
-  return { bytes: new Int8Array(await response.arrayBuffer()), name: name && decodeURIComponent(name) };
+  return { bytes: await bodyOf(response, onProgress), name: name && decodeURIComponent(name) };
 }
 
 /**
@@ -172,13 +197,13 @@ async function fetchBytes(url) {
  * page (rend aussi `via`, l'hôte du relais), sinon BlockedMedia. `name` est le
  * nom du fichier s'il a été donné par la réponse, sinon celui de l'adresse.
  */
-async function download(m, relays) {
+async function download(m, relays, onProgress) {
   const other = typeof location !== 'undefined' && new URL(m.url).origin !== location.origin;
   // Une pièce jointe de forum va droit au relais : lui seul en dit le nom, et un
   // essai direct, toujours refusé, compterait dans la limite de requêtes du forum.
   if (!(other && m.unnamed)) {
     try {
-      return { name: m.name, bytes: (await fetchBytes(m.url)).bytes, via: null };
+      return { name: m.name, bytes: (await fetchBytes(m.url, onProgress)).bytes, via: null };
     } catch (e) {
       // fetch ne distingue pas réseau coupé et refus CORS : le navigateur cache
       // la cause. Un statut HTTP, lui, est une vraie réponse du site.
@@ -189,7 +214,7 @@ async function download(m, relays) {
     const url = relay(m.url);
     const host = new URL(url).host;
     try {
-      const { bytes, name } = await fetchBytes(url);
+      const { bytes, name } = await fetchBytes(url, onProgress);
       if (plausible(m.name, bytes)) return { name: (m.unnamed && name) || m.name, bytes, via: host };
       const head = new TextDecoder().decode(new Uint8Array(bytes.buffer, bytes.byteOffset, Math.min(120, bytes.length)));
       console.warn(`relais ${host} : réponse qui n'est pas ${m.name} (${bytes.length} octets) : ${head}`);
@@ -261,12 +286,13 @@ function oneFormatPerGame(files) {
  * refuse de servir à la page (lien de release GitHub, site perso sans CORS) :
  * il rend { name, bytes } du fichier que le visiteur a téléchargé lui-même.
  * Avant cela, `relays` (relais CORS, cf. PUBLIC_RELAYS) sont essayés ;
- * `onRelay(media, hôte)` dit lequel a servi.
+ * `onRelay(media, hôte)` dit lequel a servi ;
+ * `onProgress(octets)` suit le fichier en cours de téléchargement.
  */
-export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, onRelay = null) {
+export async function fetchMedia(game, askUser = null, relays = PUBLIC_RELAYS, onRelay = null, onProgress = null) {
   const one = async m => {
     try {
-      const file = await download(m, relays);
+      const file = await download(m, relays, onProgress);
       if (file.via && onRelay) onRelay(m, file.via);
       return file;
     } catch (e) {

@@ -9,7 +9,7 @@
 // Filtré par Maven (src/main/webapp-filtered) pour porter le commit : pas de
 // gabarit JavaScript à dollar-accolade ici, il serait réécrit.
 
-const VERSION = 'd61d6e1';
+const VERSION = '0c4f3b6';
 const CACHE = 'toje';
 const MEDIA = /\.(fd|sap|sd|rom|(zip|7z)(\.\d{3})?)$/i;
 
@@ -38,11 +38,16 @@ self.addEventListener('message', event => {
 // La requête ne compte pas pour retrouver la page (?jeu=…, ?media=…), mais elle
 // distingue deux médias passés par un même relais (?url=…) : l'ignorer rendrait
 // le jeu d'un autre quand le relais ne répond pas.
-async function networkFirst(request) {
+// La mise en cache se fait en parallèle : l'attendre retiendrait la réponse
+// jusqu'au dernier octet, et la page ne verrait pas le média arriver.
+async function networkFirst(event) {
+  const { request } = event;
   const cache = await caches.open(CACHE);
   try {
     const response = await fetch(request);
-    if (response.ok && response.type !== 'opaque') await cache.put(request, response.clone());
+    if (response.ok && response.type !== 'opaque') {
+      event.waitUntil(cache.put(request, response.clone()).catch(e => console.warn('hors ligne :', e)));
+    }
     return response;
   } catch (e) {
     const cached = await cache.match(request, { ignoreSearch: request.mode === 'navigate' });
@@ -70,12 +75,12 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) {
     // Média relayé (…/?url=…/jeu.zip, ou …/file.php?id=208) : seul un relais reçoit `url`.
     if (MEDIA.test(url.pathname) || url.searchParams.has('url') || url.searchParams.has('quest')) {
-      event.respondWith(networkFirst(request));
+      event.respondWith(networkFirst(event));
     }
     return;
   }
   // Sans ?v= (la page, les médias d'un jeu verrouillé pris sur le site) :
   // l'adresse peut changer de contenu, le réseau d'abord.
   const versioned = url.searchParams.has('v');
-  event.respondWith(request.mode === 'navigate' || !versioned ? networkFirst(request) : cacheFirst(request));
+  event.respondWith(request.mode === 'navigate' || !versioned ? networkFirst(event) : cacheFirst(request));
 });

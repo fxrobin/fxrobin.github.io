@@ -33,6 +33,16 @@ const DEFAULT_JOY = {
   b: ['key:AltLeft', 'key:AltRight', 'pad:1', 'pad:3'],
 };
 
+/**
+ * « Clavier = manette » à l'ouverture : allumé, sauf si l'adresse de la page le
+ * coupe (`?clavier-manette=non` ; 0, no et off conviennent aussi) — un logiciel
+ * qui se joue au clavier reçoit ainsi les flèches et Espace sans réglage.
+ */
+export function keyboardPlays(search) {
+  const asked = new URLSearchParams(search).get('clavier-manette');
+  return !['non', 'no', 'off', '0'].includes((asked || '').toLowerCase());
+}
+
 export const MAX_REMAPS = 8;
 
 const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'Select', 'Start', 'L3', 'R3',

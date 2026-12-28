@@ -56,6 +56,11 @@ button, label { touch-action: manipulation; }
 .logo { font-size: 20px; letter-spacing: .12em; }
 .logo b { color: var(--green); }
 .sub { color: var(--ink-dim); }
+/* Le lien sous le sous-titre : l'en-tête n'a plus de largeur à donner. */
+.site { display: flex; flex-direction: column; align-items: flex-start; }
+.site-link { color: var(--green); white-space: nowrap; text-underline-offset: 2px; }
+.site-link:hover { color: var(--ink); }
+.site-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
 .build { color: var(--ink-dim); font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; }
 .status { margin-left: auto; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
 
@@ -537,6 +542,55 @@ button, label { touch-action: manipulation; }
 .overlay-resume p { margin: 0; font-size: 20px; }
 .overlay-resume small { color: #9FBF9F; }
 .overlay-resume .row { margin: 4px 0 0; justify-content: center; }
+
+/* ── Média en cours de chargement, puis chargé (media-loading.js) ── */
+.media-loading {
+  position: absolute;
+  inset: 0;                      /* le cadre entier : l'invite au son, dessous, ne dépasse pas */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  text-align: center;
+  color: #E8F5E8;
+  background: #08080C;           /* opaque : le menu du TO8, dessous, n'est pas prêt */
+  border: 2px solid #F2C230;
+  border-radius: 4px;
+}
+.media-loading[hidden], .media-banner[hidden] { display: none; }
+.media-loading p { margin: 0; font-size: 24px; font-weight: 700; color: #F2C230; }
+.media-loading b { font-size: 20px; overflow-wrap: anywhere; }
+.media-loading small { min-height: 1.2em; color: #9FBF9F; }
+.media-loading-bar { width: min(60%, 240px); height: 6px; overflow: hidden; border-radius: 3px; background: #2A2A30; }
+.media-loading-bar i {
+  display: block;
+  width: 30%;
+  height: 100%;
+  border-radius: 3px;
+  background: #F2C230;
+  animation: media-loading 1.2s ease-in-out infinite alternate;
+}
+@keyframes media-loading { to { transform: translateX(233%); } }
+.media-banner {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  color: #08080C;
+  background: #3CD03C;
+  border-radius: 4px;
+  pointer-events: none;          /* le jeu dessous reste jouable */
+}
+.media-banner[data-state="failed"] { color: #FFF; background: #B00020; }
+@media (max-width: 560px) { .media-banner { left: 6px; right: 6px; bottom: 6px; padding: 4px 8px; font-size: 15px; } }
+
 .resume-thumb {
   width: min(40%, 220px);
   aspect-ratio: var(--screen-aspect, 1.4);
@@ -559,6 +613,7 @@ button, label { touch-action: manipulation; }
   body { padding: 0; }
   .chassis { border-radius: 0; padding: 10px 16px 14px; min-height: 100vh; }
   .brand .sub { display: none; }
+  .site { display: contents; }
   .brand { flex-wrap: wrap; row-gap: 2px; }
   .build { order: 3; flex-basis: 100%; font-size: 12px; }   /* sous le logo : la ligne serait trop longue */
   .keycap { padding: 6px 10px; }
@@ -626,6 +681,8 @@ button, label { touch-action: manipulation; }
   .brand .ff-btn, .brand .mode-btn { width: 28px; padding: 0; }
   .brand .mode-label { display: none; }
   .brand .sub { display: none; }
+  .site { display: contents; }
+  .site-link { font-size: 12px; pointer-events: auto; }
   .brand .status { margin-left: 0; font-size: 12px; }
   .build { font-size: 11px; }
   /* Colonnes réservées au stick et aux boutons de part et d'autre de l'écran. */
@@ -712,7 +769,7 @@ button, label { touch-action: manipulation; }
     pointer-events: auto;
   }
   /* Une seule ligne : boutons rapides et voyants ; le logo est déjà à l'écran du TO8. */
-  body.kb .brand .build, body.kb .brand .status, body.kb .brand .logo { display: none; }
+  body.kb .brand .build, body.kb .brand .status, body.kb .brand .logo, body.kb .site-link { display: none; }
   body.kb .brand .drive { font-size: 0; gap: 0; }   /* voyants seuls ; libellé en infobulle */
   body.kb .keyboard { grid-column: 2; grid-row: 2; align-self: center; margin: 4px 0 0; }
   body.kb .kb-inner { flex-wrap: wrap; width: calc(100% * var(--kb-zoom)); min-width: 0; }
@@ -869,6 +926,12 @@ button, label { touch-action: manipulation; }
 .my-disk-name small { font-size: 12px; font-weight: 500; color: var(--ink-dim); }
 .my-disk .keycap.small { margin: 0; padding: 4px 9px; }
 
+/* ── Cartes SDDrive (sd-cards.js) : une ligne par carte, ses .sd dessous ── */
+.sd-card-files { padding: 4px 0 10px 14px; border-bottom: 1px solid var(--rule); }
+.sd-card-file { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.sd-card-file .keycap.small { margin: 0; padding: 2px 8px; }
+.sd-card-files > .keycap.small { margin: 8px 0 0; }
+
 /* ── Port 1 : manette ou souris (mouse-pointer.js) ── */
 .quick-btns { display: contents; }
 .mode-btn[hidden] { display: none; }
@@ -1014,6 +1077,8 @@ body.two .one-player svg { width: 20px; height: 20px; }
   /* Lights only, their names in the tooltip: the row of buttons stays on one line. */
   .brand .drive { order: 4; margin: 8px 0 0 4px; font-size: 0; gap: 0; }
 }
+/* Petit téléphone : la ligne du logo est pleine, celle des boutons déborde déjà. */
+@media (pointer: coarse) and (max-width: 400px) { .site-link { order: 4; margin: 8px 0 0 4px; } }
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
   .brand #phone-kb .mode-label { font-size: 14px; }
   .brand .port-switch { width: 52px; }
@@ -1031,6 +1096,7 @@ body.two .one-player svg { width: 20px; height: 20px; }
   body:not(.kb) .brand::before { content: ''; flex-basis: 100%; order: 1; }
   body:not(.kb) .brand .logo b, body:not(.kb) .brand .sub { order: 2; }
   body:not(.kb) .brand > :not(.logo):not(.sub) { order: 3; }
-  body:not(.kb) .brand .status, body:not(.kb) .brand .drive { flex-basis: 100%; }
+  body:not(.kb) .site-link { order: 3; }
+  body:not(.kb) .site-link, body:not(.kb) .brand .status, body:not(.kb) .brand .drive { flex-basis: 100%; }
   .brand .sub.game-name { margin-left: 6px; font-size: 12px; flex: 1; }
 }
