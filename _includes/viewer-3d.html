@@ -1,0 +1,48 @@
+{%- comment -%} Visionneuse 3D de /3d/ : textes en français ou en anglais selon page.lang {%- endcomment -%}
+{%- assign en = false -%}{%- if page.lang == 'en' -%}{%- assign en = true -%}{%- endif -%}
+<link rel="stylesheet" href="{{ site.baseurl }}/3d/viewer.css">
+<div id="v3d" data-erreur="{% if en %}The 3D model could not be displayed on this device.{% else %}Le modèle 3D n'a pas pu s'afficher sur cet appareil.{% endif %}">
+  <script type="application/json">{% if en %}{"locale":"en-GB","chargement":"Loading the model:","mo":"MB","retirer":"Remove the wheels","remettre":"Put the wheels back"}{% else %}{"locale":"fr-FR","chargement":"Chargement du modèle :","mo":"Mo","retirer":"Retirer les roues","remettre":"Remettre les roues"}{% endif %}</script>
+  <div class="v3d-cadre">
+    <canvas tabindex="0" role="img" aria-label="{% if en %}3D model of a red Porsche 944 Turbo, which can be rotated{% else %}Modèle 3D d'une Porsche 944 Turbo rouge, à faire tourner{% endif %}"></canvas>
+    <p class="v3d-etat" role="status">{% if en %}Loading the model{% else %}Chargement du modèle{% endif %}</p>
+  </div>
+  <div class="v3d-commandes">
+    <div class="v3d-groupe" role="group" aria-label="{% if en %}Car{% else %}Voiture{% endif %}">
+      <span aria-hidden="true">{% if en %}Car{% else %}Voiture{% endif %}</span>
+      <button type="button" class="v3d-fort" data-action="roues" disabled>{% if en %}Remove the wheels{% else %}Retirer les roues{% endif %}</button>
+      <button type="button" data-action="phares" aria-pressed="false" disabled>{% if en %}Headlights{% else %}Phares{% endif %}</button>
+      <button type="button" data-action="maillage" aria-pressed="false" disabled>{% if en %}Wireframe{% else %}Maillage{% endif %}</button>
+    </div>
+    <div class="v3d-groupe" role="group" aria-label="{% if en %}Lighting{% else %}Ambiance{% endif %}">
+      <span aria-hidden="true">{% if en %}Lighting{% else %}Ambiance{% endif %}</span>
+      <button type="button" data-ambiance="studio" aria-pressed="true" disabled>Studio</button>
+      <button type="button" data-ambiance="couchant" aria-pressed="false" disabled>{% if en %}Sunset{% else %}Soleil couchant{% endif %}</button>
+      <button type="button" data-ambiance="nuit" aria-pressed="false" disabled>{% if en %}Night{% else %}Nuit{% endif %}</button>
+    </div>
+    <div class="v3d-groupe" role="group" aria-label="{% if en %}View{% else %}Vue{% endif %}">
+      <span aria-hidden="true">{% if en %}View{% else %}Vue{% endif %}</span>
+      <button type="button" data-vue="avant" disabled>{% if en %}Three-quarter{% else %}Trois quarts{% endif %}</button>
+      <button type="button" data-vue="face" disabled>{% if en %}Front{% else %}Face{% endif %}</button>
+      <button type="button" data-vue="cote" disabled>{% if en %}Side{% else %}Côté{% endif %}</button>
+      <button type="button" data-vue="arriere" disabled>{% if en %}Rear three-quarter{% else %}Trois quarts arrière{% endif %}</button>
+      <button type="button" data-vue="dos" disabled>{% if en %}Rear{% else %}Dos{% endif %}</button>
+      <button type="button" data-vue="dessus" disabled>{% if en %}Top{% else %}Dessus{% endif %}</button>
+      <button type="button" data-vue="freins" disabled>{% if en %}Brakes{% else %}Freins{% endif %}</button>
+    </div>
+    <div class="v3d-groupe" role="group" aria-label="{% if en %}Display{% else %}Affichage{% endif %}">
+      <span aria-hidden="true">{% if en %}Display{% else %}Affichage{% endif %}</span>
+      <button type="button" data-action="rotation" aria-pressed="false" disabled>Rotation</button>
+      <button type="button" data-action="hd" aria-pressed="false" disabled>{% if en %}HD rendering{% else %}Rendu HD{% endif %}</button>
+      <button type="button" data-action="plein" disabled>{% if en %}Full screen{% else %}Plein écran{% endif %}</button>
+    </div>
+  </div>
+  <p class="v3d-credits">
+    {% if en %}<span class="v3d-triangles">290,000</span> triangles. Body adapted from{% else %}<span class="v3d-triangles">290 000</span> triangles. Carrosserie adaptée de{% endif %}
+    "<a href="https://sketchfab.com/3d-models/1991-porsche-944-turbo-ea247e5fd2ce41999d342e3e8bfc6e9d">1991 Porsche 944 Turbo</a>"{% if en %} by{% else %} de{% endif %} RBLXSupercars,
+    <a href="https://creativecommons.org/licenses/by/4.0/{% unless en %}deed.fr{% endunless %}">CC BY 4.0</a>.
+    {% if en %}Rear wing, wheels, lights, brakes, front suspension and glass were remodelled. Rendered with{% else %}Aileron, jantes, feux, freins, suspension avant et vitres sont remodelés. Rendu avec{% endif %} <a href="https://threejs.org/">three.js</a>.
+  </p>
+</div>
+<script type="importmap">{"imports":{"three":"{{ site.baseurl }}/3d/lib/three.module.min.js","three/addons/":"{{ site.baseurl }}/3d/lib/addons/"}}</script>
+<script type="module" src="{{ site.baseurl }}/3d/viewer.js"></script>

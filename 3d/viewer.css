@@ -1,0 +1,28 @@
+/* Visionneuse 3D : la scène garde ses couleurs, les commandes suivent le thème du blog. */
+#v3d { margin: 1.25rem 0; }
+.v3d-cadre { position: relative; height: min(68vh, 760px); height: min(68svh, 760px); min-height: 320px; overflow: hidden; border-radius: 6px; background: #17191d url(/images/3d/944-turbo.jpg) center / cover; }
+.v3d-pret .v3d-cadre { background-image: none; }
+#v3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: none; cursor: grab; outline-offset: -3px; }
+#v3d canvas:active { cursor: grabbing; }
+#v3d.v3d-pret canvas { opacity: 1; }
+.v3d-etat { position: absolute; inset: auto 0 0; margin: 0; padding: .7rem 1rem; text-align: center; color: #fff; background: rgba(0, 0, 0, .6); pointer-events: none; }
+.v3d-etat:empty { display: none; }
+.v3d-commandes { display: grid; gap: .6rem; padding: .9rem 0; }
+.v3d-groupe { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.v3d-groupe > span { flex: 0 0 6.5rem; font-size: .85rem; opacity: .75; }
+#v3d button { font: inherit; font-size: .9rem; min-height: 40px; padding: 0 .85rem; border: 1px solid currentColor; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
+#v3d button:hover { background: rgba(128, 128, 128, .22); }
+#v3d button[aria-pressed=true], #v3d button.v3d-fort { background: #c8141e; border-color: #c8141e; color: #fff; }
+#v3d button:disabled { opacity: .45; cursor: wait; }
+#v3d :focus-visible { outline: 3px solid #f0883e; outline-offset: 2px; }
+.v3d-credits { font-size: .85rem; opacity: .85; }
+#v3d:fullscreen { display: flex; flex-direction: column; margin: 0; padding: 0 1rem; background: #0d1117; color: #e6e6e6; }
+#v3d:fullscreen .v3d-cadre { flex: 1; height: auto; margin: 0 -1rem; border-radius: 0; }
+#v3d:fullscreen .v3d-credits { display: none; }
+@media (max-width: 800px) {
+  .v3d-cadre { height: 44vh; height: 44svh; }
+  .v3d-groupe > span { flex-basis: 100%; }
+  #v3d button { min-height: 44px; }
+}
+/* Les thèmes clairs ne recolorent les paragraphes que dans .entry-content */
+.post p.v3d-intro, .post #v3d .v3d-credits { color: inherit; text-align: left; }

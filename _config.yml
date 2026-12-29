@@ -46,6 +46,9 @@ t:
             games:
                 url: "/games/"
                 text: "/dev/games"
+            rendu-3d:
+                url: "/3d/"
+                text: "/dev/3d"
             astuces:
                 url: "/astuces/"
                 text: "/dev/astuces"
@@ -93,6 +96,9 @@ t:
             games:
                 url: "/games/en/"
                 text: "/dev/games"
+            rendu-3d:
+                url: "/3d/en/"
+                text: "/dev/3d"
             links:
                 url: "/links/"
                 text: "/dev/links"
