@@ -1,6 +1,6 @@
 {%- comment -%} Visionneuse 3D de /3d/ : textes en français ou en anglais selon page.lang {%- endcomment -%}
 {%- assign en = false -%}{%- if page.lang == 'en' -%}{%- assign en = true -%}{%- endif -%}
-<link rel="stylesheet" href="{{ site.baseurl }}/3d/viewer.css">
+<link rel="stylesheet" href="{{ site.baseurl }}/3d/viewer.css?v=2">
 <div id="v3d" data-erreur="{% if en %}The 3D model could not be displayed on this device.{% else %}Le modèle 3D n'a pas pu s'afficher sur cet appareil.{% endif %}">
   <script type="application/json">{% if en %}{"locale":"en-GB","chargement":"Loading the model:","mo":"MB","retirer":"Remove the wheels","remettre":"Put the wheels back"}{% else %}{"locale":"fr-FR","chargement":"Chargement du modèle :","mo":"Mo","retirer":"Retirer les roues","remettre":"Remettre les roues"}{% endif %}</script>
   <div class="v3d-cadre">
@@ -38,7 +38,7 @@
     </div>
   </div>
   <p class="v3d-telecharger">
-    <a href="{{ site.baseurl }}/3d/porsche-944-turbo.glb" download>{% if en %}Download the 3D model (.glb, 22 MB){% else %}Télécharger le modèle 3D (.glb, 22 Mo){% endif %}</a>
+    <a href="{{ site.baseurl }}/3d/porsche-944-turbo.glb?v=2" download="porsche-944-turbo.glb">{% if en %}Download the 3D model (.glb, 22 MB){% else %}Télécharger le modèle 3D (.glb, 22 Mo){% endif %}</a>
     {% if en %}Opens in Blender, among others. Free to reuse under CC BY 4.0, as long as the credits below are kept.{% else %}S'ouvre notamment dans Blender. Réutilisation libre sous CC BY 4.0, à condition de conserver les crédits ci-dessous.{% endif %}
   </p>
   <p class="v3d-credits">
@@ -49,4 +49,4 @@
   </p>
 </div>
 <script type="importmap">{"imports":{"three":"{{ site.baseurl }}/3d/lib/three.module.min.js","three/addons/":"{{ site.baseurl }}/3d/lib/addons/"}}</script>
-<script type="module" src="{{ site.baseurl }}/3d/viewer.js"></script>
+<script type="module" src="{{ site.baseurl }}/3d/viewer.js?v=2"></script>

@@ -1,6 +1,6 @@
 /* Visionneuse 3D : la scène garde ses couleurs, les commandes suivent le thème du blog. */
 #v3d { margin: 1.25rem 0; }
-.v3d-cadre { position: relative; height: min(68vh, 760px); height: min(68svh, 760px); min-height: 320px; overflow: hidden; border-radius: 6px; background: #17191d url(/images/3d/944-turbo.jpg) center / cover; }
+.v3d-cadre { position: relative; height: min(68vh, 760px); height: min(68svh, 760px); min-height: 320px; overflow: hidden; border-radius: 6px; background: #17191d url(/images/3d/944-turbo.jpg?v=2) center / cover; }
 .v3d-pret .v3d-cadre { background-image: none; }
 #v3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: none; cursor: grab; outline-offset: -3px; }
 #v3d canvas:active { cursor: grabbing; }
