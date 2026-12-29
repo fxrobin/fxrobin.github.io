@@ -12,7 +12,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const RAD = Math.PI / 180;
-const MODELE = '/3d/944-turbo.glb';
+const MODELE = '/3d/944-turbo.glb?v=2';
 
 // Le modèle mesure environ une unité de long, l'avant regarde vers +z.
 const VUES = { avant: [38, 9], face: [0, 6], cote: [90, 4], arriere: [142, 11], dos: [180, 8], dessus: [90, 78] };
@@ -20,7 +20,7 @@ const VUE_FREINS = { cible: [0.17, 0.085, 0.285], position: [0.62, 0.15, 0.56] }
 
 const AMBIANCES = {
   studio: { fond: 0x2b2e34, sol: 0x17191d, env: 1.0, amb: 0.5, expo: 1.0, cle: [0xffffff, 1.6, [0.7, 2.2, 0.9]], reflet: 0.5, halo: 0.12 },
-  couchant: { fond: 0x5a3a35, sol: 0x4a3833, env: 1.0, amb: 0.5, expo: 1.0, cle: [0xffb070, 3.2, [1.7, 0.75, 1.3]], reflet: 0.35, halo: 0.15 },
+  couchant: { fond: 0x57423f, sol: 0x453a38, env: 1.0, amb: 0.5, expo: 1.0, cle: [0xffd2ae, 2.8, [1.7, 0.75, 1.3]], reflet: 0.35, halo: 0.15 },
   nuit: { fond: 0x0b0f1a, sol: 0x1a1f2b, env: 1.7, amb: 0.35, expo: 1.15, cle: [0x9db8ff, 1.1, [-0.8, 2.2, 0.4]], reflet: 0.75, halo: 0.45 }
 };
 
@@ -59,9 +59,9 @@ function creerEnvironnement(renderer, nom) {
     panneau(0xffffff, 3, 6, 2, [0, 3, 10]);
     panneau(0xffffff, 2.5, 6, 2, [0, 3, -10]);
   } else if (nom === 'couchant') {
-    dome(0x3c4f80, 0xe07a45, 0x2a1d1a);
-    panneau(0xffc080, 22, 2.4, 2.4, [10, 4, 8]);
-    panneau(0xff8a50, 2.5, 22, 2, [6, 1.6, 12]);
+    dome(0x4a5878, 0xc99478, 0x2a2220);
+    panneau(0xffd8b0, 20, 2.4, 2.4, [10, 4, 8]);
+    panneau(0xffb48c, 2.2, 22, 2, [6, 1.6, 12]);
     panneau(0x90a8e0, 1.2, 10, 10, [-6, 11, -6]);
   } else {
     dome(0x0a1020, 0x101828, 0x020306);
@@ -172,7 +172,7 @@ async function demarrer(racine) {
   const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const renderer = new THREE.WebGLRenderer({ canvas, powerPreference: 'high-performance' });
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.NeutralToneMapping; // ACES tire les rouges vers le rose
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -212,7 +212,6 @@ async function demarrer(racine) {
     if (!o.isMesh) return;
     triangles += o.geometry.index.count / 3;
     o.castShadow = o.receiveShadow = true;
-    if (o.material.name === 'Meshpart15Mtl') o.material = carrosserie(o.material);
     if (/verre/.test(o.material.name)) o.castShadow = false;
     if (/optique|antibrouillard/.test(o.material.name)) feux.add(o.material);
     materiaux.add(o.material);
@@ -416,15 +415,6 @@ async function demarrer(racine) {
   racine.classList.add('v3d-pret');
   etat.textContent = '';
   renderer.setAnimationLoop(image);
-}
-
-let vernis = null;
-/** Peinture : base satinée sous une couche de vernis. */
-function carrosserie(origine) {
-  return vernis ??= Object.assign(new THREE.MeshPhysicalMaterial({
-    name: origine.name, color: origine.color, side: origine.side,
-    metalness: 0.05, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.03
-  }), { vertexColors: origine.vertexColors });
 }
 
 const racine = document.getElementById('v3d');
