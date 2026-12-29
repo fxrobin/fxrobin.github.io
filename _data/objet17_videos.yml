@@ -1,4 +1,5 @@
 # Vidéos d'Objet 17 affichées par _includes/game-videos.html, la première est chargée dans le lecteur.
+- { id: 6JltGMS43zo, img: debut,        time: "7:20", fr: "Le début du jeu, du générique aux premiers pas", en: "The start of the game, from the titles to the first steps" }
 - { id: JHIq9FmcZuY, img: intro,        time: "2:35", fr: "L'intro, du saut de nuit à la brèche",  en: "The intro, from the night jump to the fence" }
 - { id: T5jDtVAP0MA, img: saut,         time: "0:17", fr: "L'ordre de saut du largueur",         en: "The jumpmaster's order to jump" }
 - { id: YUPgNEcWYhM, img: exfiltration, time: "1:32", fr: "L'exfiltration sous le Caracal",        en: "Extraction under the Caracal" }
