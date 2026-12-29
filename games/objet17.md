@@ -11,7 +11,7 @@ ref: objet17
 ---
 
 <style>
-.game { max-width: 1080px; margin: 0 auto; }
+.game { max-width: 1080px; }
 .game h2 { margin: 1.6em 0 .6em; }
 .game .hero { display: flex; flex-wrap: wrap; gap: 2em; align-items: flex-start; margin-top: 1em; }
 .game .cover { flex: 0 1 300px; margin: 0 auto; }
@@ -33,7 +33,7 @@ ref: objet17
 .game .small { font-size: .85em; opacity: .85; }
 .game table.small { border-collapse: collapse; margin: .5em 0; }
 .game table.small td { padding: .15em .6em .15em 0; vertical-align: top; }
-.game [id] { scroll-margin-top: 90px; }
+.game [id] { scroll-margin-top: 200px; }
 @media (max-width: 640px) { .game table.small tr { display: grid; grid-template-columns: 7.5em 1fr; } }
 </style>
 {% include game-media.html %}
