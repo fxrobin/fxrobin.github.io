@@ -57,15 +57,16 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
   <img src="/images/games/objet17.jpg" alt="Objet 17 : de nuit, pistolet en main, dans une base militaire enneigée" loading="lazy">
   <div class="desc">
     <h2>Objet 17</h2>
-    <p>Un FPS d'infiltration en 3D, à la manière des jeux tactiques du début des années 2000.
-    Nuit d'hiver, ciel étoilé, forêt d'épicéas enneigés : après un briefing de mission, tu sautes de nuit d'un Transall, en chute libre puis sous voile carrée, près d'une base militaire russe fictive, tu entres par une brèche de la clôture,
-    tu récupères le dossier rouge dans le QG (ШТАБ), puis tu rejoins le fumigène vert au sud-ouest sans te faire repérer.
-    Les gardes (FSB, Ratnik, tankistes) patrouillent et parlent entre eux au milieu des camions et des blindés du parc auto, les caméras surveillent, les projecteurs des miradors balaient la neige et t'éblouissent : l'ombre est ton amie.</p>
-    <p class="small"><b>Version 1.2.1</b> du 23 décembre 2026</p>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (198 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (189 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (189 Mo)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (192 Mo)</a>
+    <p>Un FPS d'infiltration en 3D, à la manière des jeux tactiques du début des années 2000, désormais avec une histoire complète en <b>six missions</b>.
+    Tu es Superman, agent des forces spéciales françaises. Après un briefing dans un camp secret de Norvège, tu sautes de nuit d'un Transall au-dessus d'une base militaire russe fictive pour y prendre un dossier rouge.
+    La suite t'emmène dans une mine des Khibiny, un port pris par les glaces, la taïga en pleine tempête, une prison au milieu d'un lac gelé et un laboratoire enterré sous la toundra.
+    Les gardes patrouillent, parlent entre eux et s'organisent quand ils te cherchent, les caméras surveillent, les projecteurs balaient la neige : l'ombre est ton amie.</p>
+    <p>Les missions : Givre noir, Nuit polaire, Quai n° 4, Silence radio, L'île, Objet 31.</p>
+    <p class="small"><b>Version 2.0</b> du 29 décembre 2026</p>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (1009 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (1000 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (1050 Mo)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (1003 Mo)</a>
   </div>
   <div class="media">
     {% include game-videos.html %}
@@ -73,6 +74,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
   <div class="media carousel">
     <h3>Captures d'écran</h3>
     <div class="shots">
+      <figure><a href="/images/games/objet17/titre.jpg"><img src="/images/games/objet17/titre.jpg" alt="Le générique d'ouverture, au-dessus d'un fjord de Norvège" loading="lazy"></a><figcaption>Le générique d'ouverture, au-dessus d'un fjord de Norvège</figcaption></figure>
+      <figure><a href="/images/games/objet17/village-norvege.jpg"><img src="/images/games/objet17/village-norvege.jpg" alt="Un village norvégien survolé pendant le générique" loading="lazy"></a><figcaption>Un village norvégien survolé pendant le générique</figcaption></figure>
+      <figure><a href="/images/games/objet17/camp-tigre.jpg"><img src="/images/games/objet17/camp-tigre.jpg" alt="Le camp de Norvège : le Tigre, avant le départ" loading="lazy"></a><figcaption>Le camp de Norvège : le Tigre, avant le départ</figcaption></figure>
       <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="Le dossier de mission « Givre noir »" loading="lazy"></a><figcaption>Le dossier de mission « Givre noir »</figcaption></figure>
       <figure><a href="/images/games/objet17/intro-rafale.jpg"><img src="/images/games/objet17/intro-rafale.jpg" alt="Intro : un Rafale d'escorte, vu de près" loading="lazy"></a><figcaption>Intro : un Rafale d'escorte, vu de près</figcaption></figure>
       <figure><a href="/images/games/objet17/intro-postcombustion.jpg"><img src="/images/games/objet17/intro-postcombustion.jpg" alt="Les Rafale rompent, le Transall continue vers la base" loading="lazy"></a><figcaption>Les Rafale rompent, le Transall continue vers la base</figcaption></figure>
@@ -106,6 +110,9 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
       <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Exfiltration : le héros s'accroche à la corde" loading="lazy"></a><figcaption>Exfiltration : le héros s'accroche à la corde</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-mitrailleur.jpg"><img src="/images/games/objet17/exfiltration-mitrailleur.jpg" alt="Le mitrailleur de flanc du Caracal ouvre le feu" loading="lazy"></a><figcaption>Le mitrailleur de flanc du Caracal ouvre le feu</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Exfiltration à la corde, le Tigre en appui" loading="lazy"></a><figcaption>Exfiltration à la corde, le Tigre en appui</figcaption></figure>
+      <figure><a href="/images/games/objet17/tigre-en-vol.jpg"><img src="/images/games/objet17/tigre-en-vol.jpg" alt="Le Tigre en appui, sous une aurore boréale" loading="lazy"></a><figcaption>Le Tigre en appui, sous une aurore boréale</figcaption></figure>
+      <figure><a href="/images/games/objet17/mission3-banquise.jpg"><img src="/images/games/objet17/mission3-banquise.jpg" alt="Mission 3 : le Caracal au ras de la banquise" loading="lazy"></a><figcaption>Mission 3 : le Caracal au ras de la banquise</figcaption></figure>
+      <figure><a href="/images/games/objet17/mission5-prison.jpg"><img src="/images/games/objet17/mission5-prison.jpg" alt="Mission 5 : la cour de l'île-prison" loading="lazy"></a><figcaption>Mission 5 : la cour de l'île-prison</figcaption></figure>
     </div>
   </div>
   <div class="media">
@@ -115,13 +122,15 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
       <tr><td><b>Clic gauche</b></td><td>tirer</td><td><b>Clic droit</b></td><td>épauler</td></tr>
       <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
       <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
-      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistolet / HK416 / couteau / FAMAS</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistolet / HK416 ou FAMAS, au choix / couteau / arme russe prise à un garde</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
       <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
-      <tr><td><b>M / Tab</b></td><td>carte</td><td><b>O</b></td><td>qualité graphique</td></tr>
+      <tr><td><b>5 / 6</b></td><td>grenade / fumigène</td><td><b>O</b></td><td>qualité graphique</td></tr>
       <tr><td><b>L</b></td><td>lampe tactique (Maj+L : retirer)</td><td><b>F11</b></td><td>plein écran / fenêtré</td></tr>
+      <tr><td><b>X / V</b></td><td>poser une charge / tablette de mise à feu</td><td><b>G</b></td><td>lancer une diversion</td></tr>
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.
+    Toutes les touches se changent dans le menu Commandes.
     Un PC avec une carte graphique récente est conseillé. Développé avec Godot 4.</p>
     <p class="small">Versions 64 bits. Sous Windows, SmartScreen peut afficher un avertissement car l'exécutable n'est pas signé.
     Sous Linux : <code>tar xzf objet17-linux-x86_64.tar.gz</code> puis <code>./Objet17/Objet17.x86_64</code>.

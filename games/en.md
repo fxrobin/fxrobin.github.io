@@ -56,15 +56,16 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
   <img src="/images/games/objet17.jpg" alt="Objet 17: at night, pistol in hand, in a snowy military base" loading="lazy">
   <div class="desc">
     <h2>Objet 17</h2>
-    <p>A 3D stealth FPS in the vein of early 2000s tactical shooters. Winter night, starry sky, snowy spruce forest:
-    after a mission briefing, you jump at night from a Transall, free fall then fly a square canopy near a fictional Russian military base, sneak through a gap in the fence, grab the red file in the HQ (ШТАБ),
-    then reach the green smoke in the south-west without being spotted. Guards (FSB, Ratnik, tank crews) patrol and chat among the trucks and armoured vehicles of the motor pool, cameras keep watch, and the watchtower searchlights
-    sweep the snow and dazzle you: the dark is your friend. The game itself is in French.</p>
-    <p class="small"><b>Version 1.2.1</b>, December 23, 2026</p>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (198 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (189 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (189 MB)</a>
-    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (192 MB)</a>
+    <p>A 3D stealth FPS in the vein of early 2000s tactical shooters, now with a complete story in <b>six missions</b>.
+    You are Superman, a French special forces operator. After a briefing in a secret camp in Norway, you jump at night from a Transall over a fictional Russian military base to grab a red file.
+    The story then takes you to a mine in the Khibiny mountains, an icebound port, the taiga in a snowstorm, a prison in the middle of a frozen lake and a laboratory buried under the tundra.
+    Guards patrol, chat and work together when they hunt you, cameras keep watch, searchlights sweep the snow: the dark is your friend. The game itself is in French.</p>
+    <p>The missions: Black Frost, Polar Night, Pier No. 4, Radio Silence, The Island, Object 31.</p>
+    <p class="small"><b>Version 2.0</b>, December 29, 2026</p>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-windows-x86_64.zip">Windows (1009 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-linux-x86_64.tar.gz">Linux (1000 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-arm64.zip">macOS Apple Silicon (1050 MB)</a>
+    <a class="dl" href="https://github.com/fxrobin/fxrobin.github.io/releases/download/objet17/objet17-macos-x86_64.zip">macOS Intel (1003 MB)</a>
   </div>
   <div class="media">
     {% include game-videos.html %}
@@ -72,6 +73,9 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
   <div class="media carousel">
     <h3>Screenshots</h3>
     <div class="shots">
+      <figure><a href="/images/games/objet17/titre.jpg"><img src="/images/games/objet17/titre.jpg" alt="The opening titles, above a Norwegian fjord" loading="lazy"></a><figcaption>The opening titles, above a Norwegian fjord</figcaption></figure>
+      <figure><a href="/images/games/objet17/village-norvege.jpg"><img src="/images/games/objet17/village-norvege.jpg" alt="A Norwegian village seen during the opening titles" loading="lazy"></a><figcaption>A Norwegian village seen during the opening titles</figcaption></figure>
+      <figure><a href="/images/games/objet17/camp-tigre.jpg"><img src="/images/games/objet17/camp-tigre.jpg" alt="The camp in Norway: the Tigre before departure" loading="lazy"></a><figcaption>The camp in Norway: the Tigre before departure</figcaption></figure>
       <figure><a href="/images/games/objet17/briefing.jpg"><img src="/images/games/objet17/briefing.jpg" alt="The 'Black Frost' mission file" loading="lazy"></a><figcaption>The 'Black Frost' mission file</figcaption></figure>
       <figure><a href="/images/games/objet17/intro-rafale.jpg"><img src="/images/games/objet17/intro-rafale.jpg" alt="Intro: an escort Rafale, up close" loading="lazy"></a><figcaption>Intro: an escort Rafale, up close</figcaption></figure>
       <figure><a href="/images/games/objet17/intro-postcombustion.jpg"><img src="/images/games/objet17/intro-postcombustion.jpg" alt="The Rafales break away, the Transall flies on to the base" loading="lazy"></a><figcaption>The Rafales break away, the Transall flies on to the base</figcaption></figure>
@@ -105,6 +109,9 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
       <figure><a href="/images/games/objet17/exfiltration-fumigene.jpg"><img src="/images/games/objet17/exfiltration-fumigene.jpg" alt="Extraction: the hero hooks onto the rope" loading="lazy"></a><figcaption>Extraction: the hero hooks onto the rope</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-mitrailleur.jpg"><img src="/images/games/objet17/exfiltration-mitrailleur.jpg" alt="The Caracal's door gunner opens fire" loading="lazy"></a><figcaption>The Caracal's door gunner opens fire</figcaption></figure>
       <figure><a href="/images/games/objet17/exfiltration-corde.jpg"><img src="/images/games/objet17/exfiltration-corde.jpg" alt="Extraction on the rope, covered by the Tigre" loading="lazy"></a><figcaption>Extraction on the rope, covered by the Tigre</figcaption></figure>
+      <figure><a href="/images/games/objet17/tigre-en-vol.jpg"><img src="/images/games/objet17/tigre-en-vol.jpg" alt="The Tigre in support, under northern lights" loading="lazy"></a><figcaption>The Tigre in support, under northern lights</figcaption></figure>
+      <figure><a href="/images/games/objet17/mission3-banquise.jpg"><img src="/images/games/objet17/mission3-banquise.jpg" alt="Mission 3: the Caracal skimming the sea ice" loading="lazy"></a><figcaption>Mission 3: the Caracal skimming the sea ice</figcaption></figure>
+      <figure><a href="/images/games/objet17/mission5-prison.jpg"><img src="/images/games/objet17/mission5-prison.jpg" alt="Mission 5: the yard of the island prison" loading="lazy"></a><figcaption>Mission 5: the yard of the island prison</figcaption></figure>
     </div>
   </div>
   <div class="media">
@@ -114,13 +121,15 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
       <tr><td><b>Left click</b></td><td>fire</td><td><b>Right click</b></td><td>aim down sights</td></tr>
       <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
       <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
-      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 / knife / FAMAS</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
+      <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 or FAMAS, your choice / knife / Russian gun taken from a guard</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
       <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
-      <tr><td><b>M / Tab</b></td><td>map</td><td><b>O</b></td><td>graphics quality</td></tr>
+      <tr><td><b>5 / 6</b></td><td>grenade / smoke</td><td><b>O</b></td><td>graphics quality</td></tr>
       <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
+      <tr><td><b>X / V</b></td><td>place a charge / detonation tablet</td><td><b>G</b></td><td>throw a diversion</td></tr>
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
+    Every key can be changed in the Commandes menu.
     A PC with a recent graphics card is recommended. Made with Godot 4.</p>
     <p class="small">64-bit builds. On Windows, SmartScreen may warn you because the executable is not signed.
     On Linux: <code>tar xzf objet17-linux-x86_64.tar.gz</code> then <code>./Objet17/Objet17.x86_64</code>.
