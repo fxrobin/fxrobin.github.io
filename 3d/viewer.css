@@ -18,11 +18,13 @@
 .v3d-credits { font-size: .85rem; opacity: .85; }
 #v3d:fullscreen { display: flex; flex-direction: column; margin: 0; padding: 0 1rem; background: #0d1117; color: #e6e6e6; }
 #v3d:fullscreen .v3d-cadre { flex: 1; height: auto; margin: 0 -1rem; border-radius: 0; }
-#v3d:fullscreen .v3d-credits { display: none; }
+#v3d:fullscreen .v3d-credits, #v3d:fullscreen .v3d-telecharger { display: none; }
 @media (max-width: 800px) {
   .v3d-cadre { height: 44vh; height: 44svh; }
   .v3d-groupe > span { flex-basis: 100%; }
   #v3d button { min-height: 44px; }
 }
 /* Les thèmes clairs ne recolorent les paragraphes que dans .entry-content */
-.post p.v3d-intro, .post #v3d .v3d-credits { color: inherit; text-align: left; }
+.post p.v3d-intro, .post #v3d .v3d-credits, .post #v3d .v3d-telecharger { color: inherit; text-align: left; }
+.post #v3d .v3d-telecharger a { display: inline-block; margin: 0 .6rem .4rem 0; padding: .6rem 1rem; border-radius: 4px; background: #c8141e; color: #fff; text-decoration: none; }
+.post #v3d .v3d-telecharger a:hover { background: #9f1018; }
