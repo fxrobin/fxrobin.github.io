@@ -14,6 +14,9 @@
 #v3d button:hover { background: rgba(128, 128, 128, .22); }
 #v3d button[aria-pressed=true], #v3d button.v3d-fort { background: #c8141e; border-color: #c8141e; color: #fff; }
 #v3d button:disabled { opacity: .45; cursor: wait; }
+.v3d-curseur { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; margin-right: .8rem; font-size: .9rem; }
+.v3d-curseur input { width: 9rem; accent-color: #c8141e; }
+.v3d-curseur output { min-width: 3.2em; font-variant-numeric: tabular-nums; }
 #v3d :focus-visible { outline: 3px solid #f0883e; outline-offset: 2px; }
 .v3d-credits { font-size: .85rem; opacity: .85; }
 #v3d:fullscreen { display: flex; flex-direction: column; margin: 0; padding: 0 1rem; background: #0d1117; color: #e6e6e6; }

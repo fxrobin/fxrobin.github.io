@@ -1,6 +1,6 @@
 {%- comment -%} Visionneuse 3D de /3d/ : textes en français ou en anglais selon page.lang {%- endcomment -%}
 {%- assign en = false -%}{%- if page.lang == 'en' -%}{%- assign en = true -%}{%- endif -%}
-<link rel="stylesheet" href="{{ site.baseurl }}/3d/viewer.css?v=2">
+<link rel="stylesheet" href="{{ site.baseurl }}/3d/viewer.css?v=3">
 <div id="v3d" data-erreur="{% if en %}The 3D model could not be displayed on this device.{% else %}Le modèle 3D n'a pas pu s'afficher sur cet appareil.{% endif %}">
   <script type="application/json">{% if en %}{"locale":"en-GB","chargement":"Loading the model:","mo":"MB","retirer":"Remove the wheels","remettre":"Put the wheels back"}{% else %}{"locale":"fr-FR","chargement":"Chargement du modèle :","mo":"Mo","retirer":"Retirer les roues","remettre":"Remettre les roues"}{% endif %}</script>
   <div class="v3d-cadre">
@@ -13,6 +13,12 @@
       <button type="button" class="v3d-fort" data-action="roues" disabled>{% if en %}Remove the wheels{% else %}Retirer les roues{% endif %}</button>
       <button type="button" data-action="phares" aria-pressed="false" disabled>{% if en %}Headlights{% else %}Phares{% endif %}</button>
       <button type="button" data-action="maillage" aria-pressed="false" disabled>{% if en %}Wireframe{% else %}Maillage{% endif %}</button>
+    </div>
+    <div class="v3d-groupe" role="group" aria-label="{% if en %}Wheel camber{% else %}Carrossage des roues{% endif %}">
+      <span aria-hidden="true">{% if en %}Camber{% else %}Carrossage{% endif %}</span>
+      <label class="v3d-curseur">{% if en %}Front{% else %}Avant{% endif %} <input type="range" data-carrossage="av" min="-4" max="1" step="0.1" value="-1.5" autocomplete="off" disabled><output>{% if en %}-1.5°{% else %}-1,5°{% endif %}</output></label>
+      <label class="v3d-curseur">{% if en %}Rear{% else %}Arrière{% endif %} <input type="range" data-carrossage="ar" min="-4" max="1" step="0.1" value="-1" autocomplete="off" disabled><output>{% if en %}-1.0°{% else %}-1,0°{% endif %}</output></label>
+      <button type="button" data-action="carrossage" disabled>{% if en %}Reset{% else %}Réinitialiser{% endif %}</button>
     </div>
     <div class="v3d-groupe" role="group" aria-label="{% if en %}Lighting{% else %}Ambiance{% endif %}">
       <span aria-hidden="true">{% if en %}Lighting{% else %}Ambiance{% endif %}</span>
@@ -38,7 +44,7 @@
     </div>
   </div>
   <p class="v3d-telecharger">
-    <a href="{{ site.baseurl }}/3d/porsche-944-turbo.glb?v=2" download="porsche-944-turbo.glb">{% if en %}Download the 3D model (.glb, 22 MB){% else %}Télécharger le modèle 3D (.glb, 22 Mo){% endif %}</a>
+    <a href="{{ site.baseurl }}/3d/porsche-944-turbo.glb?v=3" download="porsche-944-turbo.glb">{% if en %}Download the 3D model (.glb, 22 MB){% else %}Télécharger le modèle 3D (.glb, 22 Mo){% endif %}</a>
     {% if en %}Opens in Blender, among others. Free to reuse under CC BY 4.0, as long as the credits below are kept.{% else %}S'ouvre notamment dans Blender. Réutilisation libre sous CC BY 4.0, à condition de conserver les crédits ci-dessous.{% endif %}
   </p>
   <p class="v3d-credits">
@@ -49,4 +55,4 @@
   </p>
 </div>
 <script type="importmap">{"imports":{"three":"{{ site.baseurl }}/3d/lib/three.module.min.js","three/addons/":"{{ site.baseurl }}/3d/lib/addons/"}}</script>
-<script type="module" src="{{ site.baseurl }}/3d/viewer.js?v=2"></script>
+<script type="module" src="{{ site.baseurl }}/3d/viewer.js?v=3"></script>

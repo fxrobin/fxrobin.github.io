@@ -1,5 +1,5 @@
 // Visionneuse 3D : ambiances, reflets au sol, occultation ambiante, halo lumineux,
-// phares escamotables et roues démontables. Three.js r180, servi depuis /3d/lib/.
+// phares escamotables, roues démontables et carrossage réglable. Three.js r180, servi depuis /3d/lib/.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -12,7 +12,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const RAD = Math.PI / 180;
-const MODELE = '/3d/944-turbo.glb?v=2';
+const MODELE = '/3d/944-turbo.glb?v=3';
 
 // Le modèle mesure environ une unité de long, l'avant regarde vers +z.
 const VUES = { avant: [38, 9], face: [0, 6], cote: [90, 4], arriere: [142, 11], dos: [180, 8], dessus: [90, 78] };
@@ -26,6 +26,13 @@ const AMBIANCES = {
 
 const ouverturePhares = 55.9 * RAD; // rotation du bloc entre phare levé et phare rentré
 const DEPOSE = 0.3;                 // distance de dépose des roues, le long de l'essieu
+
+// Carrossage : négatif quand le haut de la roue rentre vers la caisse. Le moyeu monte juste assez
+// pour que le milieu du pneu reste posé au sol. Unités du modèle : rayon du pneu, retrait de son milieu.
+const RAYON_PNEU = 0.0745;
+const RETRAIT_PNEU = { av: 0.022, ar: 0.0244 };
+const essieuDe = nom => nom.slice(-3, -1); // 'av' ou 'ar'
+const montee = (essieu, degres) => RETRAIT_PNEU[essieu] * Math.sin(-degres * RAD) + RAYON_PNEU * (1 - Math.cos(degres * RAD));
 
 const adoucir = t => t * t * (3 - 2 * t);
 const approcher = (v, but, pas) => Math.abs(but - v) <= pas ? but : v + Math.sign(but - v) * pas;
@@ -186,6 +193,10 @@ async function demarrer(racine) {
   scene.background = fond;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 12);
 
+  // roue, disque et étrier basculent ensemble ; on les redresse avant de mesurer la voiture
+  const trains = ['roue', 'disque', 'etrier'].flatMap(p => ['avd', 'avg', 'ard', 'arg'].map(c => auto.getObjectByName(p + '_' + c)));
+  trains.forEach(o => { o.rotation.set(0, 0, 0); o.position.y = RAYON_PNEU; });
+
   const boite = new THREE.Box3().setFromObject(auto), centre = boite.getCenter(new THREE.Vector3());
   auto.position.set(-centre.x, -boite.min.y, -centre.z);
   auto.updateMatrixWorld(true);
@@ -242,7 +253,8 @@ async function demarrer(racine) {
 
   // --- Roues ---
   const roues = ['roue_avd', 'roue_avg', 'roue_ard', 'roue_arg'].map(n => auto.getObjectByName(n))
-    .map(o => ({ o, x: o.position.x, sens: Math.sign(o.position.x), rayon: o.position.y }));
+    .map(o => ({ o, x: o.position.x, sens: Math.sign(o.position.x) }));
+  const carrossage = { av: 0, ar: 0 }; // degrés, lus sur les curseurs
   roues.forEach(r => { r.o.visible = false; });
   const chandelles = creerChandelles(auto);
   roues.forEach(r => { r.o.visible = true; });
@@ -255,11 +267,20 @@ async function demarrer(racine) {
       const t = adoucir(Math.min(1, Math.max(0, p * 1.45 - i * 0.15))); // départs décalés
       r.o.position.x = r.x + r.sens * DEPOSE * t;
       r.o.scale.setScalar(t < 0.75 ? 1 : Math.max(0.001, (1 - t) / 0.25));
-      r.o.position.y = r.rayon * r.o.scale.y;
+      r.o.position.y = RAYON_PNEU * r.o.scale.y + montee(essieuDe(r.o.name), carrossage[essieuDe(r.o.name)]);
       r.o.visible = t < 1;
     });
     chandelles.visible = p > 0;
     chandelles.scale.y = Math.max(0.001, Math.min(1, p * 4));
+  }
+
+  function poserCarrossage() {
+    for (const o of trains) {
+      const e = essieuDe(o.name);
+      o.rotation.z = -carrossage[e] * RAD * Math.sign(o.position.x);
+      if (!o.name.startsWith('roue')) o.position.y = RAYON_PNEU + montee(e, carrossage[e]);
+    }
+    poserRoues(); // la hauteur des roues dépend aussi de leur dépose
   }
 
   // --- Post-traitement ---
@@ -353,6 +374,15 @@ async function demarrer(racine) {
     allerA(b.dataset.vue);
   }));
   racine.querySelectorAll('[data-ambiance]').forEach(b => b.addEventListener('click', () => choisirAmbiance(b.dataset.ambiance)));
+  const curseurs = [...racine.querySelectorAll('[data-carrossage]')];
+  function lireCurseur(c) {
+    carrossage[c.dataset.carrossage] = c.valueAsNumber;
+    const texte = c.valueAsNumber.toLocaleString(T.locale, { minimumFractionDigits: 1 }) + '°';
+    c.setAttribute('aria-valuetext', texte);
+    c.nextElementSibling.textContent = texte;
+  }
+  function regler(liste) { liste.forEach(lireCurseur); poserCarrossage(); sale = true; }
+  curseurs.forEach(c => c.addEventListener('input', () => regler([c])));
   function retirerRoues(on) {
     animRoues.but = on ? 1 : 0;
     const b = bouton('roues');
@@ -362,6 +392,7 @@ async function demarrer(racine) {
     rotation: () => tourner(!ctl.autoRotate),
     roues: () => retirerRoues(animRoues.but === 0),
     phares: b => { animPhares.but = animPhares.but ? 0 : 1; presser(b, !animPhares.but); },
+    carrossage: () => { curseurs.forEach(c => { c.value = c.defaultValue; }); regler(curseurs); },
     maillage: b => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       presser(b, on);
@@ -407,11 +438,11 @@ async function demarrer(racine) {
   choisirQualite(hd);
   allerA('avant', true);
   poserPhares();
-  poserRoues();
+  regler(curseurs);
   tourner(!calme);
   new ResizeObserver(() => { dimensionner(); if (vue && !trajet) allerA(vue, true); }).observe(cadre);
   racine.querySelector('.v3d-triangles').textContent = Math.round(triangles).toLocaleString(T.locale);
-  racine.querySelectorAll('button').forEach(b => { b.disabled = false; });
+  racine.querySelectorAll('button, input').forEach(b => { b.disabled = false; });
   racine.classList.add('v3d-pret');
   etat.textContent = '';
   renderer.setAnimationLoop(image);
