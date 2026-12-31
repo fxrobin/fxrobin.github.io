@@ -61,7 +61,7 @@ en WebAssembly : un clic sur "Jouer" et c'est parti. Objet 17 se télécharge po
     La suite t'emmène dans une mine des Khibiny, un port pris par les glaces, la taïga en pleine tempête, une prison au milieu d'un lac gelé et un laboratoire enterré sous la toundra.
     Les gardes patrouillent, parlent entre eux et s'organisent quand ils te cherchent, les caméras surveillent, les projecteurs balaient la neige : l'ombre est ton amie.</p>
     <p>Les missions : Givre noir, Nuit polaire, Quai n° 4, Silence radio, L'île, Objet 31.</p>
-    <p class="small"><b>Version 2.0</b> du 29 décembre 2026</p>
+    <p class="small"><b>Version 2.1</b> du 31 décembre 2026</p>
     <a class="play" href="/games/objet17/">La page du jeu</a>
     {% include objet17-downloads.html %}
     <p class="small">Vidéos, captures d'écran, missions, commandes et installation : tout est sur <a href="/games/objet17/">la page du jeu</a>.</p>

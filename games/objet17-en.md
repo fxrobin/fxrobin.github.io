@@ -50,7 +50,7 @@ ref: objet17
     <p>Objet 17 is a first-person game in the vein of early 2000s tactical shooters: watch, wait, slip through the dark. You can always shoot, but it is rarely a good idea. The game itself is in French.</p>
     <h2 id="telecharger">Download</h2>
     {% include objet17-downloads.html %}
-    <p class="small"><b>Version 2.0</b>, December 29, 2026. Free, 64-bit builds, about 1 GB. A PC with a recent graphics card is recommended, and so are a keyboard and a mouse.</p>
+    <p class="small"><b>Version 2.1</b>, December 31, 2026. Free, 64-bit builds, about 1.2 GB. A PC with a recent graphics card is recommended, and so are a keyboard and a mouse.</p>
     <ul class="goto">
       <li><a href="#missions">Missions</a></li>
       <li><a href="#videos-objet17">Videos</a></li>
@@ -62,7 +62,7 @@ ref: objet17
 
 <h2 id="missions">The six missions</h2>
 <ol class="missions">
-  <li><img src="/images/games/objet17/qg.jpg" alt="" width="960" height="540" loading="lazy"><h3>1. Black Frost</h3><p>A night jump, a gap in the fence, and a safe to open in the colonel's office. Then you have to get out.</p></li>
+  <li><img src="/images/games/objet17/qg.jpg" alt="" width="960" height="540" loading="lazy"><h3>1. Black Frost</h3><p>A night jump, a fence to cut through with bolt cutters, and a safe to open in the colonel's office. Then you have to get out.</p></li>
   <li><img src="/images/games/objet17/mission2-mine.jpg" alt="" width="960" height="540" loading="lazy"><h3>2. Polar Night</h3><p>A mine in the Khibiny mountains turned into a missile depot. The way in: a supply train, and a tarp to hide under.</p></li>
   <li><img src="/images/games/objet17/mission3-banquise.jpg" alt="" width="960" height="540" loading="lazy"><h3>3. Pier No. 4</h3><p>A cargo ship locked in the ice at the port of Kandalaksha. The ice holds, except where it is dark: don't run there.</p></li>
   <li><img src="/images/games/objet17/mission4-poste.jpg" alt="" width="960" height="540" loading="lazy"><h3>4. Radio Silence</h3><p>Nobody answers any more. The taiga, the storm, little ammunition, and a listening post at the end of the tracks.</p></li>
@@ -76,6 +76,7 @@ ref: objet17
   <li><b>Guards who work together.</b> They call on the radio, cover each other, flank and search. A guard taken down before his call ends raises no alarm.</li>
   <li><b>Several ways in.</b> Cut the power, create a diversion, plant a charge, climb onto a roof, or leave without anyone knowing you came.</li>
   <li><b>Real staging.</b> Opening titles, filmed briefings, dialogue recorded in French, guards who speak Russian.</li>
+  <li><b>Your way.</b> Three difficulty levels, optional checkpoints, contrast and brightness adjustable for each mission.</li>
 </ul>
 
 <div class="media">
@@ -135,10 +136,11 @@ ref: objet17
       <tr><td><b>Shift</b></td><td>sprint</td><td><b>C / Ctrl</b></td><td>crouch</td></tr>
       <tr><td><b>E</b></td><td>take down / pick up</td><td><b>R</b></td><td>reload</td></tr>
       <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistol / HK416 or FAMAS, your choice / knife / Russian gun taken from a guard</td><td><b>T</b></td><td>3-12× scope (wheel: zoom)</td></tr>
-      <tr><td><b>B</b></td><td>binoculars</td><td><b>N</b></td><td>night vision (battery)</td></tr>
+      <tr><td><b>B</b></td><td>binoculars (wheel: zoom)</td><td><b>N</b></td><td>night vision (battery)</td></tr>
       <tr><td><b>5 / 6</b></td><td>grenade / smoke</td><td><b>O</b></td><td>graphics quality</td></tr>
       <tr><td><b>L</b></td><td>weapon light (Shift+L: remove)</td><td><b>F11</b></td><td>fullscreen / windowed</td></tr>
       <tr><td><b>X / V</b></td><td>place a charge / detonation tablet</td><td><b>G</b></td><td>throw a diversion</td></tr>
+      <tr><td><b>Q</b> (A on AZERTY)</td><td>lean around a wall (hold)</td><td><b>Z</b> (W on AZERTY) <b>/ U</b></td><td>single shot or automatic / 3-round burst (FAMAS)</td></tr>
     </table>
     <p class="small">Tips: stay crouched outside the light cones, don't stare into the searchlights,
     and take lone guards down from behind, silently with the knife. The weapon light helps you see but gives you away, and aiming down sights holds your breath for up to 30 s. Gunshots, even suppressed, can be heard.
