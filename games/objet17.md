@@ -50,7 +50,7 @@ ref: objet17
     <p>Objet 17 se joue à la première personne, à la manière des jeux tactiques du début des années 2000 : on observe, on attend, on passe dans l'ombre. Tirer est toujours possible, mais rarement une bonne idée.</p>
     <h2 id="telecharger">Télécharger</h2>
     {% include objet17-downloads.html %}
-    <p class="small"><b>Version 2.0</b> du 29 décembre 2026. Gratuit, versions 64 bits, environ 1 Go. Un PC avec une carte graphique récente est conseillé, un clavier et une souris aussi.</p>
+    <p class="small"><b>Version 2.1</b> du 31 décembre 2026. Gratuit, versions 64 bits, environ 1,2 Go. Un PC avec une carte graphique récente est conseillé, un clavier et une souris aussi.</p>
     <ul class="goto">
       <li><a href="#missions">Les missions</a></li>
       <li><a href="#videos-objet17">Vidéos</a></li>
@@ -62,7 +62,7 @@ ref: objet17
 
 <h2 id="missions">Les six missions</h2>
 <ol class="missions">
-  <li><img src="/images/games/objet17/qg.jpg" alt="" width="960" height="540" loading="lazy"><h3>1. Givre noir</h3><p>Saut de nuit, brèche dans la clôture, et un coffre à ouvrir dans le bureau du colonel. Il faudra ensuite ressortir.</p></li>
+  <li><img src="/images/games/objet17/qg.jpg" alt="" width="960" height="540" loading="lazy"><h3>1. Givre noir</h3><p>Saut de nuit, grillage à découper à la pince, et un coffre à ouvrir dans le bureau du colonel. Il faudra ensuite ressortir.</p></li>
   <li><img src="/images/games/objet17/mission2-mine.jpg" alt="" width="960" height="540" loading="lazy"><h3>2. Nuit polaire</h3><p>Une mine des Khibiny devenue dépôt de missiles. Pour y arriver : un train de ravitaillement, et une bâche pour se cacher dessous.</p></li>
   <li><img src="/images/games/objet17/mission3-banquise.jpg" alt="" width="960" height="540" loading="lazy"><h3>3. Quai n° 4</h3><p>Un cargo pris par les glaces au port de Kandalakcha. La banquise porte, sauf là où elle est sombre : n'y cours pas.</p></li>
   <li><img src="/images/games/objet17/mission4-poste.jpg" alt="" width="960" height="540" loading="lazy"><h3>4. Silence radio</h3><p>Plus personne ne répond. La taïga, la tempête, peu de munitions, et un poste d'écoute au bout des traces.</p></li>
@@ -76,6 +76,7 @@ ref: objet17
   <li><b>Des gardes qui s'organisent.</b> Ils appellent à la radio, se couvrent, contournent et fouillent. Un garde neutralisé avant la fin de son appel ne donne pas l'alarme.</li>
   <li><b>Plusieurs chemins.</b> Couper le courant, faire diversion, poser une charge, grimper sur un toit ou passer sans que personne ne sache que tu es venu.</li>
   <li><b>Une vraie mise en scène.</b> Générique d'ouverture, briefings filmés, dialogues enregistrés en français, gardes qui parlent russe.</li>
+  <li><b>À ta mesure.</b> Trois niveaux de difficulté, des points de contrôle à activer ou non, contraste et luminosité réglables pour chaque mission.</li>
 </ul>
 
 <div class="media">
@@ -135,10 +136,11 @@ ref: objet17
       <tr><td><b>Maj</b></td><td>courir</td><td><b>C / Ctrl</b></td><td>s'accroupir</td></tr>
       <tr><td><b>E</b></td><td>neutraliser / prendre</td><td><b>R</b></td><td>recharger</td></tr>
       <tr><td><b>1 / 2 / 3 / 4</b></td><td>pistolet / HK416 ou FAMAS, au choix / couteau / arme russe prise à un garde</td><td><b>T</b></td><td>lunette 3-12× (molette : zoom)</td></tr>
-      <tr><td><b>B</b></td><td>jumelles</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
+      <tr><td><b>B</b></td><td>jumelles (molette : zoom)</td><td><b>N</b></td><td>vision nocturne (batterie)</td></tr>
       <tr><td><b>5 / 6</b></td><td>grenade / fumigène</td><td><b>O</b></td><td>qualité graphique</td></tr>
       <tr><td><b>L</b></td><td>lampe tactique (Maj+L : retirer)</td><td><b>F11</b></td><td>plein écran / fenêtré</td></tr>
       <tr><td><b>X / V</b></td><td>poser une charge / tablette de mise à feu</td><td><b>G</b></td><td>lancer une diversion</td></tr>
+      <tr><td><b>A</b> (Q en QWERTY)</td><td>se pencher derrière un mur (touche tenue)</td><td><b>W</b> (Z en QWERTY) <b>/ U</b></td><td>coup par coup ou rafale / rafale de 3 (FAMAS)</td></tr>
     </table>
     <p class="small">Conseils : reste accroupi hors des cônes de lumière, évite de regarder les projecteurs en face,
     et neutralise les gardes isolés par derrière, au couteau sans un bruit. La lampe t'éclaire mais te trahit, et épauler retient ton souffle 30 s au plus. Les tirs, même silencieux, s'entendent.

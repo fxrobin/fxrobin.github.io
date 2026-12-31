@@ -60,7 +60,7 @@ click "Play" and off you go. Objet 17 is a download for Windows, Linux and macOS
     The story then takes you to a mine in the Khibiny mountains, an icebound port, the taiga in a snowstorm, a prison in the middle of a frozen lake and a laboratory buried under the tundra.
     Guards patrol, chat and work together when they hunt you, cameras keep watch, searchlights sweep the snow: the dark is your friend. The game itself is in French.</p>
     <p>The missions: Black Frost, Polar Night, Pier No. 4, Radio Silence, The Island, Object 31.</p>
-    <p class="small"><b>Version 2.0</b>, December 29, 2026</p>
+    <p class="small"><b>Version 2.1</b>, December 31, 2026</p>
     <a class="play" href="/games/en/objet17/">Game page</a>
     {% include objet17-downloads.html %}
     <p class="small">Videos, screenshots, missions, controls and installation are all on <a href="/games/en/objet17/">the game page</a>.</p>
